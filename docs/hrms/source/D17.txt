@@ -1,0 +1,216 @@
+US-001 — Add Employee Disciplinary Action Record
+User story:
+As an authorized HR user, I want to record disciplinary action against an employee, so that the organization can maintain accurate and traceable employee disciplinary records.
+Business value:
+Maintains disciplinary action information in a centralized location.
+Supports consistent employee disciplinary record management.
+Provides a documented history of disciplinary actions.
+Preconditions:
+The employee should exist in the employee information record.
+The user should have permission to create disciplinary action records.
+Trigger:
+HR identifies a disciplinary action that needs to be recorded against an employee.
+Business rules:
+BR-001: Each disciplinary action should be linked to an existing employee record.
+BR-002: The system should support the following disciplinary action types:
+Oral Warning
+Written Warning
+BR-003: Each disciplinary action should have a clear description of the incident or misconduct.
+BR-004: The disciplinary action date should not be later than the current date.
+BR-005: The system should maintain separate records for each disciplinary action.
+BR-006: A disciplinary action record should be accessible only to authorized users.
+Information required:
+Employee
+Disciplinary Action Type (Oral Warning / Written Warning)
+Incident Date
+Disciplinary Action Date
+Incident Description
+Reason for Disciplinary Action
+Action Taken
+Remarks
+Supporting Document (if applicable)
+US-002 — Record Oral Warning
+User story:
+As an authorized HR user, I want to record an oral warning issued to an employee, so that verbal disciplinary actions are properly documented in the employee's record.
+Business value:
+Maintains a formal record of oral warnings.
+Supports monitoring of repeated employee misconduct.
+Provides a reference for future disciplinary decisions.
+Preconditions:
+The employee should exist in the employee information record.
+The user should have permission to record disciplinary actions.
+Trigger:
+An oral warning is issued to an employee.
+Business rules:
+BR-001: The disciplinary action type should be Oral Warning.
+BR-002: The system should allow HR to record the date the oral warning was issued.
+BR-003: The system should capture the reason for issuing the oral warning.
+BR-004: The system should allow HR to record relevant remarks and details of the discussion.
+BR-005: A supporting document should not be mandatory for an oral warning.
+BR-006: The oral warning should be maintained in the employee's disciplinary action history.
+Information required:
+Employee
+Incident Date
+Oral Warning Date
+Reason for Warning
+Description of Incident
+Action Taken
+Remarks
+US-003 — Record Written Warning
+User story:
+As an authorized HR user, I want to record a written warning issued to an employee and attach its supporting document, so that the organization can maintain formal evidence of written disciplinary actions.
+Business value:
+Maintains formal written warning records.
+Provides supporting documentation for disciplinary decisions.
+Improves transparency and accountability in disciplinary management.
+Preconditions:
+The employee should exist in the employee information record.
+The user should have permission to record disciplinary actions.
+A written warning should have been issued to the employee.
+Trigger:
+A written warning is issued to an employee.
+Business rules:
+BR-001: The disciplinary action type should be Written Warning.
+BR-002: The system should allow HR to record the date the written warning was issued.
+BR-003: The reason and details of the disciplinary action should be recorded.
+BR-004: The system should allow HR to attach the written warning document.
+BR-005: The system should support commonly used document formats.
+BR-006: The written warning document should be accessible only to authorized users.
+BR-007: The system should maintain the written warning in the employee's disciplinary action history.
+Information required:
+Employee
+Incident Date
+Written Warning Date
+Reason for Warning
+Description of Incident
+Action Taken
+Written Warning Document
+Remarks
+US-004 — View Employee Disciplinary Action Records
+User story:
+As an authorized HR user, I want to view an employee's disciplinary action records, so that I can review the employee's disciplinary history when needed.
+Business value:
+Provides easy access to employee disciplinary history.
+Supports HR decision-making.
+Improves record transparency and traceability.
+Preconditions:
+The employee should exist in the employee information record.
+The user should have permission to view disciplinary records.
+Trigger:
+HR selects an employee's disciplinary action information.
+Business rules:
+BR-001: The system should display all disciplinary actions recorded against the selected employee.
+BR-002: The system should clearly distinguish Oral Warning from Written Warning.
+BR-003: The system should display the incident date, disciplinary action date, reason, and action taken.
+BR-004: The system should allow authorized users to view and open attached written warning documents.
+BR-005: Disciplinary records should be displayed in chronological order, with the most recent record first.
+Information required:
+Employee
+Disciplinary Action Type
+Incident Date
+Disciplinary Action Date
+Reason
+Action Taken
+Remarks
+Supporting Document
+US-005 — Update Employee Disciplinary Action Record
+User story:
+As an authorized HR user, I want to update an existing disciplinary action record, so that corrections and necessary changes can be maintained accurately.
+Business value:
+Improves the accuracy of employee disciplinary records.
+Supports correction of incomplete or incorrect information.
+Maintains reliable employee records.
+Preconditions:
+A disciplinary action record should already exist.
+The user should have permission to update disciplinary records.
+Trigger:
+HR identifies incorrect or incomplete information in an existing disciplinary action record.
+Business rules:
+BR-001: The system should allow authorized users to update permitted disciplinary action information.
+BR-002: The system should allow replacement or addition of supporting documents for written warnings.
+BR-003: The system should maintain an audit history of changes, including the user and date of modification.
+BR-004: The system should prevent unauthorized users from modifying disciplinary records.
+BR-005: The system should retain the association between the disciplinary action and the employee.
+Information required:
+Existing Disciplinary Action Record
+Updated Disciplinary Action Type (where correction is permitted)
+Updated Incident Date
+Updated Disciplinary Action Date
+Updated Reason
+Updated Description
+Updated Action Taken
+Updated Supporting Document
+Remarks
+US-006 — Delete or Cancel Disciplinary Action Record
+User story:
+As an authorized HR user, I want to cancel an incorrectly created disciplinary action record, so that invalid records are not treated as valid employee disciplinary actions.
+Business value:
+Prevents incorrect disciplinary information from affecting employee records.
+Maintains the integrity of disciplinary information.
+Supports accountability for record corrections.
+Preconditions:
+A disciplinary action record should already exist.
+The user should have the required permission to cancel a record.
+Trigger:
+HR identifies a duplicate, incorrect, or invalid disciplinary action record.
+Business rules:
+BR-001: The system should allow authorized users to cancel an incorrectly created disciplinary action record.
+BR-002: The user should provide a reason for cancellation.
+BR-003: The system should retain the cancelled record for audit purposes rather than permanently deleting it.
+BR-004: The system should record the user and date of cancellation.
+BR-005: Cancelled disciplinary actions should be clearly distinguished from valid records.
+Information required:
+Disciplinary Action Record
+Cancellation Reason
+Cancellation Remarks
+US-007 — View and Download Disciplinary Supporting Documents
+User story:
+As an authorized HR user, I want to view and download disciplinary supporting documents, so that I can access the official documentation associated with an employee's disciplinary action.
+Business value:
+Provides convenient access to disciplinary documentation.
+Supports document verification and record keeping.
+Reduces the need to maintain separate manual document repositories.
+Preconditions:
+A disciplinary action record should exist.
+A supporting document should have been attached.
+The user should have permission to access the document.
+Trigger:
+HR selects a supporting document associated with a disciplinary action record.
+Business rules:
+BR-001: The system should allow authorized users to view attached disciplinary documents.
+BR-002: The system should allow authorized users to download supporting documents.
+BR-003: The system should preserve the association between the document and its disciplinary action record.
+BR-004: The system should prevent unauthorized access to disciplinary documents.
+Information required:
+Employee
+Disciplinary Action Record
+Document Name
+Document Type
+Supporting Document
+US-008 — View Employee Disciplinary Action History
+User story:
+As an authorized HR user, I want to view the complete disciplinary action history of an employee, so that I can track previous disciplinary actions and support informed HR decisions.
+Business value:
+Provides a consolidated disciplinary history.
+Helps HR identify repeated disciplinary incidents.
+Supports consistent employee disciplinary management.
+Preconditions:
+The employee should have one or more disciplinary action records.
+The user should have permission to view disciplinary history.
+Trigger:
+HR accesses the employee's disciplinary action history.
+Business rules:
+BR-001: The system should display all valid disciplinary action records associated with the employee.
+BR-002: The system should display both Oral Warning and Written Warning records.
+BR-003: The system should display the date and reason for each disciplinary action.
+BR-004: The system should distinguish cancelled records from valid disciplinary actions.
+BR-005: The system should allow HR to open individual disciplinary action records for further details.
+Information required:
+Employee
+Disciplinary Action Type
+Incident Date
+Disciplinary Action Date
+Reason
+Action Taken
+Record Status
+Supporting Document

@@ -1,0 +1,645 @@
+Employee Transfer Management
+US-TR-001 — Initiate Employee Transfer Request
+Priority: High
+Actor: Employee
+User story:
+As an employee, I want to submit a transfer request, so that I can request movement to another post or organizational unit based on my career development or personal circumstances.
+Business value:
+Provides employees with a formal channel for requesting transfers.
+Promotes transparency and proper documentation of employee transfer requests.
+Preconditions:
+The employee must have an active employment record.
+The employee must be authenticated and authorized to access the transfer request process.
+Trigger:
+The employee decides to request a transfer.
+Business rules:
+BR-001: Employees may initiate transfer requests through a written request.
+BR-002: A transfer may involve movement to another post of the same grade.
+BR-003: A transfer may take place within the same organizational unit or between different organizational units.
+BR-004: All transfer requests must be discussed with and authorized by the Executive Director.
+Information required:
+Employee identification and employment information.
+Current position and organizational unit.
+Requested position and organizational unit.
+Reason for transfer.
+Proposed transfer type (temporary or permanent).
+Proposed effective date.
+Supporting justification or documents, where applicable.
+Acceptance criteria:
+AC-001: Given an active employee, when the employee accesses the transfer request process, then the system shall allow the employee to initiate a transfer request.
+AC-002: Given a transfer request, when the employee submits all mandatory information, then the system shall register the request.
+AC-003: Given incomplete mandatory information, when the employee attempts to submit the request, then the system shall identify the missing information and prevent submission.
+AC-004: Given a successfully submitted request, when the submission is completed, then the system shall generate a unique request reference.
+AC-005: Given a submitted request, when the employee accesses the request history, then the employee shall be able to view its current status.
+AC-006: Given an unauthorized user, when the user attempts to submit a request on behalf of another employee, then the system shall prevent the unauthorized action.
+AC-007: Given a submitted request, when the transaction is completed, then the system shall maintain an audit record of the submission.
+Edge cases:
+Employee already has a pending transfer request.
+Employee requests transfer to a position that is not vacant.
+Employee submits a request without supporting justification.
+Employee attempts to submit a request while their employment status is inactive.
+Postconditions:
+A transfer request is registered and available for HR review.
+The employee can track the request.
+Dependencies:
+Employee Management.
+Organizational Structure.
+Position Management.
+User Access Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 8.2.1(b) and Section 8.2.2(ii), page 20.
+Open decisions:
+OPEN-001: Should employees be allowed to withdraw submitted transfer requests? Product Owner decision needed. Proposed default: Allow withdrawal before Executive Director authorization.
+US-TR-002 — Initiate Employee Transfer by Management
+Priority: High
+Actor: Head of Work Unit / Finance and Administration Core Team Director
+User story:
+As a Head of Work Unit or Finance and Administration Core Team Director, I want to initiate an employee transfer, so that organizational staffing requirements and operational needs can be addressed.
+Business value:
+Supports organizational workforce planning.
+Enables management to respond to changing operational and staffing requirements.
+Preconditions:
+The initiating officer must have the appropriate authorization.
+The employee must have an active employment record.
+Trigger:
+Management identifies an organizational need requiring employee transfer.
+Business rules:
+BR-005: Transfer may be initiated by the Head of a Work Unit.
+BR-006: Transfer may be initiated by the Finance and Administration Core Team.
+BR-007: The Finance and Administration Core Team Director, in consultation with the Executive Director, may initiate transfers involving Programme Officer positions and above.
+BR-008: CCRDA may initiate temporary or permanent transfers whenever organizational requirements make them necessary.
+BR-009: All transfer requests require discussion with and authorization by the Executive Director.
+Information required:
+Employee identification and current employment information.
+Current position and organizational unit.
+Proposed position and organizational unit.
+Reason and organizational justification.
+Transfer type.
+Proposed effective date.
+Consultation details, where applicable.
+Acceptance criteria:
+AC-008: Given an authorized Head of Work Unit, when the officer identifies a staffing requirement, then the system shall allow the officer to initiate an employee transfer.
+AC-009: Given an authorized Finance and Administration Core Team Director, when a transfer is required, then the system shall allow the Director to initiate the request.
+AC-010: Given a Programme Officer position or above, when the Finance and Administration Core Team Director initiates the transfer, then the system shall require the applicable consultation with the Executive Director to be documented.
+AC-011: Given an unauthorized user, when the user attempts to initiate a management transfer, then the system shall deny the action.
+AC-012: Given an initiated transfer, when the request is submitted, then the system shall record the initiating officer and the justification.
+AC-013: Given a submitted management transfer request, when the submission is completed, then the system shall make the request available for HR review.
+AC-014: Given a submitted request, when the transaction is completed, then the system shall maintain an audit record.
+Edge cases:
+The proposed employee is already subject to another pending transfer.
+The proposed position is not available.
+The required consultation has not taken place.
+The initiating officer does not have authority over the relevant organizational unit.
+Postconditions:
+The management-initiated transfer request is registered and available for HR review.
+Dependencies:
+Employee Management.
+Organizational Structure.
+Position Management.
+User Access Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 8.2.2(ii), (iii) and (v), page 20.
+Open decisions:
+OPEN-002: Should the system allow management to initiate a transfer outside its reporting structure? Product Owner decision needed. Proposed default: Restrict initiation according to authorized organizational responsibilities.
+US-TR-003 — Review and Validate Employee Transfer Request
+Priority: High
+Actor: HR Officer
+User story:
+As an HR Officer, I want to review and validate employee transfer requests, so that all transfers comply with the organization's HRM policy and employment requirements.
+Business value:
+Ensures policy compliance.
+Reduces unauthorized or inappropriate employee movements.
+Promotes consistency in transfer decisions.
+Preconditions:
+A transfer request has been submitted.
+The HR Officer has permission to review transfer requests.
+Trigger:
+A new transfer request is submitted or assigned to HR.
+Business rules:
+BR-010: A transfer is normally movement to another post of the same grade.
+BR-011: Vacant posts may be filled through internal employee transfer.
+BR-012: Transfer consideration shall support stable employment and career development.
+BR-013: Locally recruited employees may not be transferred from their regular job station except for brief assignments not exceeding three months on any one occasion or a total change of assignment.
+BR-014: The transfer request must be reviewed before being submitted for authorization.
+Information required:
+Employee employment status.
+Current and proposed positions.
+Current and proposed organizational units.
+Current and proposed grades.
+Position availability.
+Recruitment category and regular job station, where relevant.
+Transfer justification.
+Employment and career development considerations.
+Acceptance criteria:
+AC-015: Given a submitted transfer request, when HR opens the request, then the system shall display the employee's relevant employment information.
+AC-016: Given a proposed transfer, when HR reviews the current and proposed grades, then the system shall identify whether they are the same.
+AC-017: Given a proposed vacant position, when HR reviews the position, then the system shall display its availability status.
+AC-018: Given a locally recruited employee, when the proposed transfer changes the regular job station, then the system shall flag the request for eligibility review.
+AC-019: Given a brief assignment for a locally recruited employee, when HR reviews the assignment duration, then the system shall identify whether it exceeds three months on any one occasion.
+AC-020: Given a request that does not satisfy applicable policy requirements, when HR completes the review, then the system shall allow HR to document the concern and return or escalate the request.
+AC-021: Given an unauthorized user, when the user attempts to review a transfer request, then the system shall deny access.
+AC-022: Given a completed HR review, when the review is submitted, then the system shall record the reviewer and review outcome.
+Edge cases:
+The proposed position is occupied.
+The employee's grade information is unavailable.
+The employee is locally recruited and the proposed assignment changes their regular job station.
+The transfer request contains inconsistent employment information.
+Postconditions:
+The transfer request is reviewed and either recommended for further processing or returned for clarification.
+Dependencies:
+Employee Management.
+Position Management.
+Organizational Structure.
+HR Policy Configuration.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 8.2.1(a), (c) and Section 8.2.2(i), (iv), page 20.
+Open decisions:
+OPEN-003: What should happen when the proposed transfer involves a different grade? Product Owner decision needed. Proposed default: Refer the case for separate HR assessment rather than automatically treating it as a same-grade transfer.
+US-TR-004 — Consider Employee Personal and Family Circumstances
+Priority: High
+Actor: HR Officer / Finance and Administration Core Team Director
+User story:
+As an HR Officer, I want to assess relevant employee personal and family circumstances before recommending a transfer, so that employees are not negatively affected and their rights are respected.
+Business value:
+Promotes fair and responsible employee transfer decisions.
+Protects employee rights and well-being.
+Supports an inclusive working environment.
+Preconditions:
+A transfer request has been submitted.
+Relevant employee circumstances have been disclosed or are available for authorized review.
+Trigger:
+HR begins assessing a transfer request.
+Business rules:
+BR-015: Gender-related considerations shall be considered.
+BR-016: The circumstances of mothers with small babies shall be considered.
+BR-017: Disability-related considerations shall be considered.
+BR-018: Other relevant family concerns shall be considered.
+BR-019: Transfer decisions shall aim to ensure employees are not negatively affected and their rights are respected.
+Information required:
+Relevant employee circumstances.
+Family-related considerations.
+Disability-related accommodation considerations, where applicable.
+Potential impact of the proposed transfer.
+HR assessment and recommendation.
+Acceptance criteria:
+AC-023: Given a transfer request, when HR assesses the request, then the system shall provide an opportunity to document relevant personal and family considerations.
+AC-024: Given a disclosed disability-related concern, when HR reviews the transfer, then the concern shall be considered as part of the assessment.
+AC-025: Given a mother with a small baby, when HR evaluates the proposed transfer, then the relevant circumstances shall be considered.
+AC-026: Given a potential negative impact on an employee, when HR documents the assessment, then the system shall retain the assessment and recommendation.
+AC-027: Given confidential personal information, when an unauthorized user attempts to access it, then the system shall prevent access.
+AC-028: Given a completed assessment, when HR submits its recommendation, then the system shall retain the assessment outcome and responsible officer.
+Edge cases:
+The employee does not disclose relevant personal circumstances.
+The proposed transfer creates a significant family or accessibility concern.
+Conflicting recommendations arise regarding the employee's circumstances.
+Postconditions:
+Employee-related considerations are documented and available to authorized decision-makers.
+Dependencies:
+Employee Management.
+Transfer Review.
+User Access Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 8.2.2(viii), page 20.
+Open decisions:
+OPEN-004: What level of detail should be recorded for sensitive personal circumstances? Product Owner decision needed. Proposed default: Record only information necessary for the transfer decision and restrict access to authorized HR and management personnel.
+US-TR-005 — Authorize Employee Transfer
+Priority: Critical
+Actor: Executive Director
+User story:
+As the Executive Director, I want to review and authorize employee transfer requests, so that all employee transfers are properly discussed and approved in accordance with the HRM policy.
+Business value:
+Ensures management accountability.
+Prevents unauthorized employee transfers.
+Establishes a clear approval record.
+Preconditions:
+The transfer request has been reviewed by HR.
+The request is submitted to the Executive Director for authorization.
+Trigger:
+A transfer request is submitted for Executive Director authorization.
+Business rules:
+BR-020: All staff transfer requests must be discussed with and authorized by the Executive Director.
+BR-021: Vacant posts may be filled through internal transfer upon Executive Director approval.
+BR-022: No transfer shall be implemented without the required authorization.
+BR-022A: Any delegation of transfer authorization must follow the formally approved delegation arrangement. The authorized delegation arrangement shall be configurable.
+Information required:
+Employee information.
+Current and proposed assignment.
+Transfer reason.
+HR review and recommendation.
+Position availability.
+Transfer type.
+Proposed effective date.
+Supporting documents.
+Authorization and delegation details, where applicable.
+Acceptance criteria:
+AC-029: Given a reviewed transfer request, when the Executive Director opens the request, then the system shall display all relevant information and HR recommendations.
+AC-030: Given a transfer request, when the Executive Director approves it, then the system shall record the authorization decision.
+AC-031: Given a transfer request, when the Executive Director rejects it, then the system shall record the rejection and comments.
+AC-032: Given a transfer request awaiting authorization, when an unauthorized user attempts to approve it, then the system shall deny the action.
+AC-033: Given an unauthorized transfer request, when implementation is attempted, then the system shall prevent implementation.
+AC-034: Given an approved transfer, when the authorization is completed, then the system shall notify the responsible HR personnel.
+AC-035: Given an authorization decision, when the decision is saved, then the system shall maintain an audit record containing the decision and responsible authority.
+AC-035A: Given an approved delegation arrangement, when the Executive Director delegates transfer authorization, then the system shall allow the formally designated authority to authorize transfers within the approved delegation.
+AC-035B: Given an unconfigured or unauthorized delegation, when a person attempts to authorize a transfer, then the system shall deny the authorization.
+Edge cases:
+The Executive Director returns the request for clarification.
+The request is rejected.
+The proposed effective date has already passed.
+The proposed position is no longer available at the time of authorization.
+The Executive Director is unavailable and no valid delegation arrangement exists.
+A delegated authority attempts to authorize a transfer outside the approved delegation.
+Postconditions:
+The transfer request is authorized, rejected, or returned for further review.
+The authorization decision and responsible authority are recorded.
+Dependencies:
+Transfer Request Management.
+HR Review.
+User Access Management.
+Notification Management.
+Authorization Delegation.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 8.2.2(i) and (vi), page 20.
+Applicable CCRDA authorization and delegation policy.
+Open decisions:
+OPEN-005: What delegation arrangement should apply when the Executive Director is unavailable? Product Owner decision needed. Proposed default: The Executive Director remains the designated transfer authority, with formally approved delegation arrangements and delegated authority configurable according to CCRDA management decisions.
+US-TR-006 — Manage Temporary Employee Transfer
+Priority: High
+Actor: HR Officer
+User story:
+As an HR Officer, I want to manage temporary employee transfers, so that CCRDA can address temporary organizational and operational staffing requirements.
+Business value:
+Provides flexibility in workforce allocation.
+Supports temporary organizational staffing needs.
+Maintains records of temporary employee assignments.
+Preconditions:
+A temporary transfer has been initiated.
+The transfer has received the required authorization.
+Trigger:
+An authorized temporary transfer is ready for implementation.
+Business rules:
+BR-023: CCRDA may transfer employees temporarily whenever organizational requirements make it necessary.
+BR-024: Temporary transfers require Executive Director authorization or authorization under an approved delegation arrangement.
+BR-025: Locally recruited employees may undertake brief assignments away from their regular job station for no more than three months on any one occasion, subject to the policy exception.
+BR-026: The system shall distinguish temporary transfers from permanent transfers.
+BR-026A: The applicable duration limit for temporary transfers shall be configurable according to approved CCRDA management decisions.
+Information required:
+Employee information.
+Temporary assignment.
+Assignment reason.
+Assignment start date.
+Expected end date.
+Receiving organizational unit.
+Authorization details.
+Applicable duration limit.
+Acceptance criteria:
+AC-036: Given an authorized temporary transfer, when HR processes the assignment, then the system shall allow the temporary assignment to be recorded.
+AC-037: Given a temporary assignment, when HR records its duration, then the system shall retain the start and expected end dates.
+AC-038: Given a locally recruited employee assigned away from their regular job station, when the assignment is recorded, then the system shall validate the three-month limit for a brief assignment on any one occasion.
+AC-039: Given an assignment exceeding the applicable limit, when HR attempts to process it as a brief assignment, then the system shall flag the policy exception.
+AC-040: Given an unauthorized temporary transfer, when HR attempts to implement it, then the system shall prevent implementation.
+AC-041: Given a temporary transfer, when it is successfully recorded, then the system shall retain the assignment history.
+AC-042: Given an approaching assignment end date, when the configured notification condition is met, then the system shall notify authorized HR personnel.
+AC-042A: Given an approved duration limit, when HR manages a temporary transfer, then the system shall apply the configured duration limit.
+AC-042B: Given an authorized change to the applicable duration limit, when the approved configuration is updated, then subsequent temporary transfer assessments shall use the revised limit.
+Edge cases:
+The assignment is extended.
+The temporary assignment ends earlier than expected.
+The employee is transferred again before the existing temporary assignment ends.
+A locally recruited employee's assignment exceeds the applicable three-month limit.
+The temporary assignment exceeds the configured duration limit.
+No approved duration limit has been established for a category of temporary transfer.
+Postconditions:
+The temporary assignment is recorded and available for monitoring.
+The applicable duration requirements are maintained.
+Dependencies:
+Employee Management.
+Transfer Authorization.
+Organizational Structure.
+Notification Management.
+HR Policy Configuration.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 8.2.1(c) and Section 8.2.2(v), page 20.
+Open decisions:
+OPEN-006: What is the maximum duration of a temporary transfer for employees who are not subject to the locally recruited brief-assignment restriction? Product Owner decision needed. Proposed default: Make the temporary transfer duration configurable according to approved CCRDA management decisions. The three-month restriction for applicable locally recruited employees remains governed by the HRM policy.
+US-TR-007 — Manage Permanent Employee Transfer
+Priority: High
+Actor: HR Officer
+User story:
+As an HR Officer, I want to manage permanent employee transfers, so that employees can be permanently reassigned based on organizational requirements.
+Business value:
+Supports organizational restructuring and workforce allocation.
+Maintains accurate employee assignment information.
+Supports employee career development.
+Preconditions:
+A permanent transfer request has been submitted.
+The transfer has received Executive Director authorization or authorization under an approved delegation arrangement.
+Trigger:
+An authorized permanent transfer is ready for implementation.
+Business rules:
+BR-027: CCRDA may transfer employees permanently whenever organizational requirements make it necessary.
+BR-028: A permanent transfer requires Executive Director authorization or authorization under an approved delegation arrangement.
+BR-029: Transfers should support stable employment and career development.
+BR-030: The transfer shall not be treated as a promotion merely because the employee changes organizational unit.
+Information required:
+Employee information.
+Current assignment.
+New assignment.
+Transfer justification.
+Effective date.
+Approval details.
+Relevant supporting documents.
+Acceptance criteria:
+AC-043: Given an authorized permanent transfer, when HR processes the transfer, then the system shall allow the employee's new assignment to be recorded.
+AC-044: Given a permanent transfer, when HR records the effective date, then the system shall retain the date from which the new assignment applies.
+AC-045: Given an approved permanent transfer, when the new assignment is implemented, then the system shall retain the previous assignment as historical information.
+AC-046: Given a permanent transfer, when the employee's organizational unit changes, then the system shall reflect the new assignment.
+AC-047: Given an unapproved permanent transfer, when HR attempts to implement it, then the system shall prevent implementation.
+AC-048: Given a completed permanent transfer, when the transaction is saved, then the system shall record the responsible HR officer and implementation date.
+Edge cases:
+The employee's proposed new position becomes unavailable.
+The effective date conflicts with another assignment.
+A permanent transfer is requested while a temporary assignment is active.
+Postconditions:
+The employee's permanent assignment is updated.
+Previous employment assignment information remains available.
+Dependencies:
+Employee Management.
+Position Management.
+Transfer Authorization.
+Organizational Structure.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 8.2.2(i), (iv) and (v), page 20.
+Open decisions:
+OPEN-007: Should the employee receive a formal transfer letter? Product Owner decision needed. Proposed default: Yes, subject to confirmation of the organization's document issuance procedure.
+US-TR-008 — Protect Employee Salary During Transfer
+Priority: Critical
+Actor: HR Officer / Payroll Officer
+User story:
+As an HR and Payroll Officer, I want to ensure that employee salary is protected during a transfer, so that employees do not experience unauthorized salary reductions.
+Business value:
+Ensures compliance with salary protection requirements.
+Prevents unauthorized payroll adjustments.
+Protects employee compensation rights.
+Preconditions:
+A transfer request has been reviewed.
+The employee's existing salary information is available to authorized personnel.
+Trigger:
+A transfer is approved and salary implications need to be assessed.
+Business rules:
+BR-031: An employee's salary shall not be reduced unless the transfer involves demotion to a lower post.
+BR-032: Any applicable salary adjustment must follow the authorized organizational process.
+BR-033: Salary information must only be accessible to authorized users.
+BR-033A: Applicable demotion and salary-reduction procedures shall be configurable according to approved CCRDA management decisions.
+Information required:
+Employee's existing salary.
+Proposed salary, where applicable.
+Current position and grade.
+Proposed position and grade.
+Whether the transfer involves demotion.
+Applicable approval and justification.
+Applicable demotion and remuneration procedures.
+Acceptance criteria:
+AC-049: Given an employee transfer, when HR reviews salary implications, then the system shall make the existing salary available to authorized users.
+AC-050: Given a proposed salary reduction, when the transfer does not involve demotion to a lower post, then the system shall flag the reduction as inconsistent with the policy.
+AC-051: Given a transfer involving demotion to a lower post, when the salary is proposed to be reduced, then the system shall allow the case to proceed for the applicable review and authorization.
+AC-052: Given an unauthorized payroll user, when the user attempts to access salary information, then the system shall deny access.
+AC-053: Given an approved salary adjustment, when the change is implemented, then the system shall retain the previous and revised salary history.
+AC-054: Given a completed salary review, when the review is submitted, then the system shall record the responsible officer and decision.
+AC-054A: Given an approved demotion and salary-reduction procedure, when HR assesses a transfer involving demotion, then the system shall apply the applicable configured procedure.
+AC-054B: Given an unauthorized or unapproved salary reduction, when the adjustment is submitted, then the system shall prevent the unauthorized adjustment.
+Edge cases:
+Salary information is unavailable.
+Proposed salary is lower without a demotion.
+Transfer involves a different grade.
+Payroll has already processed the salary for the effective period.
+Demotion procedures have not been approved or configured.
+The proposed salary reduction does not comply with the applicable procedure.
+Postconditions:
+Salary implications are reviewed and documented.
+Unauthorized salary reductions are prevented.
+Approved salary adjustments are recorded.
+Dependencies:
+Employee Management.
+Position Management.
+Payroll Management.
+Transfer Authorization.
+HR Policy Configuration.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 8.2.2(vii), page 20.
+Applicable CCRDA demotion and remuneration procedures.
+Open decisions:
+OPEN-008: What additional authorization and procedures are required when a transfer involves demotion and salary reduction? Product Owner decision needed. Proposed default: Make the applicable demotion and salary-reduction procedures configurable according to approved CCRDA management decisions. Salary reduction remains permissible only where the transfer involves demotion to a lower post and the applicable procedure is followed.
+US-TR-009 — Implement Approved Employee Transfer
+Priority: Critical
+Actor: HR Officer
+User story:
+As an HR Officer, I want to implement an authorized employee transfer, so that the employee's new assignment becomes officially effective in the HR system.
+Business value:
+Ensures accurate employee records.
+Prevents unauthorized changes.
+Maintains consistency between approved transfer decisions and actual assignments.
+Preconditions:
+The transfer has received Executive Director authorization or authorization under an approved delegation arrangement.
+The effective date and new assignment have been confirmed.
+Trigger:
+HR receives an authorized transfer decision.
+Business rules:
+BR-034: Only authorized transfers may be implemented.
+BR-035: The approved transfer details must be followed during implementation.
+BR-036: The effective date must reflect the approved transfer decision.
+BR-037: Previous employee assignment information must remain available for historical reference.
+Information required:
+Employee identification.
+Approved transfer details.
+Previous assignment.
+New assignment.
+Effective date.
+Executive Director authorization or approved delegated authorization.
+Implementation confirmation.
+Acceptance criteria:
+AC-055: Given an approved transfer, when HR initiates implementation, then the system shall display the approved assignment details.
+AC-056: Given an approved transfer, when HR implements it on the effective date, then the system shall update the employee's assignment.
+AC-057: Given an unapproved transfer, when HR attempts implementation, then the system shall prevent the action.
+AC-058: Given a transfer with details different from the approved decision, when HR attempts implementation, then the system shall identify the discrepancy.
+AC-059: Given a successfully implemented transfer, when the employee's record is updated, then the previous assignment shall remain available in the employee's history.
+AC-060: Given a completed implementation, when the transaction is saved, then the system shall record the implementation officer and date.
+Edge cases:
+The transfer effective date has passed.
+The employee's employment status changes before implementation.
+The approved assignment is no longer available.
+The transfer is already implemented.
+Postconditions:
+The employee's assignment reflects the approved transfer.
+Historical assignment information is retained.
+Dependencies:
+Employee Management.
+Transfer Authorization.
+Position Management.
+Organizational Structure.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 8.2.2(i), (vi) and (vii), page 20.
+Open decisions:
+OPEN-009: Should implementation occur automatically on the approved effective date or require HR confirmation? Product Owner decision needed. Proposed default: Require HR confirmation to ensure the approved transfer is actually implemented.
+US-TR-010 — Notify Employee and Relevant Work Units
+Priority: Medium
+Actor: HR Officer
+User story:
+As an HR Officer, I want to notify the employee and relevant organizational units about an approved transfer, so that all concerned parties are informed of the new assignment.
+Business value:
+Improves communication.
+Reduces confusion during employee transitions.
+Supports timely implementation.
+Preconditions:
+The transfer has been authorized.
+The transfer information is available.
+Trigger:
+A transfer is approved or implemented.
+Business rules:
+BR-038: Only approved transfer information may be communicated as an official transfer decision.
+BR-039: Notifications shall reflect the approved transfer details.
+Information required:
+Employee information.
+Current and new assignment.
+Effective date.
+Transfer type.
+Authorization information.
+Relevant releasing and receiving work units.
+Acceptance criteria:
+AC-061: Given an approved transfer, when the approval is recorded, then the system shall make the transfer information available for notification.
+AC-062: Given a completed transfer, when notification is issued, then the employee shall be informed of the new assignment and effective date.
+AC-063: Given a transfer between organizational units, when notification is issued, then the relevant releasing and receiving work units shall be notified.
+AC-064: Given a rejected transfer, when the rejection is recorded, then the system shall make the decision available to the relevant requester.
+AC-065: Given a notification failure, when the notification cannot be delivered, then the system shall retain the notification status for follow-up.
+AC-066: Given a notification transaction, when the notification is processed, then the system shall maintain a notification history.
+Edge cases:
+Employee contact information is unavailable.
+Notification delivery fails.
+The employee's effective date changes after notification.
+Postconditions:
+Relevant stakeholders are informed.
+Notification history is retained.
+Dependencies:
+Transfer Authorization.
+Employee Management.
+Notification Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 8.2.2.
+Notification requirements are proposed system behaviour, not an explicit notification procedure in Section 8.2.
+Open decisions:
+OPEN-010: Which notification channels should be used? Product Owner decision needed. Proposed default: Official organizational email and system notifications.
+US-TR-011 — Maintain Employee Transfer History and Audit Trail
+Priority: High
+Actor: HR Manager
+User story:
+As an HR Manager, I want to maintain a complete history of employee transfers, so that I can monitor employee movements and provide reliable information for management decisions.
+Business value:
+Improves HR record management.
+Supports accountability and transparency.
+Provides reliable historical information for audits and reporting.
+Preconditions:
+Employee transfer records exist.
+The HR Manager has authorized access.
+Trigger:
+A transfer is submitted, reviewed, authorized, rejected, or implemented.
+Business rules:
+BR-040: Transfer decisions and actions shall be traceable.
+BR-041: Previous assignment information shall be retained.
+BR-042: Employee information shall only be accessible to authorized users.
+BR-042A: The retention period for employee transfer records shall be configurable according to approved CCRDA records-retention requirements.
+Information required:
+Employee information.
+Transfer request reference.
+Previous and new assignments.
+Transfer type.
+Transfer reason.
+Approval and rejection details.
+Effective and implementation dates.
+Responsible officers.
+Transaction history.
+Applicable records-retention period.
+Acceptance criteria:
+AC-067: Given an employee with previous transfers, when HR accesses the employee's history, then the system shall display previous and current assignments.
+AC-068: Given a completed transfer, when the transfer record is saved, then the system shall retain its approval and implementation history.
+AC-069: Given an authorized HR Manager, when the manager searches transfer records, then the system shall allow retrieval of relevant records.
+AC-070: Given an unauthorized user, when the user attempts to access confidential transfer information, then the system shall deny access.
+AC-071: Given a transfer record, when an authorized user performs a relevant action, then the system shall maintain an audit record of that action.
+AC-072: Given a transfer history report, when the HR Manager requests it, then the system shall provide the available employee transfer information.
+AC-072A: Given an approved records-retention period, when HR maintains transfer records, then the system shall apply the configured retention period.
+AC-072B: Given an authorized change to the records-retention period, when the approved configuration is updated, then the revised retention period shall apply according to CCRDA's records-management requirements.
+Edge cases:
+Historical records are incomplete.
+Duplicate transfer records exist.
+An employee has multiple transfers.
+An unauthorized user attempts to modify historical information.
+The applicable retention period has not yet been approved.
+A record reaches its configured retention period.
+Postconditions:
+Transfer history is maintained.
+Authorized users can retrieve historical records.
+Records are maintained according to the approved retention requirements.
+Dependencies:
+Employee Management.
+Transfer Management.
+User Access Management.
+Reporting.
+Records Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 8.2, page 20.
+Applicable CCRDA employee personal-file retention and confidentiality requirements.
+Open decisions:
+OPEN-011: What is the official retention period for employee transfer records? Product Owner decision needed. Proposed default: Follow CCRDA's approved employee personal-file retention policy, with the retention period configurable according to approved records-management requirements.
+US-TR-012 — Monitor Temporary Transfer Completion
+Priority: Medium
+Actor: HR Officer / HR Manager
+User story:
+As an HR Officer, I want to monitor temporary employee transfers and their expected completion dates, so that temporary assignments can be properly followed up and closed.
+Business value:
+Improves control over temporary assignments.
+Supports timely return or reassignment of employees.
+Prevents temporary assignment records from remaining unresolved.
+Preconditions:
+A temporary employee transfer has been implemented.
+The expected assignment end date is available.
+Trigger:
+A temporary assignment approaches its expected completion date or reaches its end date.
+Business rules:
+BR-043: Temporary and permanent transfers must be distinguishable.
+BR-044: Temporary assignment periods must be recorded.
+BR-045: Any extension or change must follow the applicable authorization process.
+BR-046: The locally recruited employee's three-month brief-assignment restriction remains applicable.
+BR-046A: The reminder period before temporary assignment completion shall be configurable according to approved CCRDA management decisions.
+Information required:
+Employee information.
+Temporary assignment details.
+Assignment start date.
+Expected end date.
+Actual completion date.
+Extension or return decision.
+Relevant authorization.
+Applicable reminder period.
+Acceptance criteria:
+AC-073: Given an active temporary assignment, when HR accesses the transfer monitoring process, then the system shall display the assignment and expected end date.
+AC-074: Given an approaching assignment end date, when the configured notification condition is met, then the system shall notify authorized HR personnel.
+AC-075: Given a temporary assignment requiring extension, when HR records the extension request, then the system shall require the applicable authorization before extending the assignment.
+AC-076: Given a completed temporary assignment, when HR records its completion, then the system shall close the active assignment.
+AC-077: Given a completed temporary assignment, when the employee returns to the previous assignment, then the system shall update the employee's assignment accordingly.
+AC-078: Given a completed assignment, when the record is closed, then the system shall retain its historical information.
+AC-078A: Given an approved reminder period, when a temporary assignment approaches its expected end date, then the system shall notify authorized HR personnel according to the configured reminder period.
+AC-078B: Given an authorized change to the reminder period, when the approved configuration is updated, then subsequent reminders shall follow the revised configuration.
+Edge cases:
+The temporary assignment is extended.
+The employee returns earlier than expected.
+The assignment end date passes without confirmation.
+The employee receives another transfer before the existing temporary assignment is closed.
+Postconditions:
+The temporary assignment is completed, extended through the applicable authorization process, or escalated for HR follow-up.
+Assignment history remains available.
+Dependencies:
+Temporary Transfer Management.
+Employee Management.
+Transfer Authorization.
+Notification Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 8.2.1(c) and Section 8.2.2(v), page 20.
+Open decisions:
+OPEN-012: How many days before the expected end date should the system notify HR? Product Owner decision needed. Proposed default: 15 calendar days before the expected end date, with the reminder period configurable according to approved CCRDA management decisions.

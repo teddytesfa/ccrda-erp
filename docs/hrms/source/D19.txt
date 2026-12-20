@@ -1,0 +1,274 @@
+US-001 — Add Employee Language Record
+User story:
+As an authorized HR user, I want to add language information to an employee's record, so that the organization can maintain accurate information about the languages spoken and understood by employees.
+Business value:
+Maintains centralized employee language information.
+Supports workforce planning and employee development.
+Helps identify employees with specific language capabilities.
+Supports effective organizational communication.
+Preconditions:
+The employee should have an existing employee record.
+The user should have permission to manage employee language information.
+The language list should be available in the system.
+Trigger:
+HR receives new employee language information or needs to update an employee's profile.
+Business rules:
+BR-001: The system should allow authorized HR users to add language information to an employee's record.
+BR-002: Each language record should be associated with an existing employee.
+BR-003: The system should allow users to select a language from the available language list.
+BR-004: The system should allow users to specify proficiency levels for Speaking, Listening, Reading, and Writing.
+BR-005: The system should support proficiency levels such as Basic, Intermediate, Advanced, Fluent, and Native.
+BR-006: The system should prevent duplicate language records for the same employee.
+BR-007: The system should allow users to record remarks where necessary.
+Information required:
+Employee identification information.
+Language.
+Speaking proficiency level.
+Listening proficiency level.
+Reading proficiency level.
+Writing proficiency level.
+Remarks.
+Record creation date.
+Acceptance criteria:
+AC-001: Given an employee with an existing employee record, when an authorized HR user adds a language, then the system should save the language information and associate it with the employee.
+AC-002: Given a language record, when the user specifies proficiency levels, then the system should save the proficiency information for each applicable skill.
+AC-003: Given an employee already has a language record, when the user attempts to add the same language again, then the system should prevent duplicate records.
+AC-004: Given a language record with missing mandatory information, when the user attempts to save it, then the system should identify the missing information and prevent saving an incomplete record.
+AC-005: Given an invalid proficiency level, when the user attempts to save the record, then the system should display a validation message.
+AC-006: Given a user without the required permission, when the user attempts to add language information, then the system should deny the action.
+AC-007: Given a language record is created, when the operation is completed, then the system should maintain an audit record.
+Edge cases:
+The selected language is already registered for the employee.
+The employee's record does not exist.
+The language is unavailable in the predefined language list.
+One or more proficiency levels are not provided.
+The employee has multiple languages with different proficiency levels.
+Postconditions:
+The employee's language information should be saved.
+The language record should be associated with the employee.
+The creation activity should be recorded in the audit history.
+Dependencies:
+Employee records.
+Language master data.
+User access and permission management.
+Related policies / attachments:
+Employee information management policy.
+Recruitment and workforce planning guidelines.
+Open decisions:
+OPEN-001: Should proficiency levels be mandatory for all four language skills? Proposed default: Allow each skill to have an independently recorded proficiency level.
+OPEN-002: Should the system allow additional languages not included in the predefined language list? Proposed default: Allow authorized users to maintain the language master list.
+US-002 — Update Employee Language Record
+User story:
+As an authorized HR user, I want to update an employee's language information, so that the employee's language proficiency records remain accurate and up to date.
+Business value:
+Maintains accurate employee language information.
+Reflects improvements in employee language proficiency.
+Supports employee development and training decisions.
+Reduces outdated employee information.
+Preconditions:
+The employee should have an existing language record.
+The user should have permission to update employee language information.
+Trigger:
+An employee's language information or proficiency level changes.
+Business rules:
+BR-001: The system should allow authorized HR users to update existing employee language records.
+BR-002: The system should allow users to update language proficiency levels independently for Speaking, Listening, Reading, and Writing.
+BR-003: The system should validate updated information before saving.
+BR-004: The system should maintain the history of changes made to language records.
+BR-005: The system should prevent updates that result in duplicate language records for the same employee.
+BR-006: The system should record the user and date of each update.
+Information required:
+Employee identification information.
+Existing language record.
+Language.
+Updated proficiency levels.
+Remarks.
+Updated by.
+Update date.
+Acceptance criteria:
+AC-001: Given an existing employee language record, when an authorized HR user updates the information, then the system should save the changes.
+AC-002: Given an employee's speaking proficiency changes, when HR updates the record, then the system should update the speaking proficiency without incorrectly changing the other proficiency levels.
+AC-003: Given an update that creates a duplicate language record, when the user attempts to save it, then the system should prevent the duplication.
+AC-004: Given invalid updated information, when the user attempts to save it, then the system should identify the validation errors.
+AC-005: Given a user without the required permission, when the user attempts to update a language record, then the system should deny the action.
+AC-006: Given an employee language record is updated, when the operation is completed, then the system should preserve the previous information in the audit history.
+Edge cases:
+The language record is deleted or unavailable during an update.
+The user attempts to assign an invalid proficiency level.
+The employee's proficiency improves or decreases.
+Multiple users attempt to update the same record.
+The update creates a duplicate language record.
+Postconditions:
+The employee's language information should reflect the latest saved details.
+Previous information should remain traceable through the audit history.
+Dependencies:
+Employee records.
+Employee language records.
+Language master data.
+Audit history.
+User access and permission management.
+Related policies / attachments:
+Employee information management policy.
+Employee record management guidelines.
+Open decisions:
+None.
+US-003 — View Employee Language Information
+User story:
+As an authorized HR user, I want to view an employee's language information, so that I can identify the languages the employee knows and their respective proficiency levels.
+Business value:
+Provides easy access to employee language information.
+Supports recruitment and workforce planning.
+Helps identify employees suitable for language-dependent assignments.
+Improves employee information accessibility.
+Preconditions:
+The employee should have an existing employee record.
+The user should have permission to view employee language information.
+Trigger:
+An authorized user accesses an employee's profile or language information section.
+Business rules:
+BR-001: The system should allow authorized users to view employee language records.
+BR-002: The system should display each recorded language and its corresponding proficiency levels.
+BR-003: The system should display Speaking, Listening, Reading, and Writing proficiency separately.
+BR-004: The system should allow authorized users to view multiple language records associated with an employee.
+BR-005: The system should restrict access to employee language information according to user permissions.
+BR-006: The system should display the latest saved language information.
+Information required:
+Employee identification information.
+Language.
+Speaking proficiency.
+Listening proficiency.
+Reading proficiency.
+Writing proficiency.
+Remarks.
+Record creation and update history.
+Acceptance criteria:
+AC-001: Given an employee with language records, when an authorized HR user views the employee profile, then the system should display the employee's recorded languages.
+AC-002: Given an employee with multiple language records, when HR accesses the language section, then the system should display all recorded languages.
+AC-003: Given an employee language record, when HR views its details, then the system should display the proficiency levels separately for each language skill.
+AC-004: Given an employee without language records, when HR accesses the language section, then the system should indicate that no language information has been recorded.
+AC-005: Given a user without the required permission, when the user attempts to access restricted language information, then the system should deny access.
+AC-006: Given an employee language record has been updated, when HR views the record, then the system should display the latest saved information.
+Edge cases:
+An employee has no recorded language information.
+An employee has multiple language records.
+A language record contains incomplete information.
+The employee's language record is no longer available.
+Postconditions:
+Employee language information should be displayed to authorized users.
+The information should remain associated with the employee's profile.
+Dependencies:
+Employee records.
+Employee language records.
+Language master data.
+User access and permission management.
+Related policies / attachments:
+Employee information management policy.
+Employee data access policy.
+Open decisions:
+None.
+US-004 — Delete Employee Language Record
+User story:
+As an authorized HR user, I want to delete an incorrect or duplicate employee language record, so that employee language information remains accurate and reliable.
+Business value:
+Removes incorrect or duplicate language information.
+Improves the accuracy of employee records.
+Maintains reliable employee information.
+Supports proper employee data management.
+Preconditions:
+An existing employee language record should be available.
+The user should have permission to delete employee language records.
+Trigger:
+HR identifies an incorrect, duplicate, or unnecessary employee language record.
+Business rules:
+BR-001: The system should allow authorized HR users to delete employee language records.
+BR-002: The system should require confirmation before deleting a language record.
+BR-003: The system should maintain an audit record of deleted language information.
+BR-004: The system should record the user, date, and reason for deletion where required by organizational policy.
+BR-005: The system should prevent unauthorized users from deleting employee language records.
+BR-006: The system should preserve deletion history according to the organization's records management policy.
+Information required:
+Employee identification information.
+Language record.
+Deletion reason.
+Deleted by.
+Deletion date.
+Acceptance criteria:
+AC-001: Given an existing language record, when an authorized HR user requests deletion, then the system should ask for confirmation.
+AC-002: Given the user confirms deletion, when the operation is completed, then the system should remove the record from the employee's active language information.
+AC-003: Given the user cancels the deletion confirmation, when the operation is cancelled, then the system should retain the original language record.
+AC-004: Given a user without deletion permission, when the user attempts to delete a language record, then the system should deny the action.
+AC-005: Given a language record is deleted, when the operation is completed, then the system should maintain the applicable deletion audit history.
+Edge cases:
+The selected language record has already been deleted.
+The user attempts to delete a record belonging to another employee without permission.
+The deletion is cancelled by the user.
+Multiple users attempt to delete the same record.
+Postconditions:
+The deleted language record should no longer appear in the employee's active language information.
+The deletion activity should remain traceable through the audit history.
+Dependencies:
+Employee records.
+Employee language records.
+User access and permission management.
+Audit history.
+Related policies / attachments:
+Employee information management policy.
+Records management policy.
+Open decisions:
+OPEN-001: Should deleted language records be permanently deleted or retained in the audit history? Proposed default: Retain deletion history according to the organization's records management policy.
+US-005 — Maintain Language Master Data
+User story:
+As an authorized HR administrator, I want to maintain the list of available languages, so that employees' language information can be recorded using standardized language names.
+Business value:
+Standardizes language information across employee records.
+Prevents inconsistent language naming.
+Supports accurate HR reporting.
+Allows the organization to maintain relevant language options.
+Preconditions:
+The user should have permission to manage language master data.
+Trigger:
+The organization needs to add, update, or deactivate a language in the system.
+Business rules:
+BR-001: The system should allow authorized administrators to add new languages to the language master list.
+BR-002: The system should prevent duplicate language names.
+BR-003: The system should allow authorized administrators to update language descriptions where necessary.
+BR-004: The system should allow administrators to deactivate languages that are no longer required.
+BR-005: The system should not allow deactivated languages to be selected for new employee language records.
+BR-006: Existing employee language records associated with a deactivated language should remain available for historical reference.
+BR-007: The system should maintain an audit history of changes to language master data.
+Information required:
+Language name.
+Language code, where applicable.
+Description.
+Status.
+Created by.
+Creation date.
+Updated by.
+Update date.
+Acceptance criteria:
+AC-001: Given an authorized administrator, when a new language is added with valid information, then the system should save it in the language master list.
+AC-002: Given a language already exists, when the administrator attempts to add the same language again, then the system should prevent duplication.
+AC-003: Given an existing language, when an authorized administrator updates its information, then the system should save the changes.
+AC-004: Given a language is no longer required, when an authorized administrator deactivates it, then the system should prevent its selection for new employee language records.
+AC-005: Given an employee already has a record associated with a deactivated language, when HR views the employee profile, then the system should continue displaying the historical language information.
+AC-006: Given a user without master data management permission, when the user attempts to maintain language master data, then the system should deny the action.
+AC-007: Given language master data is changed, when the operation is completed, then the system should maintain an audit record.
+Edge cases:
+The administrator attempts to add an existing language.
+A language is deactivated while employees are already associated with it.
+A language is updated after being used in employee records.
+The administrator attempts to delete a language already associated with employee records.
+Postconditions:
+The language master list should reflect the latest approved changes.
+Employee language records should remain intact.
+Master data changes should be traceable through the audit history.
+Dependencies:
+Employee language records.
+Master data management.
+User access and permission management.
+Audit history.
+Related policies / attachments:
+Organizational master data management policy.
+Employee information management policy.
+Open decisions:
+None.

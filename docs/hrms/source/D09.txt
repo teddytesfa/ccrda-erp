@@ -1,0 +1,1020 @@
+US-LB-001 — Manage Employee Leave Entitlement
+Priority: High
+Actor: HR Officer
+User story:
+As an HR Officer, I want the system to determine and maintain employee leave entitlements according to the applicable CCRDA HRM policy, so that every eligible employee receives the correct leave entitlement.
+Business value:
+Ensures consistent and policy-compliant leave entitlement determination.
+Reduces manual calculation errors.
+Promotes transparency in employee leave entitlements.
+Preconditions:
+Employee employment records are available.
+Approved leave entitlement rules are established.
+Employee eligibility information is available.
+Trigger:
+An employee becomes eligible for leave.
+A new entitlement period begins.
+An employee's employment status changes.
+HR initiates an entitlement review.
+Business rules:
+BR-001: Leave entitlement should be determined according to the applicable CCRDA HRM policy.
+BR-002: Employee eligibility should be considered when determining entitlement.
+BR-003: Incomplete-year entitlement should be calculated according to the approved proration rule.
+BR-004: Changes in employment status should be considered when determining applicable entitlement.
+BR-005: Only authorized HR personnel should manage or correct entitlement records.
+Information required:
+Employee identification and employment information.
+Employment commencement date and applicable employment status.
+Applicable leave category.
+Entitlement period.
+Approved entitlement rules.
+Calculated entitlement and calculation basis.
+Acceptance criteria:
+AC-001 — Happy path: Given an eligible employee, when entitlement is calculated, then the system should determine the applicable leave entitlement.
+AC-002 — Proration: Given an employee who has not completed a full entitlement year, when entitlement is calculated, then the system should apply the approved proration rule.
+AC-003 — Employment status: Given an employee's employment status changes, when HR updates the employment information, then the system should reflect the applicable entitlement.
+AC-004 — Validation: Given incomplete or incorrect employment information, when entitlement is calculated, then the system should identify the information requiring correction.
+AC-005 — Permission: Given an unauthorized user attempts to change entitlement information, when the action is attempted, then the system should prevent the change.
+AC-006 — Audit: Given an entitlement is created or changed, when the transaction is completed, then the system should maintain its history.
+Edge cases:
+Employee joins during an entitlement year.
+Employee changes employment status during the year.
+Employee has incomplete employment information.
+Employee is not eligible for a particular leave category.
+Entitlement requires historical correction.
+Postconditions:
+Employee entitlement is calculated and maintained.
+Entitlement information is available for balance calculation.
+Changes are recorded for future reference.
+Dependencies:
+Employee master data.
+Approved leave policy.
+Employment status management.
+US-LB-008.
+US-LB-014.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Chapter XV, Sections 15.1–15.12.
+Approved leave entitlement and eligibility provisions.
+Open decisions:
+OPEN-LB-001: What is the approved entitlement calculation and proration method for incomplete entitlement years? Proposed default: Apply the calculation method formally approved by CCRDA.
+OPEN-LB-002: How should employment status changes affect leave entitlement? Proposed default: Apply the applicable approved HRM policy interpretation.
+US-LB-002 — Calculate and Maintain Employee Leave Balance
+Priority: High
+Actor: HR Officer / System
+User story:
+As an HR Officer, I want the system to calculate and maintain employee leave balances, so that balances accurately reflect entitlement, accrual, utilization, reservations, adjustments, and carry-forward.
+Business value:
+Ensures accurate and up-to-date leave balances.
+Reduces manual reconciliation.
+Provides reliable information for leave planning and administration.
+Preconditions:
+Employee entitlement information is available.
+Approved accrual rules are established.
+Applicable leave categories are configured.
+Leave transactions are recorded.
+Trigger:
+A new entitlement is established.
+An accrual period is completed.
+Leave is approved or utilized.
+An authorized adjustment is processed.
+Carry-forward or expiration is processed.
+Business rules:
+BR-006: Leave balances should be maintained separately by leave category.
+BR-007: Balance calculations should follow approved entitlement and accrual rules.
+BR-008: Accrual frequency and rounding should follow HR-approved rules.
+BR-009: Approved future leave should be reserved against the available balance.
+BR-010: Actual leave utilization should determine the final deduction.
+BR-011: Rejected or cancelled leave should not remain reserved.
+BR-012: Every balance change should have a corresponding transaction history.
+BR-013: A single leave transaction should not be deducted more than once.
+Information required:
+Employee entitlement.
+Leave category.
+Entitlement period.
+Accrued leave.
+Reserved leave.
+Utilized leave.
+Carried-forward leave.
+Expired leave.
+Authorized adjustments.
+Available leave balance.
+Acceptance criteria:
+AC-007 — Happy path: Given an employee with approved entitlement, when the balance is calculated, then the system should display the applicable leave balance.
+AC-008 — Accrual: Given an employee earns leave periodically, when the accrual period is completed, then the system should update the balance according to the approved rule.
+AC-009 — Reservation: Given a future leave request is approved, when approval is completed, then the system should reserve the applicable leave days.
+AC-010 — Utilization: Given approved leave has been utilized, when actual utilization is recorded, then the system should deduct the utilized days.
+AC-011 — Cancellation: Given reserved leave is cancelled, when cancellation is approved or recorded according to the applicable process, then the system should release the corresponding reservation.
+AC-012 — Validation: Given duplicate or incorrect accrual information is identified, when the balance is processed, then the system should prevent duplicate transactions.
+AC-013 — Permission: Given an unauthorized user attempts to modify a balance, when the action is attempted, then the system should prevent the modification.
+AC-014 — Audit: Given a balance changes, when the transaction is completed, then the system should maintain the corresponding transaction history.
+Edge cases:
+Negative balance resulting from an exceptional authorized situation.
+Incorrect or duplicate accrual.
+Rounding differences.
+Employee has multiple leave categories.
+Leave is approved but not yet utilized.
+Leave utilization is recorded for fewer days than originally approved.
+Postconditions:
+Employee leave balance is updated.
+Reserved and utilized leave are distinguishable.
+Balance transactions are traceable.
+Dependencies:
+US-LB-001.
+US-LB-003.
+US-LB-004.
+US-LB-006.
+US-LB-007.
+US-LB-009.
+US-LB-014.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Chapter XV.
+Approved leave accrual and balance calculation rules.
+Open decisions:
+OPEN-LB-003: What accrual frequency and rounding method should apply? Proposed default: Configure according to approved HR policy.
+OPEN-LB-004: How should exceptional negative leave balances be handled? Proposed default: Prohibit negative balances unless explicitly authorized under approved policy.
+OPEN-LB-005: When should approved future leave be deducted from the balance? Proposed default: Reserve upon approval and deduct upon actual utilization.
+US-LB-003 — Submit Employee Leave Request
+Priority: High
+Actor: Employee
+User story:
+As an employee, I want to submit a leave request by specifying the leave category, requested dates, and required supporting information, so that my leave can be reviewed and approved through the established workflow.
+Business value:
+Simplifies employee leave applications.
+Improves transparency and accountability.
+Reduces manual leave request processing.
+Preconditions:
+Employee is registered in the HRM system.
+Employee has an active Employee Leave Record.
+Employee is eligible for the requested leave category.
+Applicable leave rules are configured.
+Employee has access to the leave management process.
+Trigger:
+Employee intends to take leave and initiates a leave request.
+Business rules:
+BR-014: Employees should submit leave requests according to applicable HRM policy.
+BR-015: Requests should identify the leave category and requested dates.
+BR-016: Reasons and supporting documents should be provided where required.
+BR-017: Employee eligibility should be checked before submission.
+BR-018: Available leave balance should be validated before submission.
+BR-019: Overlapping approved leave and conflicting requests should be checked.
+BR-020: Submission alone should not constitute leave approval.
+BR-021: Requests should be linked to the employee's Employee Leave Record.
+BR-022: Requests should be routed through the authorized approval workflow.
+Information required:
+Employee information and Employee Leave Record reference.
+Requested leave category.
+Leave start and end dates.
+Requested leave duration.
+Reason for leave, where required.
+Supporting documentation, where required.
+Relevant contact or handover information, where required.
+Acceptance criteria:
+AC-015 — Happy path: Given an eligible employee with an Employee Leave Record, when a complete leave request is submitted, then the system should register the request and associate it with the employee's leave record.
+AC-016 — Validation: Given mandatory information is missing, when the employee attempts submission, then the system should identify the missing information.
+AC-017 — Balance validation: Given the requested leave exceeds the available balance, when the employee submits the request, then the system should identify the balance insufficiency.
+AC-018 — Eligibility: Given an employee is not eligible for a leave category, when the employee attempts to submit the request, then the system should prevent an invalid submission.
+AC-019 — Supporting documents: Given supporting documentation is mandatory, when the request is submitted without the required documents, then the system should identify the missing documents.
+AC-020 — Duplicate and overlap validation: Given a request overlaps with an existing approved leave or conflicting request, when submission is attempted, then the system should identify the conflict.
+AC-021 — Notification: Given a request is successfully submitted, when registration is completed, then the system should notify the responsible approver.
+AC-022 — Audit: Given a request is submitted, when registration is completed, then the system should maintain the request history and reference.
+Edge cases:
+Requested dates overlap with existing approved leave.
+Requested duration exceeds available balance.
+Employee submits duplicate requests.
+Supporting documents are missing.
+Employee submits outside applicable eligibility conditions.
+Employee attempts to submit a request during an existing leave period.
+Employee has no Employee Leave Record.
+Postconditions:
+Leave request is registered.
+Request receives a reference and initial status.
+Request is linked to the employee's leave record.
+Request is available for authorized review.
+Relevant approver is notified.
+Dependencies:
+US-LB-001.
+US-LB-002.
+US-LB-004.
+US-LB-014.
+Employee master data.
+Organizational structure and approval configuration.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Chapter XV.
+Applicable leave application and supporting-document requirements.
+Open decisions:
+OPEN-LB-006: What are the required advance-notice periods for each leave category? Proposed default: Apply the approved policy requirements for each category.
+OPEN-LB-007: Which leave categories require supporting documents? Proposed default: Configure requirements according to approved HR policy.
+US-LB-004 — Review and Approve or Reject Leave Requests
+Priority: High
+Actor: Immediate Supervisor / Authorized Approver / HR Officer
+User story:
+As an authorized approver, I want to review, approve, reject, or return employee leave requests, so that leave decisions follow CCRDA's authorized approval process.
+Business value:
+Strengthens approval accountability.
+Ensures leave decisions follow the authorized hierarchy.
+Reduces delays and unauthorized approvals.
+Preconditions:
+A leave request has been successfully submitted.
+The responsible approver is identified.
+Approval authority is configured.
+Required supporting information is available.
+Trigger:
+An employee submits a leave request.
+A returned request is resubmitted.
+An authorized approver opens a pending request.
+Business rules:
+BR-023: Leave requests should follow the approved CCRDA authorization hierarchy.
+BR-024: Only authorized personnel should approve or reject requests.
+BR-025: Approvers should review employee eligibility, leave balance, dates, and supporting information.
+BR-026: Rejections should include documented reasons.
+BR-027: Returned requests should identify the required corrections.
+BR-028: Approved requests should initiate leave reservation.
+BR-029: Decisions should be communicated to the employee and relevant HR personnel.
+BR-030: All approval decisions should be traceable.
+BR-031: Approval decisions should be linked to the corresponding Employee Leave Record.
+Information required:
+Employee and organizational information.
+Employee Leave Record reference.
+Leave request details.
+Applicable leave balance.
+Supporting documents.
+Approval authority.
+Previous review decisions.
+Approval, rejection, or return reasons.
+Acceptance criteria:
+AC-023 — Happy path: Given a submitted leave request, when it reaches the responsible approver, then the system should make it available for review.
+AC-024 — Approval: Given a valid request, when an authorized approver approves it, then the system should update the request status and initiate leave reservation.
+AC-025 — Rejection: Given an approver rejects a request, when the decision is submitted, then the system should require a reason and update the request status.
+AC-026 — Return: Given additional information is required, when the approver returns a request, then the system should communicate the required corrections.
+AC-027 — Permission: Given an unauthorized user attempts to approve or reject a request, when the action is attempted, then the system should prevent the action.
+AC-028 — Notification: Given a decision is recorded, when the request status changes, then the system should notify the employee and relevant personnel.
+AC-029 — Audit: Given an approval decision is made, when the decision is recorded, then the system should retain the approver, decision, date, and reason.
+AC-030 — Resubmission: Given a returned request is corrected, when the employee resubmits it, then the system should route it through the applicable review process.
+AC-031 — Employee record association: Given a leave request is approved or rejected, when the decision is recorded, then the system should maintain the decision in the corresponding Employee Leave Record.
+Edge cases:
+Approver is unavailable.
+Request is submitted to an incorrect approver.
+Unauthorized user attempts approval.
+Multiple approval levels have different decisions.
+Request is withdrawn while under review.
+Employee's balance changes before final approval.
+Postconditions:
+Request receives an approved, rejected, or returned status.
+Approved leave is reserved.
+Employee and relevant personnel are notified.
+Decision history is maintained in the employee's leave record.
+Dependencies:
+US-LB-003.
+US-LB-002.
+US-LB-014.
+Employee organizational structure.
+Approval authority configuration.
+Notification services.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Chapter XV.
+Approved leave authorization and delegation provisions.
+Open decisions:
+OPEN-LB-008: What approval hierarchy and approval levels apply to different leave categories? Proposed default: Use the officially approved CCRDA delegation and approval structure.
+OPEN-LB-009: How should requests be handled when the immediate supervisor is unavailable? Proposed default: Allow authorized delegation according to approved authority rules.
+US-LB-005 — View Employee Leave Balance and History
+Priority: High
+Actor: Employee / HR Officer / Authorized Manager
+User story:
+As an employee, I want to view my leave balance and leave transaction history, so that I can understand my entitlement, accrued leave, reservations, utilization, and remaining balance.
+Business value:
+Improves employee access to leave information.
+Promotes transparency and trust.
+Reduces routine HR inquiries.
+Preconditions:
+Employee Leave Record is available.
+Employee leave information is available.
+User is authenticated.
+Appropriate access permissions are assigned.
+Trigger:
+Employee or authorized personnel requests leave balance or history information.
+Business rules:
+BR-032: Employees should access their own leave records.
+BR-033: HR personnel and managers should access employee information according to assigned permissions.
+BR-034: The system should distinguish entitlement, accrual, reserved, utilized, and available leave.
+BR-035: Leave history should reflect recorded transactions.
+BR-036: Historical records should not be modified by unauthorized users.
+BR-037: Leave balances and histories should be retrieved from the corresponding Employee Leave Record.
+Information required:
+Employee information.
+Employee Leave Record.
+Leave categories.
+Entitlement and accrual.
+Reserved leave.
+Utilized leave.
+Available balance.
+Carry-forward and expiration transactions.
+Adjustment history.
+Leave request and approval history.
+Acceptance criteria:
+AC-032 — Happy path: Given an employee accesses the leave module, when the employee views the balance, then the system should display the applicable leave categories and balances.
+AC-033 — History: Given an employee has leave transactions, when the employee views the history, then the system should display the relevant transactions.
+AC-034 — Balance transparency: Given an employee has reserved leave, when the balance is displayed, then the system should distinguish reserved leave from available leave.
+AC-035 — Permission: Given a user attempts to access another employee's records without authorization, when access is attempted, then the system should prevent unauthorized access.
+AC-036 — No records: Given no leave transactions exist, when the employee views the history, then the system should indicate that no transactions are available.
+AC-037 — Audit: Given leave history is reviewed, when an authorized user accesses the records, then the system should maintain appropriate access history where required.
+Edge cases:
+No leave transactions exist.
+Balance has not yet been calculated.
+User attempts unauthorized access.
+Historical records require correction.
+Employee has multiple leave categories.
+Postconditions:
+Authorized user views applicable leave information.
+No unauthorized information is disclosed.
+Leave history remains unchanged.
+Dependencies:
+US-LB-001.
+US-LB-002.
+US-LB-003.
+US-LB-004.
+US-LB-014.
+User access permissions.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Chapter XV.
+Applicable employee information confidentiality and access policies.
+Open decisions:
+OPEN-LB-010: Which management levels may view employee leave balances and histories? Proposed default: Apply role-based access according to approved CCRDA authority.
+US-LB-006 — Manage Leave Carry-Forward
+Priority: High
+Actor: HR Officer / Authorized Approver
+User story:
+As an HR Officer, I want the system to manage eligible unused leave carried forward from one entitlement period to another, so that carry-forward is handled according to CCRDA policy.
+Business value:
+Ensures consistent application of carry-forward rules.
+Reduces manual carry-forward calculations.
+Maintains accurate historical leave balances.
+Preconditions:
+Employee Leave Record is available.
+Employee leave balances are available.
+Applicable carry-forward rules are approved.
+The entitlement period is identifiable.
+Required approval authority is configured.
+Trigger:
+An entitlement period ends.
+HR initiates the carry-forward process.
+An employee requests exceptional carry-forward where permitted.
+Business rules:
+BR-038: Carry-forward should follow approved policy limits and eligibility requirements.
+BR-039: Only eligible unused leave should be considered.
+BR-040: Required justifications should be documented.
+BR-041: Special approval should be obtained where required.
+BR-042: The system should maintain the carried-forward amount and source entitlement period.
+BR-043: Approved carry-forward should update the applicable new-period balance.
+BR-044: Carry-forward transactions should be linked to the employee's Employee Leave Record.
+Information required:
+Employee information.
+Employee Leave Record.
+Previous entitlement period.
+Unused leave balance.
+Eligible carry-forward amount.
+Applicable carry-forward limits.
+Justification where required.
+Approval decision and authority.
+New entitlement period.
+Acceptance criteria:
+AC-038 — Happy path: Given an employee has eligible unused leave, when carry-forward is processed, then the system should calculate the eligible amount.
+AC-039 — Policy validation: Given the requested amount exceeds the approved limit, when carry-forward is processed, then the system should identify the excess amount.
+AC-040 — Justification: Given justification is required, when HR submits carry-forward without justification, then the system should prevent incomplete submission.
+AC-041 — Approval: Given special approval is required, when carry-forward is submitted, then the system should route it to the authorized approver.
+AC-042 — Approval outcome: Given carry-forward is approved, when processing is completed, then the system should update the new-period balance.
+AC-043 — Rejection: Given carry-forward is rejected, when the decision is recorded, then the system should not add the rejected amount to the new-period balance.
+AC-044 — Audit: Given carry-forward is processed, when the transaction is completed, then the system should retain the source period, amount, and approval history in the Employee Leave Record.
+Edge cases:
+Employee has no eligible unused leave.
+Requested carry-forward exceeds the policy limit.
+Required justification is missing.
+Carry-forward approval is rejected.
+Previous-period balance is disputed.
+Employee separates before carry-forward processing.
+Postconditions:
+Eligible carry-forward is recorded.
+New-period balance is updated where approved.
+Carry-forward history is maintained.
+Dependencies:
+US-LB-002.
+US-LB-007.
+US-LB-014.
+Approved carry-forward policy.
+Approval configuration.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Chapter XV.
+Approved carry-forward provisions.
+Open decisions:
+OPEN-LB-011: What is the maximum carry-forward entitlement and applicable eligibility period? Proposed default: Apply the limit and period explicitly approved by CCRDA.
+OPEN-LB-012: Which positions or circumstances qualify for exceptional carry-forward? Proposed default: Apply approved policy exceptions with documented authorization.
+US-LB-007 — Manage Leave Expiration
+Priority: Medium
+Actor: HR Officer / System
+User story:
+As an HR Officer, I want the system to identify and manage leave approaching or reaching its expiration date, so that leave is administered according to applicable CCRDA policy.
+Business value:
+Ensures timely application of expiration rules.
+Reduces errors in leave balance reconciliation.
+Improves visibility of leave approaching expiration.
+Preconditions:
+Employee Leave Record is available.
+Leave balances are maintained.
+Approved expiration rules are available.
+Applicable leave categories and entitlement periods are identifiable.
+Trigger:
+Leave approaches its approved expiration date.
+An expiration processing period is reached.
+HR initiates an expiration review.
+Business rules:
+BR-045: Leave expiration should follow approved HRM policy.
+BR-046: Only leave subject to expiration should be processed.
+BR-047: The system should identify affected balances before expiration.
+BR-048: Expired leave should be recorded in the employee transaction history.
+BR-049: Leave exempt from expiration should not be expired.
+BR-050: Carry-forward leave should follow its applicable expiration provisions.
+BR-051: Expiration transactions should be linked to the employee's Employee Leave Record.
+Information required:
+Employee information.
+Employee Leave Record.
+Leave category.
+Entitlement period.
+Unused leave balance.
+Applicable expiration date.
+Expiration rule.
+Expired leave amount.
+Relevant notification and transaction history.
+Acceptance criteria:
+AC-045 — Identification: Given leave is subject to expiration, when its expiration date approaches, then the system should identify the affected balance.
+AC-046 — Expiration: Given leave reaches its approved expiration date, when the expiration process is executed, then the system should update the applicable balance.
+AC-047 — Exemption: Given leave is exempt from expiration, when the expiration process runs, then the system should not expire that leave.
+AC-048 — Validation: Given an expiration rule is missing or unclear, when expiration processing is initiated, then the system should identify the records requiring HR review.
+AC-049 — Notification: Given leave is approaching expiration, when the configured notification condition is met, then the system should notify the relevant personnel.
+AC-050 — Audit: Given leave expires, when the transaction is completed, then the system should maintain the expired amount and relevant entitlement period in the Employee Leave Record.
+Edge cases:
+Leave has no defined expiration date.
+Expiration rules change.
+Leave is incorrectly identified as expired.
+Carry-forward leave has a separate expiration rule.
+Employee has an approved leave request covering the affected period.
+Postconditions:
+Applicable expired leave is processed.
+Exempt leave remains unchanged.
+Expiration history is maintained.
+Dependencies:
+US-LB-002.
+US-LB-006.
+US-LB-013.
+US-LB-014.
+Approved leave expiration rules.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Chapter XV.
+Approved leave expiration and carry-forward provisions.
+Open decisions:
+OPEN-LB-013: Which leave categories are subject to expiration, and when does expiration occur? Proposed default: Configure expiration only for categories and periods explicitly covered by approved policy.
+US-LB-008 — Manage Leave Categories
+Priority: High
+Actor: HR Administrator / HR Officer
+User story:
+As an HR Administrator, I want the system to maintain approved leave categories and their applicable rules, so that different leave types are administered consistently.
+Business value:
+Ensures consistent administration of different leave categories.
+Supports policy-based leave configuration.
+Reduces errors caused by inconsistent leave classification.
+Preconditions:
+Approved leave categories are identified.
+Applicable policy provisions are available.
+HR administrative permissions are assigned.
+Trigger:
+A new leave category is approved.
+An existing category requires modification.
+An existing category is discontinued.
+HR reviews leave category compliance.
+Business rules:
+BR-052: Leave categories should be based on approved HRM policy.
+BR-053: Each category should follow its applicable entitlement, eligibility, utilization, documentation, and approval requirements.
+BR-054: Leave balances should be maintained separately by category.
+BR-055: Only authorized personnel should maintain leave category rules.
+BR-056: Changes to category rules should retain their history.
+BR-057: Discontinued categories should not invalidate historical leave records.
+Information required:
+Approved leave category.
+Category description and purpose.
+Applicable eligibility conditions.
+Entitlement rules.
+Accrual rules, where applicable.
+Documentation requirements.
+Approval requirements.
+Utilization and expiration provisions.
+Effective dates of applicable rules.
+Acceptance criteria:
+AC-051 — Happy path: Given an approved leave category exists, when an authorized HR Administrator maintains it, then the system should make it available according to its applicable rules.
+AC-052 — Category validation: Given an employee requests a leave category, when the request is submitted, then the system should apply the relevant category requirements.
+AC-053 — Documentation: Given a category requires supporting documents, when an employee requests that leave, then the system should enforce the documentation requirements.
+AC-054 — Permission: Given an unauthorized user attempts to change category rules, when the action is attempted, then the system should prevent the change.
+AC-055 — Change history: Given an authorized user changes a category rule, when the change is saved, then the system should retain the previous and revised information.
+AC-056 — Discontinuation: Given a leave category is discontinued, when the change becomes effective, then the system should preserve historical records associated with that category.
+AC-057 — Audit: Given a category is created, modified, or discontinued, when the action is completed, then the system should maintain the responsible user's activity history.
+Edge cases:
+A category is discontinued.
+Category rules change during an entitlement period.
+An employee requests an unavailable category.
+Existing records refer to a discontinued category.
+Two categories have conflicting policy requirements.
+Postconditions:
+Approved leave categories are maintained.
+Applicable rules are available for leave processing.
+Category changes remain traceable.
+Dependencies:
+Approved HRM policy.
+US-LB-001.
+US-LB-002.
+US-LB-014.
+User access permissions.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Chapter XV, Sections 15.1–15.12.
+Approved leave category provisions.
+Open decisions:
+OPEN-LB-014: What is the final approved list of leave categories and their applicable rules? Proposed default: Use only categories formally recognized by CCRDA HRM policy.
+US-LB-009 — Adjust Employee Leave Balance
+Priority: High
+Actor: HR Officer / Authorized HR Manager
+User story:
+As an authorized HR Officer, I want to correct employee leave balances through controlled adjustments, so that errors and approved exceptional changes are properly reflected.
+Business value:
+Ensures accurate employee leave balances.
+Supports correction of administrative errors.
+Strengthens accountability and control over leave records.
+Preconditions:
+Employee Leave Record exists.
+Employee leave balance exists.
+A valid reason for adjustment is identified.
+Authorized HR personnel are available.
+Applicable approval authority is configured.
+Trigger:
+An error is identified in an employee's leave balance.
+An approved exceptional adjustment is required.
+HR initiates a balance correction.
+Business rules:
+BR-058: Only authorized personnel should initiate leave balance adjustments.
+BR-059: Every adjustment should have a documented reason.
+BR-060: Adjustments should follow applicable approval requirements.
+BR-061: Approved adjustments should update the employee's balance.
+BR-062: Rejected adjustments should not change the balance.
+BR-063: Adjustments should not overwrite or erase previous transactions.
+BR-064: The original balance, adjustment amount, reason, authorization, and transaction history should be retained.
+BR-065: Adjustments should be linked to the employee's Employee Leave Record.
+Information required:
+Employee information.
+Employee Leave Record.
+Existing leave balance.
+Leave category.
+Adjustment amount.
+Adjustment reason.
+Supporting justification, where required.
+Requesting officer.
+Approving authority.
+Adjustment decision and date.
+Acceptance criteria:
+AC-058 — Happy path: Given an employee's balance requires correction, when an authorized HR Officer submits an adjustment, then the system should register the adjustment request.
+AC-059 — Mandatory justification: Given an adjustment is submitted without a reason, when the request is submitted, then the system should prevent incomplete submission.
+AC-060 — Approval: Given an adjustment requires approval, when it is submitted, then the system should route it to the authorized approver.
+AC-061 — Approved adjustment: Given an adjustment is approved, when it is processed, then the system should update the employee's balance.
+AC-062 — Rejected adjustment: Given an adjustment is rejected, when the decision is recorded, then the employee's balance should remain unchanged.
+AC-063 — Permission: Given an unauthorized user attempts to adjust a balance, when the action is attempted, then the system should prevent the action.
+AC-064 — Duplicate validation: Given a duplicate adjustment is submitted, when the system validates the request, then it should identify the duplicate transaction.
+AC-065 — Audit: Given an adjustment is processed, when its history is reviewed, then the system should display the original balance, adjustment, reason, authorizing person, and transaction history.
+Edge cases:
+Adjustment results in an invalid balance.
+Duplicate adjustment is submitted.
+Supporting justification is missing.
+Unauthorized user attempts an adjustment.
+Adjustment relates to a closed entitlement period.
+Historical balance correction affects previous transactions.
+Postconditions:
+Approved adjustments are reflected in the balance.
+Rejected adjustments leave the balance unchanged.
+All adjustment activities are traceable.
+Dependencies:
+US-LB-002.
+US-LB-014.
+Approval authority configuration.
+Audit history.
+Employee master data.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Chapter XV.
+Approved HR authorization and adjustment provisions.
+Open decisions:
+OPEN-LB-015: Which levels of HR authority may approve different adjustment amounts or circumstances? Proposed default: Apply the approved CCRDA delegation of authority.
+OPEN-LB-016: What supporting evidence is required for balance adjustments? Proposed default: Require documented justification and supporting evidence where applicable.
+US-LB-010 — Manage Leave Settlement During Employee Separation
+Priority: High
+Actor: HR Officer / Finance or Payroll Officer / Authorized Approver
+User story:
+As an HR Officer, I want the system to calculate and manage outstanding employee leave balances during separation, so that eligible leave settlement is processed through the authorized HR, Finance, and Payroll workflow.
+Business value:
+Supports accurate employee final settlement.
+Ensures compliance with approved separation procedures.
+Improves coordination between HR and Finance/Payroll.
+Preconditions:
+Employee separation is initiated or confirmed.
+Employee Leave Record is available.
+Employee leave balance is available.
+Applicable settlement provisions are approved.
+HR and Finance/Payroll responsibilities are established.
+Trigger:
+Employee separation is initiated.
+HR requests leave settlement calculation.
+Employee final settlement processing begins.
+Business rules:
+BR-066: Leave settlement should follow applicable HRM policy and approved separation procedures.
+BR-067: Outstanding leave balance should be determined as of the applicable separation date.
+BR-068: Only eligible leave should be considered for settlement.
+BR-069: Outstanding requests and reserved leave should be considered during settlement reconciliation.
+BR-070: Settlement should follow the approved HR and Finance/Payroll workflow.
+BR-071: Settlement decisions and processing records should be maintained.
+BR-072: Settlement should not be finalized while unresolved balance discrepancies remain, unless formally authorized.
+BR-073: Settlement information should be maintained in the employee's Employee Leave Record.
+Information required:
+Employee separation information.
+Employee Leave Record.
+Applicable separation date.
+Employee leave entitlement.
+Accrued leave balance.
+Utilized leave.
+Reserved leave.
+Eligible outstanding leave.
+Applicable settlement rules.
+HR review and approval.
+Finance/Payroll processing information.
+Settlement decision and status.
+Acceptance criteria:
+AC-066 — Happy path: Given an employee is undergoing separation, when HR initiates leave settlement, then the system should determine the outstanding leave balance.
+AC-067 — Eligibility: Given an outstanding balance is calculated, when settlement eligibility is assessed, then the system should apply the approved settlement rules.
+AC-068 — Outstanding requests: Given an employee has pending or reserved leave, when settlement is initiated, then the system should identify the outstanding leave transactions for reconciliation.
+AC-069 — Approval: Given settlement requires multiple approvals, when HR submits the settlement, then the system should route it through the configured approval workflow.
+AC-070 — Finance/Payroll: Given settlement reaches Finance/Payroll, when the applicable processing is completed, then the system should record the settlement status.
+AC-071 — Rejection or return: Given settlement is rejected or returned, when the decision is recorded, then the system should retain the reason and allow appropriate follow-up.
+AC-072 — Validation: Given a negative or disputed leave balance exists, when settlement is initiated, then the system should identify the discrepancy for review.
+AC-073 — Audit: Given settlement is processed, when the transaction is completed, then the system should maintain the calculation, approvals, and processing history.
+Edge cases:
+Employee has outstanding leave requests.
+Employee has reserved future leave.
+Employee has a negative or disputed balance.
+Settlement is returned for correction.
+Separation date changes during settlement processing.
+Employee has outstanding carry-forward or expired leave.
+Postconditions:
+Eligible leave settlement is calculated.
+Required approvals are recorded.
+Finance/Payroll processing status is maintained.
+Employee leave settlement records are updated.
+Dependencies:
+US-LB-002.
+US-LB-005.
+US-LB-014.
+Employee separation management.
+Finance/Payroll workflow.
+Approval authority configuration.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Chapter XV.
+Approved employee separation and final settlement provisions.
+Applicable Finance/Payroll procedures.
+Open decisions:
+OPEN-LB-017: Which leave categories qualify for financial settlement during separation? Proposed default: Settle only leave categories explicitly eligible under approved CCRDA policy.
+OPEN-LB-018: What is the approved settlement calculation method? Proposed default: Apply the officially approved HR and Finance/Payroll calculation rules.
+OPEN-LB-019: Which separation circumstances affect settlement eligibility? Proposed default: Apply the approved separation and settlement provisions.
+US-LB-011 — Generate Leave Management Reports
+Priority: High
+Actor: HR Officer / HR Manager / Authorized Management
+User story:
+As an HR Manager, I want to generate leave management reports, so that I can monitor employee leave balances, utilization, requests, approvals, and settlement activities.
+Business value:
+Supports evidence-based HR management decisions.
+Improves workforce and leave planning.
+Provides management visibility into leave utilization and outstanding balances.
+Preconditions:
+Leave management transactions are recorded.
+User has reporting permissions.
+Reporting periods and organizational information are available.
+Trigger:
+HR or management requests a leave management report.
+A periodic management reporting period is reached.
+An authorized user initiates a leave analysis.
+Business rules:
+BR-074: Reports should use recorded leave information.
+BR-075: Access to reports should follow assigned permissions.
+BR-076: Reports should support relevant organizational units and reporting periods.
+BR-077: Reports should distinguish approved, pending, rejected, reserved, and utilized leave where applicable.
+BR-078: Report information should reflect the latest available records.
+BR-079: Sensitive employee information should only be accessible to authorized users.
+BR-080: Employee-specific leave reports should be based on the corresponding Employee Leave Records.
+Information required:
+Employee information.
+Employee Leave Record.
+Organizational unit.
+Leave category.
+Reporting period.
+Entitlement and balance information.
+Leave utilization.
+Pending and approved requests.
+Carry-forward and expiration records.
+Leave adjustments.
+Settlement information.
+Acceptance criteria:
+AC-074 — Happy path: Given an authorized user accesses leave reports, when a report is requested, then the system should generate the report using available leave records.
+AC-075 — Reporting period: Given a user selects a reporting period, when the report is generated, then the system should restrict the information to that period.
+AC-076 — Balance report: Given an HR Manager requests employee leave balances, when the report is generated, then the system should display balances by employee and leave category.
+AC-077 — Utilization report: Given an authorized user requests leave utilization information, when the report is generated, then the system should display relevant utilization records.
+AC-078 — Permission: Given an unauthorized user attempts to access restricted reports, when access is attempted, then the system should prevent unauthorized access.
+AC-079 — No records: Given no records match the selected criteria, when the report is generated, then the system should indicate that no matching information is available.
+AC-080 — Audit: Given an authorized user generates or accesses a restricted report, when the activity occurs, then the system should maintain the required access history.
+Edge cases:
+No records match the selected criteria.
+Data is incomplete.
+User lacks reporting permissions.
+Report contains records from different entitlement periods.
+Historical information requires reconciliation.
+Postconditions:
+Requested report is generated.
+Report information reflects available records.
+Access restrictions are maintained.
+Dependencies:
+US-LB-002.
+US-LB-003.
+US-LB-004.
+US-LB-005.
+US-LB-006.
+US-LB-007.
+US-LB-010.
+US-LB-014.
+Access permissions.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Chapter XV.
+Applicable HR reporting and information confidentiality requirements.
+Open decisions:
+OPEN-LB-020: Which standard leave reports are mandatory for HR and management? Proposed default: Provide employee balance, leave utilization, pending requests, approval status, carry-forward, expiration, and settlement reports.
+US-LB-012 — Maintain Leave Records and Audit Trail
+Priority: High
+Actor: HR Officer / HR Administrator / Auditor
+User story:
+As an HR Officer, I want the system to maintain complete and traceable leave records, so that leave transactions can be reviewed, verified, and retrieved when required.
+Business value:
+Strengthens accountability and transparency.
+Supports internal and external audits.
+Protects the integrity of employee leave records.
+Preconditions:
+Leave management processes are operational.
+User roles and permissions are established.
+Approved records-retention requirements are available.
+Trigger:
+A leave record is created.
+A leave transaction is changed.
+An authorized user requests historical information.
+An audit or records review is initiated.
+Business rules:
+BR-081: Leave records should be retained according to approved CCRDA records-retention requirements.
+BR-082: Leave requests, approvals, rejections, adjustments, utilization, and settlements should be traceable.
+BR-083: Changes to leave records should identify the responsible user and transaction history.
+BR-084: Historical transactions should not be silently overwritten or deleted.
+BR-085: Access to records should follow assigned permissions.
+BR-086: Authorized corrections should preserve the original transaction history.
+BR-087: Records subject to an approved retention hold should follow the applicable hold requirements.
+Information required:
+Employee information.
+Employee Leave Record reference.
+Leave request and transaction history.
+Approval and rejection decisions.
+Balance changes.
+Adjustment reasons.
+Utilization records.
+Carry-forward and expiration transactions.
+Settlement records.
+Responsible user and transaction dates.
+Applicable retention information.
+Acceptance criteria:
+AC-081 — Happy path: Given a leave transaction is created or changed, when the transaction is saved, then the system should maintain its audit history.
+AC-082 — Historical retrieval: Given an authorized auditor requests a leave record, when the record is retrieved, then the system should display its available history.
+AC-083 — Traceability: Given a leave transaction has been changed, when its history is reviewed, then the system should identify the responsible user and relevant transaction details.
+AC-084 — Permission: Given an unauthorized user attempts to modify historical records, when the action is attempted, then the system should prevent the modification.
+AC-085 — Retention: Given a record reaches its approved retention period, when records management is performed, then the system should apply the approved retention and disposition rules.
+AC-086 — Retention hold: Given a record is subject to an approved retention hold, when routine disposition is performed, then the system should preserve the record according to the hold requirements.
+AC-087 — Audit: Given a historical transaction requires correction, when an authorized correction is made, then the system should retain both the original transaction and correction history.
+Edge cases:
+Historical records contain incomplete information.
+An audit record requires investigation.
+A record is subject to an approved retention hold.
+A correction is required to a historical transaction.
+Duplicate historical transactions are identified.
+Postconditions:
+Leave records remain traceable.
+Authorized users can retrieve historical information.
+Audit history is preserved.
+Retention and access requirements are maintained.
+Dependencies:
+All leave management user stories.
+US-LB-014.
+Approved records-retention policy.
+User access controls.
+Audit and records management functions.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Chapter XV.
+CCRDA records-management and retention requirements.
+Applicable internal audit procedures.
+Open decisions:
+OPEN-LB-021: What is the official retention period for employee leave records? Proposed default: Apply the approved CCRDA records-retention schedule.
+OPEN-LB-022: Which historical records may be corrected and by whom? Proposed default: Permit only authorized corrections with documented justification and preserved original history.
+US-LB-013 — Notify Employees and Responsible Personnel About Leave Activities
+Priority: Medium
+Actor: Employee / Supervisor / HR Officer / System
+User story:
+As an employee or responsible HR personnel, I want to receive notifications about important leave activities, so that I can take timely action and remain informed about leave requests, decisions, and balances.
+Business value:
+Improves communication between employees, supervisors, and HR.
+Reduces delays in leave processing.
+Promotes timely action and accountability.
+Preconditions:
+Leave management processes are operational.
+Relevant employee and approver information is available.
+Notification rules are configured.
+Notification recipients are identifiable.
+Trigger:
+A leave request is submitted.
+A leave decision is recorded.
+Leave approaches expiration.
+An approval action remains pending.
+A relevant leave transaction is completed.
+Business rules:
+BR-088: Notifications should be triggered by configured leave-related events.
+BR-089: Notifications should be sent to relevant employees, approvers, and HR personnel.
+BR-090: Notification channels and templates should be configurable.
+BR-091: Notifications should not replace formal approval or authorization.
+BR-092: Notification status should be maintained where supported.
+BR-093: Duplicate notifications should be minimized.
+BR-094: Notification delivery failures should be identifiable where supported.
+BR-095: Employee-specific notifications should be associated with the corresponding Employee Leave Record where applicable.
+Information required:
+Relevant employee information.
+Employee Leave Record reference.
+Leave request reference.
+Leave category and dates.
+Request status.
+Approval decision.
+Responsible approver.
+Notification event.
+Notification recipient.
+Notification delivery status.
+Reminder conditions.
+Acceptance criteria:
+AC-088 — Submission notification: Given an employee submits a leave request, when registration is completed, then the system should notify the responsible approver.
+AC-089 — Decision notification: Given a leave request is approved, rejected, or returned, when the decision is recorded, then the system should notify the employee.
+AC-090 — Expiration notification: Given employee leave is approaching expiration, when the configured notification condition is met, then the system should notify the relevant personnel.
+AC-091 — Reminder: Given a leave request requires action, when the configured reminder condition is met, then the system should send a reminder to the responsible person.
+AC-092 — Validation: Given the intended recipient's contact information is unavailable, when a notification is triggered, then the system should identify the delivery issue where supported.
+AC-093 — Delivery failure: Given a notification cannot be delivered, when delivery fails, then the system should retain the applicable delivery status where supported.
+AC-094 — Duplicate prevention: Given the same notification event is processed more than once, when the system evaluates delivery, then it should avoid unnecessary duplicate notifications.
+AC-095 — Audit: Given a notification is triggered, when its delivery status is recorded, then the system should maintain the available notification history.
+Edge cases:
+Employee contact information is unavailable.
+Notification delivery fails.
+Duplicate notifications are triggered.
+Notification configuration is changed.
+Approver information is outdated.
+A request status changes before a notification is delivered.
+Postconditions:
+Relevant personnel are notified where delivery is possible.
+Notification status is maintained where supported.
+Notification history is available for review.
+Dependencies:
+US-LB-003.
+US-LB-004.
+US-LB-006.
+US-LB-007.
+US-LB-014.
+Notification services.
+Employee and organizational information.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Chapter XV.
+Approved communication and notification requirements.
+Open decisions:
+OPEN-LB-023: Which notification channels should CCRDA use for leave-related activities? Proposed default: Use approved organizational communication channels.
+OPEN-LB-024: What reminder intervals should apply to pending leave requests and approaching expiration? Proposed default: Configure intervals according to HR-approved business rules.
+US-LB-014 — Manage Employee Leave Records
+Priority: High
+Actor: HR Officer / HR Administrator / System
+User story:
+As an HR Officer, I want the system to create and maintain an individual Employee Leave Record for every eligible employee, linked to the Employee Master Record, so that all employee-specific leave information and transactions are maintained in one centralized and traceable record.
+Business value:
+Establishes a centralized leave record for every employee.
+Ensures employee leave information is linked to the correct Employee Master Record.
+Provides a complete history of each employee's leave entitlement, balance, requests, approvals, utilization, and adjustments.
+Improves the accuracy and consistency of leave administration.
+Supports employee leave reporting, reconciliation, and auditing.
+Reduces duplicate and disconnected employee leave records.
+Preconditions:
+Employee is registered in the Employee Master Record.
+Employee identification and employment information are available.
+Employee leave management rules and categories are configured.
+HR user permissions are established.
+Applicable leave eligibility rules are available.
+Trigger:
+A new employee is registered in the HRM system.
+An existing employee becomes eligible for leave.
+HR initiates the creation of an Employee Leave Record.
+Employee employment information changes and requires a leave record update.
+HR initiates a review of existing employee leave records.
+Business rules:
+BR-096: Every eligible employee should have an individual Employee Leave Record linked to their Employee Master Record.
+BR-097: The Employee Leave Record should be created using the employee information maintained in the Employee Master Record.
+BR-098: The system should prevent the creation of duplicate active Employee Leave Records for the same employee and applicable leave record scope.
+BR-099: The Employee Leave Record should maintain employee identification, employment information, and applicable leave eligibility information.
+BR-100: The Employee Leave Record should maintain leave entitlement information by applicable leave category and entitlement period.
+BR-101: The Employee Leave Record should maintain leave balances, including accrued, reserved, utilized, carried-forward, expired, and adjusted leave.
+BR-102: All leave requests submitted by an employee should be linked to the corresponding Employee Leave Record.
+BR-103: Leave approval, rejection, cancellation, and utilization transactions should be maintained in the corresponding Employee Leave Record.
+BR-104: Carry-forward, expiration, and balance adjustment transactions should be maintained in the corresponding Employee Leave Record.
+BR-105: Leave settlement information during employee separation should be maintained in the corresponding Employee Leave Record.
+BR-106: Changes to employee employment information should be reflected in the Employee Leave Record where they affect leave eligibility or entitlement.
+BR-107: The Employee Leave Record should not independently duplicate or override authoritative employee information maintained in the Employee Master Record.
+BR-108: Only authorized HR personnel should create, update, correct, or manage Employee Leave Records.
+BR-109: Employee Leave Records should remain accessible to authorized HR personnel after employee separation according to the approved records-retention policy.
+BR-110: Historical leave transactions should remain traceable even when an employee's employment status changes.
+BR-111: Changes to an Employee Leave Record should maintain the relevant transaction history and responsible user.
+Information required:
+Employee Master Record reference.
+Employee identification information.
+Employee name.
+Employment commencement date.
+Employment status.
+Department and organizational unit.
+Position and job information, where relevant.
+Leave eligibility information.
+Applicable leave categories.
+Entitlement periods.
+Leave entitlement information.
+Accrued leave balances.
+Reserved leave balances.
+Utilized leave balances.
+Carried-forward leave balances.
+Expired leave balances.
+Authorized leave balance adjustments.
+Leave request history.
+Leave approval and rejection history.
+Leave utilization history.
+Leave settlement information, where applicable.
+Record status and relevant history.
+Acceptance criteria:
+AC-096 — Employee record creation: Given a new eligible employee is registered in the Employee Master Record, when the employee becomes eligible for leave, then the system should create an individual Employee Leave Record linked to the employee.
+AC-097 — Existing employee: Given an existing employee does not have an Employee Leave Record, when HR initiates the leave record creation process, then the system should create the record using the employee's available master information.
+AC-098 — Duplicate prevention: Given an employee already has an applicable active Employee Leave Record, when another record creation is attempted, then the system should prevent the duplicate record.
+AC-099 — Employee information synchronization: Given employee information changes in the Employee Master Record, when the change affects leave administration, then the system should reflect the applicable information in the Employee Leave Record.
+AC-100 — Entitlement association: Given an employee has an Employee Leave Record, when leave entitlement is calculated, then the system should maintain the entitlement under the corresponding employee record.
+AC-101 — Balance association: Given an employee has leave accruals, reservations, utilization, or adjustments, when the balance is updated, then the system should maintain the relevant transactions in the Employee Leave Record.
+AC-102 — Request association: Given an employee submits a leave request, when the request is registered, then the system should link it to the corresponding Employee Leave Record.
+AC-103 — Approval history: Given an employee's leave request is approved, rejected, or returned, when the decision is recorded, then the system should maintain the decision in the corresponding Employee Leave Record.
+AC-104 — Carry-forward and expiration: Given an employee has eligible carry-forward or expired leave, when the transaction is processed, then the system should update the corresponding Employee Leave Record.
+AC-105 — Separation: Given an employee is separated from the organization, when the separation process is completed, then the system should update the applicable record status while preserving the employee's historical leave information.
+AC-106 — Permission: Given an unauthorized user attempts to create or modify an Employee Leave Record, when the action is attempted, then the system should prevent the unauthorized action.
+AC-107 — Audit: Given an Employee Leave Record is created or updated, when the transaction is completed, then the system should maintain the responsible user, transaction date, and change history.
+AC-108 — Record retrieval: Given an authorized HR Officer searches for an employee, when the employee's leave record is requested, then the system should retrieve the corresponding Employee Leave Record and its associated leave information.
+AC-109 — Incomplete employee information: Given required employee master information is missing, when an Employee Leave Record is created, then the system should identify the missing information and prevent incomplete record creation where that information is mandatory.
+Edge cases:
+An employee exists in the Employee Master Record but does not yet have an Employee Leave Record.
+An employee already has a leave record and duplicate creation is attempted.
+Employee identification information changes.
+Employee transfers between departments or organizational units.
+Employee changes employment status.
+Employee becomes ineligible for a particular leave category.
+Employee separates while having outstanding leave requests or balances.
+Historical leave information requires migration or reconciliation.
+An employee has leave transactions recorded before the Employee Leave Record was introduced.
+Employee master information is incomplete or inconsistent.
+Postconditions:
+An individual Employee Leave Record is created for every eligible employee.
+Each Employee Leave Record is linked to the corresponding Employee Master Record.
+Employee-specific leave information is centralized and maintained.
+Leave entitlement, balances, requests, approvals, utilization, and adjustments are associated with the employee's leave record.
+Historical leave information remains traceable.
+Authorized HR personnel can retrieve and review employee leave records.
+Dependencies:
+Employee Master Data Management.
+US-LB-001 — Manage Employee Leave Entitlement.
+US-LB-002 — Calculate and Maintain Employee Leave Balance.
+US-LB-003 — Submit Employee Leave Request.
+US-LB-004 — Review and Approve or Reject Leave Requests.
+US-LB-005 — View Employee Leave Balance and History.
+US-LB-006 — Manage Leave Carry-Forward.
+US-LB-007 — Manage Leave Expiration.
+US-LB-008 — Manage Leave Categories.
+US-LB-009 — Adjust Employee Leave Balance.
+US-LB-010 — Manage Leave Settlement During Employee Separation.
+US-LB-012 — Maintain Leave Records and Audit Trail.
+Employee separation management.
+User access permissions.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Chapter XV, Sections 15.1–15.12.
+CCRDA Employee Master Data Management requirements.
+Applicable employee records management and retention requirements.
+Open decisions:
+OPEN-LB-025: Should an Employee Leave Record be created automatically when a new employee becomes eligible, or should HR create it manually? Proposed default: Automatically create the Employee Leave Record when the employee becomes eligible, with authorized HR access to review and correct it.
+OPEN-LB-026: Should employees with different employment statuses have different Employee Leave Record handling rules? Proposed default: Apply the applicable CCRDA HRM policy and retain historical records regardless of employment status.
+OPEN-LB-027: How should existing employees' historical leave information be migrated into the Employee Leave Record? Proposed default: Migrate available verified historical leave information and require HR reconciliation for incomplete or disputed records.

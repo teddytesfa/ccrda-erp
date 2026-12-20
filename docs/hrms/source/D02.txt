@@ -1,0 +1,1094 @@
+US-001 — Create and Manage Employee Requirement Requests
+Priority: High
+Actor: Requesting Department Head / Authorized Department Representative
+User story:
+As an authorized department representative, I want to create and submit an Employee Requirement Request, so that the organization can formally identify and approve its staffing requirements.
+Business value:
+Establishes a formal and traceable process for initiating recruitment based on approved departmental staffing needs.
+Preconditions:
+The organizational structure is established.
+The requesting department is established and active.
+The requested job position is established and active.
+The requested job position is associated with the selected department.
+A job grade is assigned to the requested job position.
+Applicable divisions and sections are established where required.
+The requester has permission to create Employee Requirement Requests.
+Trigger:
+A department identifies a need to recruit additional employees or fill vacant positions.
+Business rules:
+BR-001: The initial release should support Employee Requirement Requests without requiring workforce planning functionality.
+BR-002: Every request must follow the defined approval and authorization workflow.
+BR-003: The requester must not approve or authorize their own request.
+BR-004: Each approved request must be traceable to the resulting vacancy.
+BR-005: The requesting department must be established and active.
+BR-006: The requested job position must be established, active, and associated with the selected department.
+BR-007: Every requested job position must have an assigned job grade.
+BR-008: Division selection should be optional and available where applicable to the selected department.
+BR-009: Section selection should be optional and available where applicable to the selected division.
+BR-010: The requested number of employees must be a positive whole number.
+Information required:
+Requesting department.
+Division and section, where applicable.
+Requested job position and job grade.
+Number of employees required.
+Employment type.
+Recruitment justification.
+Job description and key responsibilities.
+Required educational qualifications.
+Required professional experience.
+Required skills and competencies.
+Salary grade or budget information, where applicable.
+Supporting documents and attachments.
+Acceptance criteria:
+AC-001: Given an authorized requester, when the requester creates an Employee Requirement Request with all mandatory information, then the system should save the request.
+AC-002: Given a saved request, when the requester submits it, then the system should forward it to the responsible Department Head for review.
+AC-003: Given incomplete mandatory information, when the requester submits the request, then the system should prevent submission and identify the missing information.
+AC-004: Given an invalid employee quantity, when the requester submits the request, then the system should display a validation message.
+AC-005: Given an inactive department or job position, when the requester selects it for a new request, then the system should prevent its selection.
+AC-006: Given a job position that is not associated with the selected department, when the requester attempts to submit the request, then the system should prevent submission.
+AC-007: Given a job position without an assigned job grade, when the requester attempts to submit the request, then the system should identify the missing job grade.
+AC-008: Given a department without an applicable division or section, when the requester creates a request, then the system should allow the request without those optional organizational assignments.
+AC-009: Given a submitted request, when the requester views it, then the system should display its current status and approval history.
+AC-010: Given a returned request, when the requester edits and resubmits it, then the system should retain the previous submission and return history.
+AC-011: Given a user without the required permission, when the user attempts to create or submit a request, then the system should deny the action.
+AC-012: Given a request submission or modification, when the action is completed, then the system should record the responsible user, date, and action.
+Edge cases:
+A department submits multiple requests for the same position.
+A submitted request requires correction.
+A requested position or organizational assignment becomes inactive while the request is pending.
+The organizational structure changes while a request is under review.
+A request is withdrawn before approval.
+A department does not have an applicable division or section.
+Postconditions:
+The request is saved with a unique reference and submitted for Department Head review.
+Dependencies:
+Organizational Structure Management.
+Department Management.
+Job Position Management.
+Job Grade Management.
+User Access Management.
+Related policies / attachments:
+Employee Requirement Request form.
+Organizational recruitment policy.
+Open decisions:
+OPEN-001: Should the organization allow cancellation of a submitted request before Department Head review?
+Proposed default: Allow withdrawal by the requester with a recorded reason.
+US-002 — Review and Approve Employee Requirement Requests by Department Head
+Priority: High
+Actor: Department Head / Authorized Delegate
+User story:
+As a Department Head, I want to review, approve, reject, or return Employee Requirement Requests, so that departmental recruitment needs are properly reviewed before authorization.
+Business value:
+Ensures departmental accountability and validates recruitment requirements before they proceed.
+Preconditions:
+An Employee Requirement Request has been submitted.
+The reviewer is the responsible Department Head or an authorized delegate.
+Trigger:
+A submitted request enters the Department Head approval stage.
+Business rules:
+BR-011: Only the responsible Department Head or formally authorized delegate may review the request.
+BR-012: The requester must not approve their own request.
+BR-013: Rejection and return actions must include comments or reasons.
+Information required:
+Request reference.
+Requesting department.
+Position and requested employee quantity.
+Recruitment justification.
+Job description and qualification requirements.
+Supporting documents.
+Previous review comments and request history.
+Acceptance criteria:
+AC-001: Given a submitted request, when the Department Head opens it, then the system should display the complete request information.
+AC-002: Given a valid request, when the Department Head approves it, then the system should forward it to the Executive Director for authorization.
+AC-003: Given a request that requires correction, when the Department Head returns it with comments, then the system should send it back to the requester.
+AC-004: Given an unacceptable request, when the Department Head rejects it with a reason, then the system should update its status accordingly.
+AC-005: Given an unauthorized user, when the user attempts to approve or reject the request, then the system should deny the action.
+AC-006: Given a request submitted by the responsible Department Head, when that same person attempts to approve it, then the system should prevent the approval.
+AC-007: Given an approval, rejection, or return, when the action is completed, then the system should record the decision, responsible user, date, and comments.
+Edge cases:
+The Department Head is unavailable.
+A request is submitted to the wrong department.
+A request is returned more than once.
+An authorized delegate is assigned to review the request.
+Postconditions:
+The request is approved and forwarded, rejected, or returned to the requester.
+Dependencies:
+US-001: Create and Manage Employee Requirement Requests.
+Organizational approval hierarchy.
+User Access Management.
+Related policies / attachments:
+Departmental approval policy.
+Delegation of authority policy.
+Open decisions:
+OPEN-002: What is the formal delegation process when the Department Head is unavailable?
+Proposed default: Only formally assigned delegates may act.
+US-003 — Authorize Employee Requirement Requests by Executive Director
+Priority: Critical
+Actor: Executive Director / Formally Authorized Delegate
+User story:
+As an Executive Director, I want to review and authorize Employee Requirement Requests, so that recruitment only proceeds after the organization's mandatory executive authorization.
+Business value:
+Ensures executive oversight and control of recruitment initiation.
+Preconditions:
+The Department Head has approved the request.
+The request is awaiting Executive Director authorization.
+Trigger:
+A request enters the Executive Director authorization stage.
+Business rules:
+BR-014: Executive Director authorization is mandatory for every Employee Requirement Request.
+BR-015: Recruitment advertisement must not begin before authorization.
+BR-016: No additional Board approval is required under the initial business decision.
+BR-017: Only the Executive Director or formally authorized delegate may authorize the request.
+BR-018: The Executive Director must not authorize their own request.
+BR-019: Rejection or return must include a reason.
+Information required:
+Employee Requirement Request details.
+Department Head approval information.
+Position and requested quantity.
+Recruitment justification.
+Budget or salary information, where applicable.
+Supporting documents.
+Previous approval comments.
+Acceptance criteria:
+AC-001: Given a Department Head-approved request, when the Executive Director reviews it, then the system should display the request and approval history.
+AC-002: Given an acceptable request, when the Executive Director authorizes it, then the system should mark it as authorized and make it available for recruitment preparation.
+AC-003: Given a request requiring clarification, when the Executive Director returns it with comments, then the system should route it to the appropriate previous stage.
+AC-004: Given an unacceptable request, when the Executive Director rejects it with a reason, then the system should close the authorization process.
+AC-005: Given a request without Executive Director authorization, when HR attempts to initiate a vacancy advertisement, then the system should prevent the action.
+AC-006: Given an unauthorized user, when the user attempts to authorize a request, then the system should deny the action.
+AC-007: Given an authorization decision, when it is completed, then the system should retain the responsible user, date, comments, and decision history.
+Edge cases:
+The Executive Director is unavailable.
+The request requires clarification after Department Head approval.
+The request is returned for revision after executive review.
+A formally authorized delegate acts on behalf of the Executive Director.
+Postconditions:
+The request is authorized, rejected, or returned.
+Dependencies:
+US-001: Create and Manage Employee Requirement Requests.
+US-002: Review and Approve Employee Requirement Requests.
+Organizational approval hierarchy.
+Related policies / attachments:
+Executive authorization policy.
+Delegation of authority policy.
+Open decisions:
+OPEN-003: What evidence should be retained when an authorized delegate acts?
+Proposed default: The delegation reference, approving authority, and validity period should be recorded.
+US-004 — Manage Recruitment Committee
+Priority: High
+Actor: HR Department / Authorized HR Officer / Recruitment Committee
+User story:
+As an HR officer, I want to establish and manage recruitment committees, so that candidate assessments and selection decisions are conducted by authorized and accountable committee members.
+Business value:
+Promotes transparent, consistent, and accountable recruitment decisions.
+Preconditions:
+An Employee Requirement Request has been authorized.
+The organization has defined its committee appointment rules.
+Trigger:
+HR initiates recruitment committee formation for an approved vacancy.
+Business rules:
+BR-020: Committee structure, membership, chairperson, and quorum should be configurable.
+BR-021: Committee members must have valid appointments for the recruitment activity.
+BR-022: Conflict-of-interest declarations should be recorded.
+BR-023: Final committee decisions must meet the configured quorum requirement.
+Information required:
+Vacancy and recruitment reference.
+Committee name and purpose.
+Committee chairperson.
+Committee members and organizational roles.
+Appointment and validity information.
+Quorum requirement.
+Conflict-of-interest declarations.
+Meeting minutes and recommendations.
+Acceptance criteria:
+AC-001: Given an authorized vacancy, when HR establishes a committee, then the system should allow HR to assign the chairperson and members.
+AC-002: Given an established committee, when HR assigns members, then the system should retain their appointment details.
+AC-003: Given a committee member with a conflict of interest, when the conflict is declared, then the system should retain the declaration for review.
+AC-004: Given a committee that does not meet quorum, when a final decision is submitted, then the system should prevent finalization.
+AC-005: Given an authorized committee, when it records its recommendation, then the system should retain the recommendation and supporting minutes.
+AC-006: Given an unauthorized user, when the user attempts to modify committee membership, then the system should deny the action.
+AC-007: Given a committee change, when it is saved, then the system should record the responsible user, date, and changes.
+Edge cases:
+A committee member becomes unavailable.
+A member declares a conflict after appointment.
+The committee no longer meets quorum.
+A committee member's appointment expires during recruitment.
+Postconditions:
+The recruitment committee and its appointment records are maintained.
+Dependencies:
+US-003: Authorize Employee Requirement Requests.
+Organizational Structure Management.
+User Access Management.
+Related policies / attachments:
+Recruitment committee appointment policy.
+Conflict-of-interest policy.
+Open decisions:
+OPEN-004: What is the minimum committee size and quorum?
+Proposed default: Configure according to the approved recruitment policy.
+US-005 — Manage Vacancy Advertisement
+Priority: High
+Actor: HR Department / Authorized HR Officer
+User story:
+As an HR officer, I want to prepare, publish, and manage vacancy advertisements, so that eligible candidates can access accurate vacancy information and apply within the approved period.
+Business value:
+Ensures vacancy information is published consistently and recruitment deadlines are controlled.
+Preconditions:
+The Employee Requirement Request has received Executive Director authorization.
+The recruitment committee has been established where required.
+Trigger:
+HR initiates advertisement preparation for an authorized vacancy.
+Business rules:
+BR-024: Each vacancy must be linked to an authorized Employee Requirement Request.
+BR-025: The advertisement period is 10 consecutive calendar days by default.
+BR-026: Direct Ethiojobs integration is excluded from the initial release.
+BR-027: Each vacancy must have a unique vacancy reference.
+BR-028: Late applications should not be accepted unless an approved extension is recorded.
+BR-029: Original and revised advertisement dates must be retained.
+Information required:
+Authorized request reference.
+Vacancy number.
+Position title and number of available positions.
+Job responsibilities.
+Required qualifications.
+Required experience and skills.
+Employment type and relevant conditions.
+Application instructions and submission channel.
+Advertisement opening and closing dates.
+Publication channels, links, and supporting evidence.
+Acceptance criteria:
+AC-001: Given an authorized Employee Requirement Request, when HR creates a vacancy advertisement, then the system should link it to the approved request.
+AC-002: Given a prepared advertisement, when HR publishes it, then the system should record the publication date and closing date.
+AC-003: Given the default advertisement period, when HR publishes the vacancy, then the system should calculate a period of 10 consecutive calendar days.
+AC-004: Given a vacancy advertisement, when HR records external publication, then the system should allow manual recording of the publication channel, link, and evidence.
+AC-005: Given a vacancy that has not been authorized, when HR attempts to publish it, then the system should prevent publication.
+AC-006: Given an advertisement extension, when an authorized user records it, then the system should retain the original and revised closing dates and reason.
+AC-007: Given an application submitted after the closing date, when the system validates it, then the system should prevent submission unless an approved extension applies.
+AC-008: Given an advertisement update, when it is saved, then the system should record the user, date, and change history.
+Edge cases:
+An advertisement requires correction after publication.
+The vacancy closing date falls on a weekend or public holiday.
+Publication evidence is unavailable.
+The advertisement period is extended.
+Postconditions:
+The vacancy advertisement is published and available for candidate applications.
+Dependencies:
+US-003: Authorize Employee Requirement Requests.
+US-004: Manage Recruitment Committee, where applicable.
+Related policies / attachments:
+Vacancy advertisement template.
+Recruitment and selection policy.
+Open decisions:
+OPEN-005: Who approves an advertisement extension?
+Proposed default: HR Head or another formally authorized approver.
+US-006 — Register Candidate Applications
+Priority: High
+Actor: Candidate / HR Department
+User story:
+As a candidate, I want to submit an application for an advertised vacancy, so that I can be considered for an available employment opportunity.
+Business value:
+Provides a consistent application registration process and maintains candidate application records.
+Preconditions:
+A vacancy advertisement is published and open.
+The candidate has access to the approved application channel.
+Trigger:
+A candidate submits an application for an advertised vacancy.
+Business rules:
+BR-030: A candidate must not submit duplicate applications for the same vacancy.
+BR-031: Submitted applications must not be editable by candidates.
+BR-032: Each application must have a unique reference.
+BR-033: Applications must be submitted within the approved advertisement period.
+Information required:
+Candidate personal information.
+Contact information.
+Vacancy reference.
+Educational background and qualifications.
+Professional experience.
+Skills and competencies.
+Curriculum vitae.
+Educational certificates and supporting documents.
+Experience evidence, where required.
+Application submission date.
+Acceptance criteria:
+AC-001: Given an open vacancy, when a candidate submits a complete application, then the system should register the application.
+AC-002: Given a successfully submitted application, when the submission is completed, then the system should generate a unique application reference.
+AC-003: Given a candidate who has already applied for the same vacancy, when the candidate attempts another submission, then the system should prevent the duplicate application.
+AC-004: Given an incomplete application, when the candidate submits it, then the system should identify missing mandatory information.
+AC-005: Given a closed vacancy, when a candidate attempts to apply, then the system should prevent submission unless an approved extension applies.
+AC-006: Given a submitted application, when the candidate attempts to edit it, then the system should prevent modification.
+AC-007: Given a successful submission, when the application is registered, then the system should provide confirmation and retain the submission date.
+AC-008: Given an authorized HR officer, when the officer views applications, then the system should display the submitted candidate information and documents.
+Edge cases:
+A candidate submits an application with incorrect contact information.
+A candidate attempts to submit an application twice.
+A supporting document cannot be opened.
+A candidate submits just before the closing time.
+Postconditions:
+The candidate application is registered and linked to the vacancy.
+Dependencies:
+US-005: Manage Vacancy Advertisement.
+Related policies / attachments:
+Candidate application form.
+Candidate data privacy policy.
+Open decisions:
+OPEN-006: Should candidates be allowed to withdraw an application after submission?
+Proposed default: Allow withdrawal only before the advertisement closing date, subject to HR policy.
+US-007 — Screen and Shortlist Candidates
+Priority: High
+Actor: HR Department / Authorized Screening Committee
+User story:
+As an HR officer, I want to screen and shortlist candidate applications against the advertised requirements, so that only eligible candidates proceed to the assessment stages.
+Business value:
+Improves recruitment efficiency and ensures candidates are assessed against approved vacancy criteria.
+Preconditions:
+The vacancy application period has closed or applications are available for screening according to policy.
+Candidate applications have been registered.
+Trigger:
+HR initiates candidate screening.
+Business rules:
+BR-034: Screening must be based on the qualifications, experience, and other criteria published in the vacancy advertisement.
+BR-035: Screening outcomes should include Qualified, Not Qualified, and Pending.
+BR-036: Disqualification must include a documented reason.
+BR-037: Candidate notifications should be managed manually by HR in the initial release.
+BR-038: The committee should finalize the shortlist where committee approval is required.
+Information required:
+Candidate application reference.
+Vacancy reference.
+Educational qualifications.
+Professional experience.
+Skills and competencies.
+Supporting documents.
+Screening criteria and results.
+Screening comments and disqualification reasons.
+Shortlisting decision.
+Acceptance criteria:
+AC-001: Given registered applications, when an authorized HR officer starts screening, then the system should display candidate information against the advertised criteria.
+AC-002: Given a candidate who meets the requirements, when the application is assessed, then the system should allow the candidate to be marked Qualified.
+AC-003: Given a candidate who does not meet the requirements, when the application is assessed, then the system should allow the candidate to be marked Not Qualified with a reason.
+AC-004: Given an application requiring clarification, when the screening officer reviews it, then the system should allow a Pending status with comments.
+AC-005: Given completed screening, when the shortlist is finalized by the authorized person or committee, then the system should retain the approved shortlist.
+AC-006: Given an unauthorized user, when the user attempts to change screening results, then the system should deny the action.
+AC-007: Given a screening decision, when it is saved, then the system should retain the responsible user, date, and comments.
+AC-008: Given a finalized shortlist, when HR communicates the results, then the system should allow HR to record the notification date and communication details.
+Edge cases:
+A candidate's supporting document is incomplete.
+Two candidates have similar qualifications.
+A screening decision is disputed.
+An application remains Pending when examination scheduling begins.
+Postconditions:
+Candidates are classified and the approved shortlist is available for examination scheduling.
+Dependencies:
+US-006: Register Candidate Applications.
+US-004: Manage Recruitment Committee.
+Related policies / attachments:
+Candidate screening criteria.
+Shortlisting template.
+Open decisions:
+OPEN-007: Is committee approval mandatory for every shortlist?
+Proposed default: Configure according to recruitment policy.
+US-008 — Manage Written and Practical Examinations
+Priority: High
+Actor: HR Department / Examination Committee / Authorized Examiner
+User story:
+As an authorized examiner, I want to schedule examinations, record attendance, and evaluate candidate results, so that shortlisted candidates are assessed fairly and consistently.
+Business value:
+Ensures examination administration and scoring are controlled and traceable.
+Preconditions:
+The candidate has been shortlisted.
+Examination arrangements and assessment criteria are approved.
+Trigger:
+HR schedules a written or practical examination.
+Business rules:
+BR-039: Examination centers must be configurable, including AAU School of Commerce.
+BR-040: Examination weighting should be configurable, with an initial default of 50%.
+BR-041: Minimum qualifying examination score should be configurable.
+BR-042: Only shortlisted candidates should proceed to examination.
+BR-043: Candidates who fail to meet the minimum examination score should not proceed to interview.
+Information required:
+Vacancy and candidate references.
+Examination type.
+Examination date and time.
+Examination center and location.
+Examination personnel.
+Candidate attendance.
+Examination score and maximum score.
+Applicable examination weight.
+Minimum qualifying score.
+Examination comments and supporting evidence.
+Acceptance criteria:
+AC-001: Given a finalized shortlist, when HR schedules an examination, then the system should allow examination date, time, center, and personnel to be recorded.
+AC-002: Given examination scheduling, when HR selects an examination center, then the system should display configured centers, including AAU School of Commerce where enabled.
+AC-003: Given a scheduled examination, when attendance is recorded, then the system should retain candidate attendance status.
+AC-004: Given an authorized examiner, when examination results are entered or imported through an approved process, then the system should retain the scores.
+AC-005: Given an examination score, when the system calculates the weighted contribution, then it should apply the configured examination weight.
+AC-006: Given a candidate who scores below the minimum qualifying score, when the result is finalized, then the system should mark the candidate as unsuccessful at the examination stage.
+AC-007: Given a candidate who meets the minimum qualifying score, when the result is finalized, then the system should allow progression to the interview stage.
+AC-008: Given a score outside the permitted maximum, when the examiner submits it, then the system should prevent the invalid score.
+AC-009: Given an examination result, when it is saved, then the system should retain the examiner, date, score, and relevant comments.
+Edge cases:
+A candidate does not attend the examination.
+An examination is postponed.
+An examination result is corrected.
+A candidate requires an approved special examination arrangement.
+Postconditions:
+Examination attendance and results are recorded, and eligible candidates are available for interview scheduling.
+Dependencies:
+US-007: Screen and Shortlist Candidates.
+US-004: Manage Recruitment Committee.
+Related policies / attachments:
+Examination procedures.
+Examination scoring guide.
+Open decisions:
+OPEN-008: Should practical and written examination results be combined or maintained as separate components before applying the examination weight?
+Proposed default: Allow configurable assessment components under the overall examination weighting.
+US-009 — Schedule and Evaluate Candidate Interviews
+Priority: High
+Actor: HR Department / Recruitment Committee
+User story:
+As a recruitment committee member, I want to schedule and evaluate candidate interviews, so that candidates are assessed consistently against the approved interview criteria.
+Business value:
+Supports structured interview evaluation and transparent committee decisions.
+Preconditions:
+The candidate has passed the minimum examination requirement.
+The recruitment committee is established.
+Trigger:
+HR schedules interviews for eligible candidates.
+Business rules:
+BR-044: Interview scores must be calculated as the average of individual committee member scores.
+BR-045: Interview weighting should be configurable, with an initial default of 30%.
+BR-046: Minimum qualifying interview score should be configurable.
+BR-047: Only candidates meeting the examination threshold should proceed to interview.
+BR-048: Interview finalization must satisfy the configured committee quorum.
+Information required:
+Candidate and vacancy references.
+Interview date, time, and location.
+Interview committee members.
+Interview criteria and scoring rubric.
+Individual committee member scores.
+Average interview score.
+Weighted interview contribution.
+Comments and interview minutes.
+Acceptance criteria:
+AC-001: Given a candidate who meets the examination requirement, when HR schedules an interview, then the system should allow interview details to be recorded.
+AC-002: Given a scheduled interview, when a committee member evaluates the candidate, then the system should allow individual scores and comments to be recorded.
+AC-003: Given completed individual assessments, when the interview result is calculated, then the system should calculate the average committee score.
+AC-004: Given an interview average, when the weighted contribution is calculated, then the system should apply the configured interview weight.
+AC-005: Given a candidate below the minimum interview score, when the result is finalized, then the system should mark the candidate as unsuccessful at the interview stage.
+AC-006: Given insufficient committee participation, when the interview result is finalized, then the system should prevent finalization if the configured quorum is not met.
+AC-007: Given a score exceeding the maximum permitted score, when a committee member submits it, then the system should prevent the invalid entry.
+AC-008: Given a finalized interview, when HR views the result, then the system should display the individual scores, average, weighted contribution, and comments.
+AC-009: Given an assessment or interview decision, when it is saved, then the system should record the responsible user and date.
+Edge cases:
+A committee member is absent.
+A candidate misses the scheduled interview.
+Committee members submit conflicting assessments.
+An interview must be rescheduled.
+Postconditions:
+Interview results are recorded and eligible candidates are available for final evaluation.
+Dependencies:
+US-008: Manage Written and Practical Examinations.
+US-004: Manage Recruitment Committee.
+Related policies / attachments:
+Interview evaluation form.
+Interview scoring rubric.
+Open decisions:
+OPEN-009: Should an interview be rescheduled for an absent candidate?
+Proposed default: Only where approved and documented by HR or the committee.
+US-010 — Assess Educational Qualification and Professional Experience
+Priority: High
+Actor: HR Department / Recruitment Committee
+User story:
+As an authorized evaluator, I want to assess candidates' educational qualifications and professional experience separately, so that their suitability is measured against the approved vacancy requirements.
+Business value:
+Ensures consistent and evidence-based assessment of candidate qualifications and experience.
+Preconditions:
+Candidate screening and required assessment stages have been completed.
+Approved assessment criteria are available.
+Trigger:
+HR or the committee begins qualification and experience assessment.
+Business rules:
+BR-049: Educational qualification and professional experience must be evaluated separately.
+BR-050: Qualification weighting should be configurable, with an initial default of 10%.
+BR-051: Experience weighting should be configurable, with an initial default of 10%.
+BR-052: Assessment criteria and scoring rubrics should be configurable.
+Information required:
+Candidate educational background.
+Educational certificates and supporting documents.
+Required and actual professional experience.
+Employment history.
+Relevant skills and competencies.
+Qualification assessment criteria.
+Experience assessment criteria.
+Individual assessment scores and comments.
+Applicable assessment weights.
+Acceptance criteria:
+AC-001: Given a candidate's submitted educational information, when the evaluator assesses qualifications, then the system should allow scoring against the configured qualification criteria.
+AC-002: Given a candidate's employment history, when the evaluator assesses experience, then the system should allow scoring against the configured experience criteria.
+AC-003: Given completed assessments, when the system calculates weighted contributions, then it should apply the configured qualification and experience weights separately.
+AC-004: Given supporting documents, when the evaluator records an assessment, then the system should allow the relevant evidence and comments to be retained.
+AC-005: Given a score exceeding its permitted maximum, when the evaluator submits it, then the system should prevent the invalid score.
+AC-006: Given an unauthorized user, when the user attempts to modify an assessment, then the system should deny the action.
+AC-007: Given a completed assessment, when it is saved, then the system should record the evaluator, date, score, and comments.
+Edge cases:
+A candidate submits incomplete educational evidence.
+A qualification requires verification.
+Professional experience overlaps across employment periods.
+Supporting documents are found to be inconsistent.
+Postconditions:
+Qualification and experience assessment results are available for final recruitment scoring.
+Dependencies:
+US-006: Register Candidate Applications.
+US-007: Screen and Shortlist Candidates.
+Related policies / attachments:
+Qualification assessment criteria.
+Experience assessment rubric.
+Open decisions:
+OPEN-010: Should professional experience be calculated by total years, relevant years, or both?
+Proposed default: Prioritize relevant experience using approved vacancy-specific criteria.
+US-011 — Calculate Final Recruitment Scores, Rank, and Select Candidates
+Priority: Critical
+Actor: HR Department / Recruitment Committee
+User story:
+As an HR officer or recruitment committee member, I want the system to calculate final candidate scores and rankings, so that candidate selection is based on approved and consistently applied evaluation results.
+Business value:
+Promotes merit-based selection, reduces manual calculation errors, and provides transparent recruitment decisions.
+Preconditions:
+Required examination, interview, qualification, and experience assessments have been completed.
+Evaluation weights and qualifying thresholds have been approved.
+Trigger:
+HR initiates final recruitment scoring and ranking.
+Business rules:
+BR-053: Initial evaluation weights should be 50% examination, 30% interview, 10% qualification, and 10% experience; all weights must be configurable.
+BR-054: The total configured evaluation weights must equal 100%.
+BR-055: Scores must not exceed their applicable maximums.
+BR-056: The evaluation configuration used for a recruitment process must be retained.
+BR-057: The highest-ranked eligible candidate should normally be selected.
+BR-058: Candidates who fail mandatory qualifying thresholds must not be ranked as eligible for selection.
+BR-059: Ties must be reviewed and documented by the recruitment committee.
+BR-060: The reserve candidate list should remain valid for three months from the selected candidate's contract-signing date.
+BR-061: A reserve candidate may be considered if the selected candidate's contract is terminated within the reserve validity period, subject to the approved recruitment process.
+Information required:
+Candidate and vacancy references.
+Examination score and weighted contribution.
+Interview score and weighted contribution.
+Qualification score and weighted contribution.
+Experience score and weighted contribution.
+Applicable evaluation weights.
+Minimum qualifying scores.
+Final score out of 100.
+Candidate ranking.
+Selection and reserve-list decisions.
+Committee recommendation and supporting comments.
+Acceptance criteria:
+AC-001: Given completed candidate assessments, when HR initiates final scoring, then the system should calculate each candidate's weighted score.
+AC-002: Given the configured evaluation weights, when the system validates them, then it should allow the configuration only when the total equals 100%.
+AC-003: Given evaluation weights that do not total 100%, when an authorized user attempts to save the configuration, then the system should prevent saving and display a validation message.
+AC-004: Given valid assessment results, when the system calculates the final score, then it should calculate a total out of 100 using the applicable weights.
+AC-005: Given candidates who meet all mandatory qualifying thresholds, when final scores are calculated, then the system should rank them in descending order.
+AC-006: Given a candidate who fails a mandatory qualifying threshold, when final ranking is prepared, then the system should identify the candidate as ineligible for selection.
+AC-007: Given candidates with equal final scores, when the ranking is reviewed, then the system should allow the committee to document its tie-resolution recommendation.
+AC-008: Given a highest-ranked eligible candidate, when the committee confirms the selection, then the system should record the selection decision and supporting recommendation.
+AC-009: Given the selected candidate, when the reserve list is finalized, then the system should retain the reserve candidates and the applicable three-month validity period starting from contract signing.
+AC-010: Given a change to evaluation configuration after recruitment has started, when the change is approved, then the system should preserve the configuration already applied to the existing recruitment process unless an authorized and documented decision changes it.
+AC-011: Given a final ranking or selection decision, when it is saved, then the system should retain the scores, ranking, decision, responsible users, and date.
+Edge cases:
+Evaluation weights do not total 100%.
+A candidate is missing an assessment result.
+Two or more candidates have identical final scores.
+A score is corrected after ranking.
+The selected candidate declines the offer.
+The selected candidate's contract is terminated during the reserve-list validity period.
+Postconditions:
+Final scores, rankings, selected candidate, and reserve candidate list are recorded.
+Dependencies:
+US-008: Manage Written and Practical Examinations.
+US-009: Schedule and Evaluate Candidate Interviews.
+US-010: Assess Educational Qualification and Professional Experience.
+Related policies / attachments:
+Recruitment evaluation and scoring policy.
+Final recruitment result report.
+Open decisions:
+OPEN-011: What tie-breaking criteria should apply when candidates have equal final scores?
+Proposed default: The recruitment committee should review the relevant assessment evidence and document its recommendation.
+OPEN-012: Should the reserve list include a maximum number of candidates?
+Proposed default: Configure according to recruitment policy.
+US-012 — Verify Candidate Professional References
+Priority: High
+Actor: HR Department / Authorized Reference Verification Officer
+User story:
+As an HR officer, I want to verify selected candidates' professional references, so that the organization can validate their employment history and professional background before issuing an offer.
+Business value:
+Reduces recruitment risks and supports informed employment decisions.
+Preconditions:
+A candidate has been selected.
+The candidate has provided professional reference information.
+Trigger:
+HR initiates reference verification for the selected candidate.
+Business rules:
+BR-062: At least three professional references must be verified before an employment offer is issued.
+BR-063: Reference verification status should include Verified, Not Verified, and Pending.
+BR-064: Verification evidence and comments must be retained.
+Information required:
+Candidate reference.
+Reference person's name.
+Organization and position.
+Relationship to the candidate.
+Contact telephone number and email address.
+Verification date and method.
+Verification status.
+Verification comments and supporting evidence.
+Acceptance criteria:
+AC-001: Given a selected candidate, when HR records professional references, then the system should allow the reference details to be captured.
+AC-002: Given a reference, when HR completes verification, then the system should allow the reference to be marked Verified or Not Verified.
+AC-003: Given an incomplete verification, when HR saves the record, then the system should allow a Pending status with comments.
+AC-004: Given fewer than three verified references, when HR attempts to complete reference verification, then the system should prevent completion.
+AC-005: Given at least three verified references, when HR completes verification, then the system should allow progression to employment offer preparation.
+AC-006: Given an unverified reference, when HR attempts to issue an employment offer, then the system should prevent offer issuance.
+AC-007: Given a reference verification result, when it is saved, then the system should retain the verification officer, date, result, and supporting evidence.
+Edge cases:
+A reference person cannot be contacted.
+A reference provides inconsistent information.
+A candidate submits fewer than three professional references.
+A reference is found to be invalid.
+Postconditions:
+Reference verification is completed and the required verified references are available.
+Dependencies:
+US-011: Calculate Final Recruitment Scores, Rank, and Select Candidates.
+Related policies / attachments:
+Reference verification form.
+Recruitment verification policy.
+Open decisions:
+OPEN-013: Should personal references be accepted in addition to professional references?
+Proposed default: Require professional references unless policy permits otherwise.
+US-013 — Prepare and Manage Employment Offers
+Priority: High
+Actor: HR Department / HR Manager / Executive Director or Authorized Approver
+User story:
+As an HR officer, I want to prepare and manage employment offers for selected candidates, so that successful candidates receive formal employment offers with approved terms and conditions.
+Business value:
+Ensures consistent offer preparation, approval, communication, and response tracking.
+Preconditions:
+The candidate has been selected.
+At least three professional references have been verified.
+The recruitment selection decision is finalized.
+Trigger:
+HR initiates preparation of an employment offer.
+Business rules:
+BR-065: Employment offer validity must be configurable.
+BR-066: Offer extensions require Executive Director approval; the approval authority should be configurable.
+BR-067: Only the selected candidate may receive the offer.
+BR-068: The offer must be linked to the vacancy and originating Employee Requirement Request.
+BR-069: An employment contract must not be prepared until the candidate accepts the offer.
+Information required:
+Candidate and vacancy references.
+Position and department.
+Salary and benefits.
+Reporting relationship.
+Employment conditions.
+Offer issue date.
+Offer validity and response deadline.
+Offer status.
+Candidate acceptance or rejection.
+Extension request, approval, and revised deadline.
+Acceptance criteria:
+AC-001: Given a selected candidate with at least three verified references, when HR prepares an offer, then the system should allow the offer details to be recorded.
+AC-002: Given a candidate who is not selected, when HR attempts to issue an offer, then the system should prevent the action.
+AC-003: Given a candidate with incomplete reference verification, when HR attempts to issue an offer, then the system should prevent issuance.
+AC-004: Given an approved offer, when HR issues it, then the system should record the issue date and response deadline.
+AC-005: Given an offer extension request, when the authorized Executive Director or configured authority approves it, then the system should update the response deadline and retain the approval history.
+AC-006: Given an offer extension without the required approval, when HR attempts to extend the deadline, then the system should prevent the change.
+AC-007: Given an offer response, when the candidate accepts or rejects it, then the system should record the response and date.
+AC-008: Given an expired offer without acceptance, when the validity period ends, then the system should update the offer status according to the configured process.
+AC-009: Given an accepted offer, when HR initiates contract preparation, then the system should allow progression to the contract stage.
+AC-010: Given an offer decision or extension, when it is saved, then the system should retain the responsible user, approval, date, and comments.
+Edge cases:
+The candidate does not respond before the deadline.
+The candidate requests an extension.
+The candidate rejects the offer.
+The offer contains incorrect employment terms.
+Postconditions:
+The offer is accepted, rejected, expired, or extended with the required approval.
+Dependencies:
+US-011: Calculate Final Recruitment Scores, Rank, and Select Candidates.
+US-012: Verify Candidate Professional References.
+Related policies / attachments:
+Employment offer template.
+Compensation and benefits policy.
+Open decisions:
+OPEN-014: What is the default offer validity period?
+Proposed default: Configure the number of calendar days according to HR policy.
+US-014 — Prepare and Sign Employment Contracts
+Priority: High
+Actor: HR Department / Authorized Organizational Signatory / Selected Candidate
+User story:
+As an HR officer, I want to prepare and manage employment contracts for candidates who have accepted their offers, so that employment terms are formally documented and agreed upon.
+Business value:
+Ensures that employment begins with an approved and signed contract.
+Preconditions:
+The candidate has accepted the employment offer.
+The offer is valid and approved.
+Trigger:
+HR initiates employment contract preparation.
+Business rules:
+BR-070: The contract effective date must be entered by an authorized user.
+BR-071: The contract must reflect the accepted employment offer.
+BR-072: The contract must be signed by the candidate and authorized organizational signatory.
+BR-073: The reserve candidate validity period begins on the date the selected candidate signs the contract.
+Information required:
+Candidate reference.
+Accepted offer reference.
+Position and department.
+Salary and benefits.
+Employment terms and conditions.
+Contract issue date.
+Contract effective date.
+Candidate signature.
+Authorized organizational signatory.
+Signed contract document.
+Contract signing date.
+Acceptance criteria:
+AC-001: Given an accepted offer, when HR prepares the employment contract, then the system should allow the contract details to be recorded.
+AC-002: Given an unaccepted offer, when HR attempts to prepare a contract, then the system should prevent progression.
+AC-003: Given a contract, when HR records the effective date, then the system should require an authorized user.
+AC-004: Given a contract signed by the candidate and authorized organizational signatory, when HR records the signed document, then the system should retain the final contract.
+AC-005: Given a signed contract, when the contract is finalized, then the system should record the contract-signing date.
+AC-006: Given a finalized contract, when HR views the recruitment record, then the system should display the linked offer and contract.
+AC-007: Given a contract change, when it is saved, then the system should retain the previous version and change history.
+Edge cases:
+The candidate does not sign the contract.
+The contract terms differ from the accepted offer.
+The authorized signatory is unavailable.
+The contract effective date differs from the signing date.
+Postconditions:
+The signed employment contract is retained and available for employee registration.
+Dependencies:
+US-013: Prepare and Manage Employment Offers.
+Related policies / attachments:
+Employment contract template.
+Employment and labor policy.
+Open decisions:
+OPEN-015: Should the contract effective date always match the employee's first working date?
+Proposed default: Allow an authorized user to enter the effective date according to the signed contract and HR policy.
+US-015 — Register Employees and Manage Onboarding
+Priority: High
+Actor: HR Department / HR Officer
+User story:
+As an HR officer, I want to register newly recruited employees and manage onboarding activities, so that employees are formally recorded and prepared to begin their employment.
+Business value:
+Ensures accurate employee records and structured onboarding.
+Preconditions:
+The employment contract has been signed.
+Required employee documents are available.
+Trigger:
+HR initiates employee registration following contract signing.
+Business rules:
+BR-074: HR is responsible for managing employee registration and onboarding.
+BR-075: Employee registration must be linked to the original request, vacancy, application, offer, and contract.
+BR-076: Employee number, employee name, and required educational documents must be available before registration is finalized.
+BR-077: Employment information must be consistent with the signed contract.
+Information required:
+Employee number.
+Employee personal and contact information.
+Department and position.
+Employment type and commencement date.
+Educational qualifications and supporting documents.
+Signed employment contract.
+Reporting relationship.
+Onboarding activities and responsible persons.
+Onboarding completion status.
+Acceptance criteria:
+AC-001: Given a signed employment contract, when HR registers the employee, then the system should allow the employee record to be created.
+AC-002: Given an unsigned contract, when HR attempts to finalize employee registration, then the system should prevent completion.
+AC-003: Given missing mandatory employee information, when HR attempts to finalize registration, then the system should identify the missing information.
+AC-004: Given a finalized employee record, when HR views the employee profile, then the system should display links to the originating recruitment records.
+AC-005: Given a new employee, when HR initiates onboarding, then the system should allow onboarding activities and their completion status to be recorded.
+AC-006: Given an onboarding activity, when it is completed, then the system should record the completion status and responsible person.
+AC-007: Given employment information that differs from the signed contract, when HR attempts to finalize registration, then the system should identify the inconsistency for correction or authorized review.
+AC-008: Given an employee registration or onboarding update, when it is saved, then the system should retain the responsible user and date.
+Edge cases:
+An employee's supporting document is missing.
+Employee information differs from the signed contract.
+An employee does not report on the agreed commencement date.
+Onboarding activities remain incomplete.
+Postconditions:
+The employee is registered and onboarding activities are available for monitoring.
+Dependencies:
+US-014: Prepare and Sign Employment Contracts.
+Employee Master Data Management.
+Related policies / attachments:
+Employee registration form.
+Employee onboarding checklist.
+Open decisions:
+OPEN-016: Which departments should participate in onboarding?
+Proposed default: HR coordinates onboarding with the employee's assigned department and other responsible units.
+US-016 — Configure and Monitor Employee Probation
+Priority: High
+Actor: HR Department / HR Manager / Department Head
+User story:
+As an HR officer, I want to configure and monitor employee probation periods, so that probation timelines and employee progress are properly managed.
+Business value:
+Ensures probation periods are monitored and evaluated within the required time.
+Preconditions:
+The employee has been registered.
+The employment commencement date is available.
+Trigger:
+The employee begins the probation period.
+Business rules:
+BR-078: The default probation period is 90 calendar days and configurable.
+BR-079: The default reminder is five days before probation completion and configurable.
+BR-080: Probation extensions require approval from the HR Manager or configured authority.
+BR-081: The probation end date should be calculated from the applicable employment commencement date and configured probation period.
+Information required:
+Employee reference.
+Position and department.
+Employment commencement date.
+Probation start date.
+Probation duration.
+Probation completion date.
+Probation evaluation status.
+Reminder date and notification status.
+Extension request, reason, approval, and revised completion date.
+Acceptance criteria:
+AC-001: Given a newly registered employee, when the probation period is initiated, then the system should calculate the probation completion date using the configured duration.
+AC-002: Given the default configuration, when probation is initiated, then the system should apply 90 calendar days.
+AC-003: Given a configured reminder period, when the employee approaches the probation completion date, then the system should notify the responsible HR users according to the configured reminder.
+AC-004: Given the default reminder configuration, when the reminder is due, then the system should issue a reminder five days before probation completion.
+AC-005: Given a probation extension request, when HR submits it with a reason, then the system should route it to the HR Manager or configured approval authority.
+AC-006: Given an approved extension, when HR records the approval, then the system should update the probation completion date and retain the previous date.
+AC-007: Given an unapproved extension, when HR attempts to extend probation, then the system should prevent the extension.
+AC-008: Given an unauthorized user, when the user attempts to approve an extension, then the system should deny the action.
+AC-009: Given a probation update, when it is saved, then the system should retain the responsible user, date, reason, and approval history.
+Edge cases:
+An employee's commencement date changes.
+A probation reminder is missed.
+A probation extension is submitted near the completion date.
+An employee leaves before probation completion.
+Postconditions:
+The employee's probation period and any approved extension are recorded and available for evaluation.
+Dependencies:
+US-015: Register Employees and Manage Onboarding.
+Related policies / attachments:
+Probation policy.
+Probation monitoring form.
+Open decisions:
+OPEN-017: Should probation periods be suspended during extended absence?
+Proposed default: Follow the approved HR policy and record any adjustment with justification.
+US-017 — Evaluate Probation and Confirm Permanent Employment
+Priority: Critical
+Actor: Department Head / HR Manager / HR Department / Authorized Approver
+User story:
+As an HR Manager, I want to evaluate employee probation outcomes and process confirmation, extension, or non-confirmation decisions, so that permanent employment decisions are formally reviewed and documented.
+Business value:
+Ensures fair employee evaluation and formal management of probation outcomes.
+Preconditions:
+The employee has an active probation record.
+The probation evaluation has been completed.
+Trigger:
+The probation completion date is approaching or the employee's evaluation is ready for review.
+Business rules:
+BR-082: Probation extensions and non-confirmation decisions require approval from the HR Manager or configured authority.
+BR-083: Permanent employment should take effect from the successful probation completion date, subject to applicable organizational policy.
+BR-084: Probation performance must be evaluated before a final employment decision.
+BR-085: HR should issue formal letters for probation extension and non-confirmation.
+BR-086: A permanent employment confirmation or recognition letter should be generated and retained.
+BR-087: The maximum probation extension duration and maximum number of extensions should be configurable according to the approved HR policy.
+Information required:
+Employee reference.
+Position and department.
+Probation start and completion dates.
+Performance evaluation criteria.
+Evaluation scores and comments.
+Department Head recommendation.
+HR review and approval.
+Final decision.
+Extension duration and reason, where applicable.
+Confirmation or non-confirmation effective date.
+Formal decision letter.
+Acceptance criteria:
+AC-001: Given an employee approaching probation completion, when the Department Head evaluates the employee, then the system should allow performance scores and comments to be recorded.
+AC-002: Given a completed probation evaluation, when the Department Head submits a recommendation, then the system should forward it to HR for review.
+AC-003: Given a satisfactory evaluation, when the authorized approver confirms permanent employment, then the system should record the confirmation decision.
+AC-004: Given successful probation completion, when permanent employment is confirmed, then the effective date should be the successful probation completion date, subject to applicable policy.
+AC-005: Given a probation extension recommendation, when the HR Manager or configured authority approves it, then the system should update the probation record and allow HR to issue a formal extension letter.
+AC-006: Given a non-confirmation recommendation, when the HR Manager or configured authority approves it, then the system should allow HR to issue a formal non-confirmation letter.
+AC-007: Given an unapproved extension or non-confirmation decision, when HR attempts to finalize it, then the system should prevent finalization.
+AC-008: Given a permanent employment confirmation, when HR finalizes the decision, then the system should generate or retain the formal confirmation or recognition letter.
+AC-009: Given a finalized probation decision, when the employee record is viewed, then the system should display the decision, effective date, approval history, and related documents.
+AC-010: Given an unauthorized user, when the user attempts to approve a probation decision, then the system should deny the action.
+AC-011: Given a probation decision, when it is saved, then the system should retain the responsible users, dates, comments, and supporting documents.
+AC-012: Given a proposed probation extension, when the extension duration or number of extensions exceeds the configured policy limits, then the system should prevent finalization unless an authorized policy exception is recorded.
+Edge cases:
+The evaluation is not completed before probation expiry.
+The Department Head and HR disagree on the recommendation.
+A probation extension is requested more than once.
+An employee resigns before a final probation decision.
+The employee's probation completion date changes after an approved extension.
+The requested extension exceeds the configured maximum duration or number of extensions.
+Postconditions:
+The employee is confirmed, probation is extended, or employment is not confirmed, with the decision formally documented.
+Dependencies:
+US-015: Register Employees and Manage Onboarding.
+US-016: Configure and Monitor Employee Probation.
+Related policies / attachments:
+Probation evaluation form.
+Permanent employment confirmation letter.
+Probation extension letter.
+Non-confirmation letter.
+Approved HR probation policy.
+Open decisions:
+OPEN-018: Should a probation extension have a maximum duration or maximum number of extensions?
+Decision: The maximum probation extension duration and the maximum number of extensions should be configurable according to the approved HR policy.
+4. Reports and Management Information
+The module should provide reports to support recruitment monitoring, management decisions, and audit requirements.
+Employee Requirement Request register and status report.
+Department Head approval report.
+Executive Director authorization report.
+Recruitment committee register.
+Vacancy advertisement report.
+Candidate application register.
+Candidate screening and shortlisting report.
+Examination attendance and result report.
+Interview evaluation report.
+Educational qualification assessment report.
+Professional experience assessment report.
+Final recruitment score and ranking report.
+Candidate reference verification report.
+Employment offer status report.
+Employment contract register.
+New employee registration report.
+Employee onboarding status report.
+Probation monitoring report.
+Upcoming probation completion and reminder report.
+Probation evaluation and decision report.
+Permanent employment confirmation report.
+Recruitment audit trail report.
+Reserve candidate list and validity report.
+Reports should respect assigned user roles and permissions and should present information according to the relevant recruitment process, vacancy, department, and employee records.
+5. Audit Trail and Traceability Requirements
+The system should maintain a complete recruitment and onboarding history.
+Every recruitment process should be traceable to its original Employee Requirement Request and vacancy.
+Candidate applications should be linked to their respective vacancies.
+Examination, interview, qualification, and experience assessments should be linked to the candidate and recruitment process.
+Committee membership, appointments, recommendations, and decisions should be retained.
+Reference verification records should be maintained.
+Employment offers and contracts should be linked to the selected candidate.
+Employee records should retain links to the originating recruitment records.
+Probation evaluation and permanent employment decisions should be retained.
+Every approval, rejection, return, and modification should record the responsible user, date, and relevant comments.
+Supporting documents, formal letters, and committee minutes should be retained.
+Access to recruitment and candidate information should be controlled according to assigned roles and permissions.
+Changes to recruitment evaluation configurations should be authorized and recorded.
+The evaluation configuration applied to each recruitment process should be retained for traceability.
+Previous versions of important recruitment documents and employment contracts should remain available according to the organization's records retention policy.
+6. Configurable Business Parameters
+The following business parameters should be configurable by authorized users.
+No.
+Configuration
+Initial Default / Decision
+1
+Recruitment committee structure
+Configurable
+2
+Committee membership
+Configurable
+3
+Committee quorum
+Configurable
+4
+Vacancy advertisement period
+10 consecutive calendar days
+5
+Examination centers
+Configurable, including AAU School of Commerce
+6
+Written/practical examination weighting
+50%
+7
+Interview weighting
+30%
+8
+Educational qualification weighting
+10%
+9
+Professional experience weighting
+10%
+10
+Total evaluation weighting
+Must equal 100%
+11
+Minimum examination score
+Configurable
+12
+Minimum interview score
+Configurable
+13
+Qualification assessment criteria
+Configurable
+14
+Experience assessment criteria
+Configurable
+15
+Employment offer validity
+Configurable
+16
+Employment offer extension approval authority
+Executive Director by default; configurable
+17
+Probation period
+90 calendar days
+18
+Probation reminder period
+Five days before completion
+19
+Probation extension approval authority
+HR Manager or configured authority
+20
+Probation evaluation criteria
+Configurable
+21
+Reserve candidate validity
+Three months from contract signing date
+22
+Maximum probation extension duration
+Configurable according to approved HR policy
+23
+Maximum number of probation extensions
+Configurable according to approved HR policy
+Configuration control:
+The evaluation weights must total 100%.
+Any changes to recruitment scoring configuration should be authorized and recorded.
+The configuration applied to each recruitment process should be retained for traceability and to prevent unintended changes to existing recruitment results.
+Probation extension limits should be maintained as configurable parameters according to the approved HR policy.
+Changes to probation parameters should be authorized and recorded.
+Changes to configured parameters should not unintentionally modify existing recruitment or probation records.
+7. Initial Release Exclusions
+The following functionalities are excluded from the initial release:
+Five-year workforce planning.
+Annual workforce planning.
+Departmental workforce planning.
+Direct integration with Ethiojobs.
+Automated candidate shortlisting and disqualification notifications.
+HR should manage external advertisement evidence and candidate screening notifications manually during the initial release.
+8. Final Product Owner Notes
+The module should support the complete recruitment and employee onboarding lifecycle.
+Every vacancy must originate from an authorized Employee Requirement Request.
+The requesting department, job position, and job grade must be established before a recruitment request is submitted.
+Division and section assignments should be optional where they are not applicable.
+Department Head approval and Executive Director authorization are mandatory stages of the recruitment request workflow.
+Executive Director authorization is mandatory before vacancy advertisement.
+The recruitment evaluation model must support configurable weights, with initial defaults of 50% examination, 30% interview, 10% qualification, and 10% experience.
+The total evaluation weighting must equal 100%.
+Minimum qualifying examination and interview scores should be configurable.
+Qualification and professional experience must be assessed separately.
+The evaluation configuration applied to each recruitment process must be retained.
+A minimum of three professional references must be verified before an employment offer is issued.
+Employment offer extensions require Executive Director approval, subject to the configured approval authority.
+An employment contract must not be prepared until the candidate accepts the offer.
+The employment contract must be signed by the candidate and an authorized organizational signatory.
+The default probation period is 90 calendar days, with a configurable reminder five days before completion.
+Probation extensions require HR Manager or configured authority approval.
+The maximum probation extension duration and maximum number of extensions should be configurable according to the approved HR policy.
+Permanent employment should take effect from the successful probation completion date, subject to applicable policy.
+The reserve candidate list remains valid for three months from the selected candidate's contract-signing date.
+All recruitment and employment decisions must be documented and traceable.
+All recruitment and candidate information must be protected through appropriate access permissions.
+Supporting documents, approvals, evaluation results, formal letters, and decision histories should be retained according to organizational policies.

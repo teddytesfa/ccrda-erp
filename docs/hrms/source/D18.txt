@@ -1,0 +1,440 @@
+US-001 — Create Employee Delegation Record
+User story:
+As an authorized HR user or delegating manager, I want to create an employee delegation record, so that responsibilities can be formally assigned to another employee when required.
+Business value:
+Ensures continuity of organizational operations.
+Provides formal documentation of delegated responsibilities.
+Clarifies responsibility between the delegating and delegated employees.
+Reduces operational interruptions when employees are unavailable.
+Preconditions:
+The delegating employee should have an active employment record.
+The delegated employee should have an active employment record.
+The user should have permission to create delegation records.
+Trigger:
+An employee or manager needs to delegate duties or responsibilities to another employee.
+Business rules:
+BR-001: The system should allow authorized users to create an employee delegation record.
+BR-002: Each delegation record should identify the delegating employee and the delegated employee.
+BR-003: The system should allow users to specify the responsibilities, duties, or authority being delegated.
+BR-004: The system should require a delegation start date and end date.
+BR-005: The system should prevent an employee from delegating responsibilities to themselves.
+BR-006: The system should require a delegation reason.
+BR-007: The system should associate each delegation record with the relevant department and position where applicable.
+BR-008: The system should assign an initial status to newly created delegation records.
+Information required:
+Delegation reference number.
+Delegating employee.
+Delegated employee.
+Department.
+Position.
+Delegated responsibilities or duties.
+Delegation reason.
+Delegation start date.
+Delegation end date.
+Supporting documents.
+Delegation remarks.
+Delegation status.
+Acceptance criteria:
+AC-001: Given eligible employees, when an authorized user creates a delegation record, then the system should save the record and associate it with both employees.
+AC-002: Given a delegation record, when the user specifies the delegated responsibilities and delegation period, then the system should capture the information.
+AC-003: Given the delegating and delegated employees are the same person, when the user attempts to save the record, then the system should prevent the operation.
+AC-004: Given a delegation record with missing mandatory information, when the user attempts to save it, then the system should identify the missing information and prevent saving an incomplete record.
+AC-005: Given a delegation end date earlier than the start date, when the user attempts to save the record, then the system should display a validation message and prevent saving.
+AC-006: Given a user without delegation management permission, when the user attempts to create a delegation record, then the system should deny the action.
+AC-007: Given a delegation record is created, when the operation is completed, then the system should maintain an audit record.
+Edge cases:
+The delegating employee is inactive or has left the organization.
+The delegated employee is inactive or has left the organization.
+The delegation start date is in the past.
+The delegation end date is earlier than the start date.
+The same employee is selected as both delegator and delegate.
+The employee already has another active delegation.
+Postconditions:
+The delegation record should be saved and associated with the relevant employees.
+The delegation information should be available for approval or further processing.
+The creation activity should be recorded in the audit history.
+Dependencies:
+Employee records.
+Employment information.
+Department and position management.
+User access and permission management.
+Related policies / attachments:
+Organizational delegation of authority policy.
+Employee responsibility and accountability policy.
+Delegation approval guidelines.
+Open decisions:
+OPEN-001: Which employee roles should be allowed to create delegation records? Proposed default: Allow authorized HR users, department heads, and employees with delegated management authority.
+OPEN-002: Should the system support delegation of specific duties, general responsibilities, or both? Proposed default: Support both, subject to organizational policy.
+US-002 — Submit and Approve Employee Delegation
+User story:
+As an authorized manager or approving authority, I want to review and approve employee delegation requests, so that delegated responsibilities are authorized before becoming effective.
+Business value:
+Ensures proper authorization of delegated responsibilities.
+Strengthens accountability and management control.
+Prevents unauthorized delegation of duties.
+Ensures delegation decisions follow organizational policies.
+Preconditions:
+A delegation record should exist.
+The delegation record should contain all mandatory information.
+The appropriate approval workflow should be configured.
+The user should have the required approval permission.
+Trigger:
+A delegation record is submitted for approval.
+Business rules:
+BR-001: The system should allow authorized users to submit delegation records for approval.
+BR-002: The system should route submitted delegation records to the appropriate approving authority according to the organizational approval workflow.
+BR-003: The system should allow the approving authority to approve or reject a delegation request.
+BR-004: The system should require a reason when a delegation request is rejected.
+BR-005: The system should prevent unauthorized users from approving delegation requests.
+BR-006: The system should maintain the approval and rejection history.
+BR-007: The system should not treat a delegation request as approved until all required approvals are completed.
+BR-008: The system should allow the originating user to correct and resubmit a rejected delegation request.
+Information required:
+Delegation reference number.
+Delegating employee.
+Delegated employee.
+Delegated responsibilities.
+Delegation period.
+Delegation reason.
+Submitted by.
+Submission date.
+Approving authority.
+Approval or rejection decision.
+Approval or rejection date.
+Approval remarks.
+Rejection reason.
+Delegation status.
+Acceptance criteria:
+AC-001: Given a completed delegation record, when an authorized user submits it for approval, then the system should route it to the appropriate approving authority.
+AC-002: Given a submitted delegation request, when the authorized approving authority approves it, then the system should update its status to Approved.
+AC-003: Given a submitted delegation request, when the approving authority rejects it, then the system should update its status to Rejected and record the rejection reason.
+AC-004: Given a rejected delegation request, when the originating user corrects and resubmits it, then the system should retain the previous rejection history.
+AC-005: Given a user without approval permission, when the user attempts to approve or reject a delegation request, then the system should deny the action.
+AC-006: Given a delegation request requiring multiple approval levels, when one approval is completed, then the system should route the request to the next authorized approving authority.
+AC-007: Given a delegation request is approved or rejected, when the decision is completed, then the system should maintain an audit record of the decision.
+Edge cases:
+The approving authority is unavailable.
+The delegation request is rejected.
+The delegation request is resubmitted after correction.
+The delegation request is submitted without mandatory supporting information.
+The delegation request is submitted to an unauthorized approving authority.
+Postconditions:
+The delegation request should have an updated approval status.
+Approved delegation records should be available for activation.
+Approval and rejection history should be preserved.
+Dependencies:
+Employee delegation records.
+Approval workflow management.
+Organizational structure.
+User access and permission management.
+Notification management.
+Related policies / attachments:
+Organizational delegation of authority policy.
+Delegation approval guidelines.
+Management approval procedures.
+Open decisions:
+OPEN-001: Which authority should approve employee delegation requests? Proposed default: Follow the organization's delegation of authority and approval matrix.
+OPEN-002: Should the delegated employee be required to acknowledge the delegation? Proposed default: Yes, where required by organizational policy.
+US-003 — Activate Employee Delegation
+User story:
+As an authorized HR user, I want the system to activate an approved employee delegation when its effective date is reached, so that delegated responsibilities become effective during the approved period.
+Business value:
+Ensures delegation becomes effective at the correct time.
+Prevents unauthorized early activation.
+Supports continuity of business operations.
+Maintains accurate delegation status.
+Preconditions:
+The delegation record should be approved.
+The delegation start date should be available.
+The delegating and delegated employees should have valid employment records.
+Trigger:
+The approved delegation start date is reached.
+Business rules:
+BR-001: The system should automatically activate an approved delegation when its start date is reached.
+BR-002: The system should not activate a delegation before its approved start date.
+BR-003: The system should not activate rejected, cancelled, or expired delegation records.
+BR-004: The system should update the delegation status to Active when the delegation becomes effective.
+BR-005: The system should maintain the actual activation date.
+BR-006: The system should ensure that the delegated responsibilities remain within the approved delegation scope.
+BR-007: The system should maintain an audit record of the activation.
+Information required:
+Delegation reference number.
+Delegating employee.
+Delegated employee.
+Approved responsibilities.
+Approved start date.
+Approved end date.
+Approval status.
+Activation date.
+Delegation status.
+Acceptance criteria:
+AC-001: Given an approved delegation with a future start date, when the system processes the record before that date, then the delegation status should remain Approved.
+AC-002: Given an approved delegation, when its start date is reached, then the system should automatically update its status to Active.
+AC-003: Given a rejected or cancelled delegation, when its original start date is reached, then the system should not activate the delegation.
+AC-004: Given an active delegation, when an authorized HR user views the record, then the system should display the approved responsibilities and effective period.
+AC-005: Given a delegation is activated, when the operation is completed, then the system should maintain an audit record of the activation.
+AC-006: Given the delegated employee is no longer active before the delegation start date, when the system attempts activation, then it should prevent activation and identify the employee's employment status.
+Edge cases:
+The delegation start date falls on a weekend or public holiday.
+The delegated employee becomes inactive before activation.
+The delegating employee leaves the organization before the delegation starts.
+The delegation is cancelled before its start date.
+The automatic activation process fails on the scheduled date.
+Postconditions:
+The delegation status should be Active when applicable.
+The approved responsibilities should be effective during the delegation period.
+The activation history should be recorded.
+Dependencies:
+Employee delegation records.
+Employee employment information.
+Approval workflow.
+Employment status management.
+Related policies / attachments:
+Organizational delegation of authority policy.
+Employment status management policy.
+Open decisions:
+OPEN-001: Should delegation become effective on weekends and public holidays? Proposed default: Use the approved start date regardless of weekends or public holidays.
+US-004 — Automatically Expire Employee Delegation
+User story:
+As an HR user, I want the system to automatically expire an employee delegation when its approved end date is reached, so that delegated responsibilities do not continue beyond their authorized period.
+Business value:
+Prevents unauthorized continuation of delegated responsibilities.
+Ensures delegation periods are properly controlled.
+Maintains accurate employee responsibility records.
+Reduces manual follow-up by HR.
+Preconditions:
+An active delegation record should exist.
+The approved delegation end date should be available.
+Trigger:
+The approved delegation end date is reached.
+Business rules:
+BR-001: The system should automatically update an active delegation status to Expired when its approved end date is reached.
+BR-002: The system should prevent the delegation from remaining active beyond its approved end date.
+BR-003: The system should preserve the delegation record after expiration.
+BR-004: The system should maintain the actual expiration date.
+BR-005: The system should prevent expired delegation records from being treated as active delegations.
+BR-006: The system should maintain an audit record of the expiration.
+Information required:
+Delegation reference number.
+Delegating employee.
+Delegated employee.
+Approved start date.
+Approved end date.
+Actual expiration date.
+Previous delegation status.
+Updated delegation status.
+Acceptance criteria:
+AC-001: Given an active delegation, when the approved end date is reached, then the system should automatically update its status to Expired.
+AC-002: Given an active delegation whose end date is in the future, when the system processes the record, then the delegation status should remain Active.
+AC-003: Given an expired delegation, when an authorized HR user views the record, then the system should display its expiration date and historical information.
+AC-004: Given an expired delegation, when the system checks active delegations, then the expired record should not be included.
+AC-005: Given a delegation expires, when the system completes the status update, then it should maintain an audit record of the status change.
+Edge cases:
+The delegation end date falls on a weekend or public holiday.
+The delegation is cancelled before the approved end date.
+The delegation end date is extended through an approved amendment.
+The automatic expiration process fails on the scheduled date.
+The delegation is already expired.
+Postconditions:
+The delegation status should be Expired.
+The delegation record should remain available for historical reference.
+The expiration activity should be recorded in the audit history.
+Dependencies:
+Employee delegation records.
+Delegation status management.
+Approval workflow.
+Audit history.
+Related policies / attachments:
+Organizational delegation of authority policy.
+Records management policy.
+Open decisions:
+OPEN-001: Should the system notify HR and the involved employees before a delegation expires? Proposed default: Yes, notify the relevant authorized users before the expiration date.
+US-005 — Extend or Amend Employee Delegation
+User story:
+As an authorized HR user or delegating manager, I want to extend or amend an existing delegation, so that delegated responsibilities can be adjusted when organizational needs change.
+Business value:
+Provides flexibility in managing delegation periods and responsibilities.
+Supports changing organizational requirements.
+Ensures delegation amendments are formally documented and approved.
+Maintains a clear history of delegation changes.
+Preconditions:
+An existing delegation record should be available.
+The delegation should not be permanently closed or deleted.
+The user should have permission to amend delegation information.
+Trigger:
+An authorized user requests a change to the delegation period, responsibilities, or other approved information.
+Business rules:
+BR-001: The system should allow authorized users to request amendments to an existing delegation.
+BR-002: The system should allow changes to the delegation end date, responsibilities, remarks, and other permitted information.
+BR-003: Changes to approved delegation responsibilities or periods should follow the required approval workflow.
+BR-004: The system should maintain the original delegation information and amendment history.
+BR-005: The system should not allow amendments that result in an invalid delegation period.
+BR-006: The system should not apply changes to an approved or active delegation until the required approval is completed.
+BR-007: The system should require a reason for each amendment.
+BR-008: The system should prevent amendments to cancelled delegations.
+Information required:
+Delegation reference number.
+Original delegation information.
+Proposed amended information.
+Amendment reason.
+Amendment date.
+Requested by.
+Approval status.
+Approval remarks.
+Supporting documents.
+Acceptance criteria:
+AC-001: Given an existing delegation record, when an authorized user requests an amendment, then the system should capture the proposed changes.
+AC-002: Given an amendment request with missing mandatory information, when the user submits it, then the system should identify the missing information.
+AC-003: Given an amendment requiring approval, when the request is submitted, then the system should route it through the configured approval workflow.
+AC-004: Given an amendment is approved, when the approval is completed, then the system should apply the approved changes.
+AC-005: Given an amendment is rejected, when the decision is completed, then the original delegation information should remain unchanged.
+AC-006: Given an amendment is applied, when an authorized HR user views the delegation history, then the system should display the original and amended information.
+AC-007: Given a cancelled delegation, when a user attempts to amend it, then the system should prevent the operation.
+Edge cases:
+The delegation expires while an amendment is awaiting approval.
+The proposed end date is earlier than the start date.
+The delegation is cancelled while an amendment is pending.
+Multiple amendment requests are submitted for the same delegation.
+The delegated employee becomes inactive before the amendment is approved.
+Postconditions:
+Approved amendments should be applied to the delegation record.
+Previous delegation information should remain available.
+Amendment decisions should be recorded in the audit history.
+Dependencies:
+Employee delegation records.
+Approval workflow.
+Employee employment information.
+Audit history.
+Related policies / attachments:
+Organizational delegation of authority policy.
+Delegation amendment and approval guidelines.
+Open decisions:
+OPEN-001: Should changes to delegation responsibilities require reapproval? Proposed default: Yes, material changes should follow the configured approval workflow.
+US-006 — Cancel Employee Delegation
+User story:
+As an authorized HR user or approving authority, I want to cancel an employee delegation, so that delegated responsibilities can be terminated before the approved end date when necessary.
+Business value:
+Prevents continued delegation when it is no longer required.
+Supports changes in organizational responsibilities.
+Ensures delegation cancellation is formally documented.
+Maintains accurate delegation history.
+Preconditions:
+An existing delegation record should be available.
+The user should have permission to cancel delegation records.
+Trigger:
+The organization decides to terminate a delegation before its approved end date.
+Business rules:
+BR-001: The system should allow authorized users to request cancellation of a delegation.
+BR-002: The system should require a cancellation reason.
+BR-003: The system should route cancellation requests for approval where required by organizational policy.
+BR-004: The system should update the delegation status to Cancelled after the required approval.
+BR-005: The system should record the actual cancellation date.
+BR-006: The system should prevent cancelled delegations from remaining active.
+BR-007: The system should preserve the original delegation record and cancellation history.
+BR-008: The system should not allow an expired delegation to be cancelled as an active delegation.
+Information required:
+Delegation reference number.
+Delegating employee.
+Delegated employee.
+Original delegation period.
+Cancellation reason.
+Cancellation request date.
+Requested by.
+Approval information.
+Actual cancellation date.
+Delegation status.
+Acceptance criteria:
+AC-001: Given an active delegation, when an authorized user requests cancellation with a valid reason, then the system should capture the cancellation request.
+AC-002: Given a cancellation request requiring approval, when it is submitted, then the system should route it to the appropriate approving authority.
+AC-003: Given a cancellation request is approved, when the approval is completed, then the system should update the delegation status to Cancelled.
+AC-004: Given a cancellation request is rejected, when the decision is completed, then the original delegation should remain unchanged.
+AC-005: Given a cancelled delegation, when the system processes its original end date, then it should not reactivate the delegation.
+AC-006: Given a delegation is cancelled, when an authorized HR user views the record, then the system should display the cancellation reason and date.
+AC-007: Given a delegation is cancelled, when the operation is completed, then the system should maintain an audit record.
+Edge cases:
+A delegation is cancelled before its start date.
+A delegation is cancelled while an amendment is pending.
+A delegation expires while cancellation is awaiting approval.
+A user attempts to cancel an already cancelled delegation.
+The cancellation request is rejected.
+Postconditions:
+The delegation status should be Cancelled after approval where approval is required.
+Delegated responsibilities should no longer be effective.
+The cancellation history should remain available.
+Dependencies:
+Employee delegation records.
+Approval workflow.
+Employee employment information.
+Audit history.
+Related policies / attachments:
+Organizational delegation of authority policy.
+Delegation cancellation guidelines.
+Open decisions:
+OPEN-001: Should cancellation require approval? Proposed default: Follow the organization's delegation of authority policy.
+US-007 — View and Maintain Employee Delegation History
+User story:
+As an authorized HR user, I want to view employee delegation information and historical records, so that the organization can track delegated responsibilities and maintain accurate employee records.
+Business value:
+Provides centralized delegation history.
+Supports accountability and management reporting.
+Enables verification of previous delegated responsibilities.
+Preserves historical delegation information for future reference.
+Preconditions:
+Employee delegation records should exist.
+The user should have permission to view delegation information.
+Trigger:
+An authorized user searches for or accesses an employee's delegation history.
+Business rules:
+BR-001: The system should allow authorized users to view employee delegation records.
+BR-002: The system should display both delegating and delegated employee information.
+BR-003: The system should allow users to view active, approved, expired, rejected, and cancelled delegation records according to their permissions.
+BR-004: The system should allow authorized users to search delegation records using available employee information and delegation details.
+BR-005: The system should maintain the history of delegation creation, approval, amendment, activation, cancellation, and expiration.
+BR-006: The system should not permanently delete delegation history through ordinary employee record updates.
+BR-007: Access to delegation records should be restricted according to user permissions.
+BR-008: The system should maintain an audit trail of changes made to delegation records.
+Information required:
+Delegation reference number.
+Delegating employee information.
+Delegated employee information.
+Department and position.
+Delegated responsibilities.
+Delegation reason.
+Delegation start and end dates.
+Approval information.
+Delegation status.
+Cancellation or expiration information.
+Amendment history.
+Supporting documents.
+Audit history.
+Acceptance criteria:
+AC-001: Given an employee with delegation records, when an authorized user accesses the employee's profile, then the system should display the relevant delegation information.
+AC-002: Given multiple delegation records, when an authorized user searches using available search criteria, then the system should display matching records.
+AC-003: Given a delegation record, when an authorized user views its details, then the system should display the delegation period, responsibilities, employees, and status.
+AC-004: Given a delegation record has been amended or cancelled, when an authorized user views its history, then the system should display the previous changes and related decisions.
+AC-005: Given a user without the required permission, when the user attempts to access restricted delegation information, then the system should deny access.
+AC-006: Given an existing delegation record, when an authorized user views its history, then the system should preserve the historical information.
+AC-007: Given an authorized user performs an operation on a delegation record, when the operation is completed, then the system should maintain the applicable audit information.
+Edge cases:
+An employee has multiple delegation records.
+An employee has both incoming and outgoing delegations.
+A delegation record is incomplete.
+A delegation record has been amended multiple times.
+An employee's employment status changes after a delegation is completed.
+A user attempts to access restricted historical records.
+Postconditions:
+Employee delegation history should remain accessible to authorized users.
+Historical delegation information should be preserved.
+Changes should be traceable through the audit history.
+Dependencies:
+Employee records.
+Employment history.
+Employee delegation records.
+User access and permission management.
+Audit history.
+Related policies / attachments:
+Organizational delegation of authority policy.
+Employee record retention policy.
+Records management policy.
+Open decisions:
+OPEN-001: How long should delegation records be retained? Proposed default: Follow the organization's approved records retention policy.

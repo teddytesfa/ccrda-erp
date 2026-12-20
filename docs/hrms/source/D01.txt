@@ -1,0 +1,1934 @@
+Organizational Hierarchy 
+The organizational structure should follow the hierarchy below:
+                         ORGANIZATION
+                              |
+             +----------------+----------------+
+             |                |                |
+        Department A     Department B     Department C
+             |
+       +-----+------+
+       |            |
+  Department A1  Department A2
+       |
+       |
+  Department A1.1
+Each Department may have multiple child Departments
+and may support multiple levels of hierarchy.
+Department
+    |
+    +---- Division (Optional)
+               |
+               +---- Section (Optional)
+Job Position
+    |
+    +---- Organizational Assignment
+    |          |
+    |          +---- Department
+    |          +---- Division (Optional)
+    |          +---- Section (Optional)
+    |
+    +---- Job Grade Association (Optional)
+               |
+               +---- Job Grade 1
+               +---- Job Grade 2
+               +---- Job Grade 3
+Organizational Hierarchy Rules
+Organization should be the highest organizational level.
+Departments should be the primary organizational units.
+A Department may be a top-level Department or a child Department.
+A Department may have one parent Department and multiple child Departments.
+Department hierarchy should support multiple levels.
+A Department should not be assigned as its own parent.
+Circular Department relationships should not be allowed.
+Divisions should belong to Departments.
+Sections should belong to Divisions.
+Divisions and Sections should be optional organizational levels.
+Job Positions should be maintained independently from organizational assignments.
+Job Positions may be assigned to Departments, Divisions, or Sections.
+Job Grades should be maintained independently from Job Positions.
+A Job Position may have multiple active Job Grade associations.
+Job Grade association should be optional.
+1. Organizational Structure Management
+US-001 — Create Organization Structure
+Priority: High
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to establish the organization's structure, so that the organization can maintain its organizational hierarchy and relationships.
+Business value:
+Establishes a standardized organizational structure.
+Provides a foundation for HR operations and organizational reporting.
+Supports the organization-wide management of departments and related organizational units.
+Preconditions:
+The organization should be registered in the system.
+The user should have permission to create or manage organizational structures.
+Trigger:
+The authorized user initiates the creation of the organizational structure.
+Business rules:
+The organizational structure should be associated with the registered Organization.
+The structure should support Departments as its primary organizational units.
+Departments should support parent-child relationships and multiple levels of hierarchy.
+Divisions and Sections should be optional organizational levels.
+Each Division should belong to one Department.
+Each Section should belong to one Division.
+The organizational structure should support future changes without compromising historical employee and organizational records.
+Information required:
+Organization
+Organizational structure name
+Description
+Effective date
+Status
+Acceptance criteria:
+Create organizational structure
+Given that the Organization is registered and the user has the required permission, when the user submits valid organizational structure information, then the system should create the organizational structure.
+Mandatory information
+Given that the user is creating an organizational structure, when mandatory information is missing, then the system should display appropriate validation messages and should not save the record.
+Permission validation
+Given that the user does not have permission to create an organizational structure, when the user attempts to create one, then the system should prevent the action.
+Audit
+Given that an organizational structure is successfully created, then the system should record the creation activity, including the responsible user and date.
+Edge cases:
+An organizational structure is submitted for an Organization that is not registered.
+The user submits incomplete or invalid information.
+An organizational structure already exists for the same Organization.
+Postconditions:
+The organizational structure should be available for managing organizational units.
+The creation activity should be recorded.
+Dependencies:
+Organization Master Data
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-002 — Edit Organization Structure
+Priority: High
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to update the organizational structure, so that organizational information remains accurate and reflects approved organizational changes.
+Business value:
+Keeps organizational information up to date.
+Supports approved organizational restructuring.
+Maintains accurate organizational records.
+Preconditions:
+The organizational structure should already exist.
+The user should have permission to edit organizational information.
+Trigger:
+The authorized user selects an existing organizational structure for editing.
+Business rules:
+Only authorized users should be allowed to edit the organizational structure.
+Changes should not compromise existing Department, Division, Section, Job Position, or employee relationships.
+Changes affecting existing organizational records should preserve historical information.
+The system should maintain an audit trail of changes.
+Information required:
+Existing organizational structure information
+Updated structure name
+Updated description
+Effective date
+Status
+Reason for change, where applicable
+Acceptance criteria:
+Update organizational structure
+Given that an organizational structure exists, when the authorized user updates valid information, then the system should save the changes.
+Mandatory information
+Given that the user removes required information, when the user attempts to save, then the system should display validation messages.
+Permission validation
+Given that the user does not have editing permission, when the user attempts to update the structure, then the system should prevent the action.
+Historical information
+Given that the structure has existing organizational relationships, when the user updates its information, then the system should preserve the existing relationships unless an authorized change is explicitly made.
+Audit
+Given that the organizational structure is updated, then the system should record the changes, responsible user, and date.
+Edge cases:
+The organizational structure is no longer available.
+The user submits invalid information.
+The user attempts to make a change that conflicts with existing organizational relationships.
+Postconditions:
+The organizational structure should reflect the approved changes.
+The system should retain the change history.
+Dependencies:
+US-001 — Create Organization Structure
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-003 — Search and View Organization Structure
+Priority: Medium
+Actor: HR Administrator / Authorized HR User
+User story:
+As an authorized HR user, I want to search and view the organizational structure, so that I can access organizational information and understand the organizational hierarchy.
+Business value:
+Provides visibility into the organizational structure.
+Supports HR administration and reporting.
+Helps users understand organizational relationships.
+Preconditions:
+An organizational structure should exist.
+The user should have permission to view organizational information.
+Trigger:
+The user opens the organizational structure listing or searches for a specific structure.
+Business rules:
+The system should display only information the user is authorized to access.
+The organizational structure should be displayed with its related organizational units.
+The hierarchy should clearly distinguish parent and child Departments.
+Users should be able to navigate through the organizational hierarchy.
+Information required:
+Organization
+Organizational structure name
+Description
+Effective date
+Status
+Related organizational units
+Acceptance criteria:
+View organizational structure
+Given that an organizational structure exists, when the authorized user opens it, then the system should display its information.
+Search organizational structure
+Given that organizational structures exist, when the user searches using available search criteria, then the system should display matching results.
+Display hierarchy
+Given that organizational units have been established, when the user views the organizational structure, then the system should display the parent-child relationships.
+No matching records
+Given that no records match the search criteria, when the user searches, then the system should display an appropriate message.
+Permission validation
+Given that the user does not have viewing permission, when the user attempts to access the organizational structure, then the system should prevent unauthorized access.
+Edge cases:
+No organizational structure has been created.
+The search returns no matching records.
+Some organizational units have been deactivated.
+Postconditions:
+The user should be able to view the authorized organizational information.
+Dependencies:
+US-001 — Create Organization Structure
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-004 — Delete Organization Structure
+Priority: Medium
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to delete an organizational structure when it is no longer required and has no dependent records, so that the system maintains accurate organizational information.
+Business value:
+Prevents unnecessary or duplicate organizational structures.
+Maintains the integrity of organizational master data.
+Preconditions:
+The organizational structure should exist.
+The user should have permission to delete organizational structures.
+Trigger:
+The authorized user initiates a deletion request.
+Business rules:
+An organizational structure should not be deleted if it has dependent organizational units or transactional records.
+The system should prevent deletion where the structure is referenced by Departments, employees, or other HR records.
+Where historical or dependent records exist, the structure should be deactivated instead of deleted.
+The system should record deletion activities.
+Information required:
+Organizational structure
+Reason for deletion, where applicable
+Acceptance criteria:
+Delete unused structure
+Given that an organizational structure exists without dependent records, when an authorized user confirms deletion, then the system should delete the record.
+Prevent deletion of dependent structure
+Given that the organizational structure has dependent records, when the user attempts to delete it, then the system should prevent deletion and explain the reason.
+Permission validation
+Given that the user does not have deletion permission, when the user attempts to delete the structure, then the system should prevent the action.
+Confirmation
+Given that the user initiates deletion, then the system should request confirmation before completing the action.
+Audit
+Given that a structure is deleted, then the system should record the deletion activity.
+Edge cases:
+The organizational structure is already deleted.
+Dependent records are created before the deletion is completed.
+The user cancels the deletion confirmation.
+Postconditions:
+An eligible organizational structure should be deleted.
+The system should retain the required audit information.
+Dependencies:
+US-001 — Create Organization Structure
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+2. Department Management
+US-005 — Create Department
+Priority: High
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to create Departments under the Organization, so that the organization can establish and maintain its departmental structure and reporting hierarchy.
+Business value:
+Establishes the organization's primary organizational units.
+Supports multi-level departmental hierarchy.
+Provides a foundation for assigning Divisions, Job Positions, and employees.
+Preconditions:
+The Organization should be registered.
+The organizational structure should exist.
+The user should have permission to create Departments.
+Trigger:
+The authorized user initiates the creation of a Department.
+Business rules:
+Each Department should belong to one Organization.
+A Department may be created as a top-level Department without a parent Department.
+A Department may have one parent Department.
+A Department may have multiple child Departments.
+The Department hierarchy should support multiple levels.
+A Department name should be unique across the entire Organization.
+A Department code should be unique across the entire Organization.
+A Department should not be assigned as its own parent.
+A Department should not be assigned beneath one of its descendants.
+A Department should be available for creating Divisions and assigning Job Positions.
+The system should support effective dates and Department status.
+Information required:
+Organization
+Department name
+Department code
+Parent Department, where applicable
+Description
+Department head, where applicable
+Effective date
+Status
+Acceptance criteria:
+Create top-level Department
+Given that the Organization and organizational structure exist, when an authorized user creates a Department without selecting a parent Department, then the system should save it as a top-level Department.
+Create child Department
+Given that an existing Department is available, when the user creates another Department and selects the existing Department as its parent, then the system should establish the parent-child relationship.
+Multi-level hierarchy
+Given that a Department already has child Departments, when the user creates another child Department beneath one of those child Departments, then the system should support the additional hierarchy level.
+Unique Department name
+Given that a Department name already exists within the Organization, when the user attempts to create another Department using the same name, then the system should reject the duplicate name.
+Unique Department code
+Given that a Department code already exists within the Organization, when the user attempts to create another Department using the same code, then the system should reject the duplicate code.
+Prevent circular hierarchy
+Given that the user selects a Department as its own parent or selects one of its descendants as its parent, when the user submits the record, then the system should prevent the invalid relationship.
+Mandatory information
+Given that required Department information is missing, when the user submits the record, then the system should display validation messages.
+Permission validation
+Given that the user does not have permission to create Departments, when the user attempts to create one, then the system should prevent the action.
+Audit
+Given that a Department is successfully created, then the system should record the creation activity.
+Edge cases:
+The selected parent Department is inactive.
+The selected parent Department belongs to another Organization.
+The user enters a duplicate Department name or code.
+The user attempts to create a circular hierarchy.
+Postconditions:
+The Department should be available within the organizational hierarchy.
+Its parent-child relationship should be maintained where applicable.
+Dependencies:
+US-001 — Create Organization Structure
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-006 — Edit Department
+Priority: High
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to update Department information and its parent relationship, so that the organizational structure remains accurate when departmental changes occur.
+Business value:
+Supports departmental restructuring.
+Maintains accurate Department information.
+Preserves existing child Department relationships during restructuring.
+Preconditions:
+The Department should already exist.
+The user should have permission to edit Departments.
+Trigger:
+The authorized user selects an existing Department for editing.
+Business rules:
+Department names and codes should remain unique across the entire Organization.
+A Department may be moved under another Department.
+A Department may be changed from a child Department to a top-level Department.
+When a Department is moved under another Department, its existing child Departments should remain under it automatically.
+Changing a Department's parent should not detach or reassign its existing child Departments.
+A Department should not be assigned as its own parent.
+A Department should not be moved beneath one of its descendants.
+Existing Division, Job Position, and employee relationships should be preserved unless separately changed through an authorized process.
+Changes should be recorded in the audit trail.
+Information required:
+Existing Department information
+Updated Department name
+Updated Department code
+Updated parent Department, where applicable
+Description
+Department head, where applicable
+Effective date
+Status
+Reason for change, where applicable
+Acceptance criteria:
+Update Department information
+Given that a Department exists, when the authorized user updates valid information, then the system should save the changes.
+Change parent Department
+Given that a Department exists, when the user selects another valid Department as its parent, then the system should update the parent relationship.
+Preserve child Departments
+Given that a Department has existing child Departments, when the parent Department is changed, then the system should retain all existing child Departments under the moved Department.
+Change to top-level Department
+Given that a Department has a parent Department, when the user removes the parent relationship, then the system should allow the Department to become a top-level Department, subject to applicable business rules.
+Prevent circular hierarchy
+Given that the user attempts to assign a Department beneath itself or one of its descendants, when the user submits the change, then the system should prevent the action.
+Validate uniqueness
+Given that another Department already uses the proposed name or code within the Organization, when the user attempts to save the change, then the system should reject the duplicate value.
+Preserve related records
+Given that the Department has existing Divisions, Job Positions, or employee assignments, when the Department is edited, then the system should preserve those relationships unless an authorized change is made.
+Audit
+Given that Department information or its parent relationship is changed, then the system should record the previous and updated information, responsible user, and date.
+Edge cases:
+The proposed parent Department is inactive.
+The proposed parent belongs to another Organization.
+The Department has multiple levels of child Departments.
+The user attempts to assign a duplicate name or code.
+Postconditions:
+The Department should reflect the approved changes.
+Existing child Department relationships should remain intact.
+The system should retain the change history.
+Dependencies:
+US-005 — Create Department
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-007 — Search and View Department
+Priority: Medium
+Actor: HR Administrator / Authorized HR User
+User story:
+As an authorized HR user, I want to search and view Departments, so that I can access Department information and understand the departmental hierarchy.
+Business value:
+Improves access to Department information.
+Supports HR administration and organizational reporting.
+Provides visibility into parent-child Department relationships.
+Preconditions:
+At least one Department should exist.
+The user should have permission to view Department information.
+Trigger:
+The user opens the Department listing or searches for a Department.
+Business rules:
+The system should display only information the user is authorized to access.
+Users should be able to search by Department name, code, Organization, parent Department, and status.
+The system should display the Department's parent and child relationships.
+Users should be able to navigate the multi-level Department hierarchy.
+Inactive Departments should remain accessible where the user has the required permission.
+Information required:
+Organization
+Department name
+Department code
+Parent Department
+Child Departments
+Description
+Department head, where applicable
+Effective date
+Status
+Acceptance criteria:
+View Department
+Given that a Department exists, when the authorized user opens the Department record, then the system should display its information.
+Search Department
+Given that Departments exist, when the user searches using available criteria, then the system should display matching records.
+Display hierarchy
+Given that Departments have parent-child relationships, when the user views the Department hierarchy, then the system should display the relationships correctly.
+View child Departments
+Given that a Department has child Departments, when the user opens the Department, then the system should display its child Departments.
+No matching records
+Given that no Department matches the search criteria, when the user searches, then the system should display an appropriate message.
+Permission validation
+Given that the user does not have viewing permission, when the user attempts to access Department information, then the system should prevent unauthorized access.
+Edge cases:
+No Departments exist.
+A Department has no parent or child Departments.
+The Department is inactive.
+The search returns no matching records.
+Postconditions:
+The user should be able to view authorized Department information and its hierarchy.
+Dependencies:
+US-005 — Create Department
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-008 — Delete Department
+Priority: Medium
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to delete a Department when it is no longer required and has no dependent records, so that the organization maintains accurate Department master data.
+Business value:
+Prevents unnecessary or duplicate Department records.
+Maintains the integrity of organizational information.
+Protects historical and dependent HR records.
+Preconditions:
+The Department should exist.
+The user should have permission to delete Departments.
+Trigger:
+The authorized user initiates a Department deletion request.
+Business rules:
+A Department should not be deleted if it has child Departments.
+A Department should not be deleted if it has Divisions or other dependent records.
+A Department referenced by employee assignments, recruitment, or other HR transactions should not be deleted.
+Where dependent or historical records exist, the Department should be deactivated instead of deleted.
+Deleting a Department should not result in broken organizational relationships.
+The system should request confirmation before deletion.
+Information required:
+Department
+Reason for deletion, where applicable
+Acceptance criteria:
+Delete unused Department
+Given that a Department exists without dependent records, when an authorized user confirms deletion, then the system should delete the Department.
+Prevent deletion with child Departments
+Given that a Department has child Departments, when the user attempts to delete it, then the system should prevent deletion and explain the reason.
+Prevent deletion with dependent records
+Given that a Department has Divisions, employee assignments, or other dependent records, when the user attempts to delete it, then the system should prevent deletion.
+Permission validation
+Given that the user does not have deletion permission, when the user attempts to delete the Department, then the system should prevent the action.
+Confirmation
+Given that the user initiates deletion, then the system should request confirmation before completing the action.
+Audit
+Given that a Department is deleted, then the system should record the deletion activity.
+Edge cases:
+The Department has child Departments at multiple levels.
+A dependent record is created before deletion is completed.
+The user cancels the deletion confirmation.
+Postconditions:
+An eligible Department should be deleted.
+The system should retain required audit information.
+Dependencies:
+US-005 — Create Department
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+3. Division Management
+US-009 — Create Division
+Priority: High
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to create Divisions under Departments, so that the organization can establish and maintain its intermediate organizational units.
+Business value:
+Supports a more detailed organizational structure.
+Enables Departments to be divided into functional units.
+Provides a foundation for managing Sections and Job Position assignments.
+Preconditions:
+The Organization should exist.
+At least one Department should exist.
+The user should have permission to create Divisions.
+Trigger:
+The authorized user initiates the creation of a Division.
+Business rules:
+Each Division should belong to exactly one Department.
+A Division should not exist independently of a Department.
+A Division code should be unique across the entire Organization.
+A Division should have a name and belong to its selected Department.
+A Department may have multiple Divisions.
+Divisions should be optional; a Department may exist without Divisions.
+The system should support effective dates and Division status.
+Information required:
+Organization
+Department
+Division name
+Division code
+Description
+Division head, where applicable
+Effective date
+Status
+Acceptance criteria:
+Create Division
+Given that a Department exists, when an authorized user submits valid Division information and selects the Department, then the system should create the Division under that Department.
+Department selection
+Given that no valid Department is selected, when the user attempts to create a Division, then the system should prevent submission.
+Unique Division code
+Given that a Division code already exists anywhere within the Organization, when the user attempts to create another Division using that code, then the system should reject the duplicate code.
+Multiple Divisions
+Given that a Department already has a Division, when the user creates another Division with a different valid code, then the system should allow the additional Division.
+Mandatory information
+Given that required Division information is missing, when the user submits the record, then the system should display validation messages.
+Permission validation
+Given that the user does not have permission to create Divisions, when the user attempts to create one, then the system should prevent the action.
+Audit
+Given that a Division is successfully created, then the system should record the creation activity.
+Edge cases:
+The selected Department is inactive.
+The selected Department belongs to another Organization.
+The user enters a Division code already used by another Department.
+The user submits incomplete information.
+Postconditions:
+The Division should be available under the selected Department.
+Its organizational relationship should be maintained.
+Dependencies:
+US-005 — Create Department
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-010 — Edit Division
+Priority: High
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to update Division information and its Department relationship, so that the organizational structure remains accurate when changes occur.
+Business value:
+Supports organizational restructuring.
+Maintains accurate Division information.
+Preserves related organizational records.
+Preconditions:
+The Division should exist.
+The user should have permission to edit Divisions.
+Trigger:
+The authorized user selects an existing Division for editing.
+Business rules:
+Division codes should remain unique across the entire Organization.
+Each Division should belong to one Department.
+A Division may be moved to another valid Department within the same Organization.
+Existing Sections should remain associated with the Division when it is moved, unless separately changed through an authorized process.
+Existing employee and Job Position relationships should be preserved unless explicitly changed.
+The system should maintain an audit trail.
+Information required:
+Existing Division information
+Updated Division name
+Updated Division code
+Updated Department
+Description
+Division head, where applicable
+Effective date
+Status
+Reason for change, where applicable
+Acceptance criteria:
+Update Division information
+Given that a Division exists, when the authorized user updates valid information, then the system should save the changes.
+Change Department
+Given that a Division exists, when the user selects another valid Department within the same Organization, then the system should update the Division's Department relationship.
+Preserve Sections
+Given that a Division has existing Sections, when the Division is moved to another Department, then the system should retain the existing Sections under that Division.
+Validate Division code
+Given that another Division already uses the proposed code within the Organization, when the user attempts to save the change, then the system should reject the duplicate code.
+Mandatory information
+Given that required Division information is missing, when the user attempts to save, then the system should display validation messages.
+Permission validation
+Given that the user does not have editing permission, when the user attempts to update the Division, then the system should prevent the action.
+Audit
+Given that Division information is updated, then the system should record the previous and updated information, responsible user, and date.
+Edge cases:
+The proposed Department is inactive.
+The proposed Department belongs to another Organization.
+The Division has existing Sections.
+The user enters a duplicate Division code.
+Postconditions:
+The Division should reflect the approved changes.
+Existing Section relationships should remain intact.
+Dependencies:
+US-009 — Create Division
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-011 — Search and View Division
+Priority: Medium
+Actor: HR Administrator / Authorized HR User
+User story:
+As an authorized HR user, I want to search and view Divisions, so that I can access Division information and understand their Department relationships.
+Business value:
+Improves access to organizational information.
+Supports HR administration and reporting.
+Provides visibility into Department and Division relationships.
+Preconditions:
+At least one Division should exist.
+The user should have permission to view Division information.
+Trigger:
+The user opens the Division listing or searches for a Division.
+Business rules:
+The system should display only information the user is authorized to access.
+Users should be able to search by Division name, code, Department, and status.
+The system should display the Department to which each Division belongs.
+Inactive Divisions should remain accessible where the user has the required permission.
+Information required:
+Organization
+Department
+Division name
+Division code
+Description
+Division head, where applicable
+Effective date
+Status
+Acceptance criteria:
+View Division
+Given that a Division exists, when the authorized user opens it, then the system should display its information.
+Search Division
+Given that Divisions exist, when the user searches using available criteria, then the system should display matching records.
+Display Department relationship
+Given that a Division belongs to a Department, when the user views the Division, then the system should display its Department relationship.
+No matching records
+Given that no Division matches the search criteria, when the user searches, then the system should display an appropriate message.
+Permission validation
+Given that the user does not have viewing permission, when the user attempts to access Division information, then the system should prevent unauthorized access.
+Edge cases:
+No Divisions exist.
+A Division is inactive.
+The selected Department has no Divisions.
+The search returns no matching records.
+Postconditions:
+The user should be able to view authorized Division information.
+Dependencies:
+US-009 — Create Division
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-012 — Delete Division
+Priority: Medium
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to delete a Division when it is no longer required and has no dependent records, so that the organization maintains accurate organizational information.
+Business value:
+Prevents unnecessary Division records.
+Maintains organizational data integrity.
+Protects historical and dependent HR records.
+Preconditions:
+The Division should exist.
+The user should have permission to delete Divisions.
+Trigger:
+The authorized user initiates a Division deletion request.
+Business rules:
+A Division should not be deleted if it has Sections.
+A Division referenced by Job Position assignments, employees, or other HR transactions should not be deleted.
+Where historical or dependent records exist, the Division should be deactivated instead of deleted.
+The system should request confirmation before deletion.
+Information required:
+Division
+Reason for deletion, where applicable
+Acceptance criteria:
+Delete unused Division
+Given that a Division has no dependent records, when an authorized user confirms deletion, then the system should delete the Division.
+Prevent deletion with Sections
+Given that a Division has Sections, when the user attempts to delete it, then the system should prevent deletion and explain the reason.
+Prevent deletion with dependent records
+Given that a Division is referenced by other HR records, when the user attempts to delete it, then the system should prevent deletion.
+Permission validation
+Given that the user does not have deletion permission, when the user attempts to delete the Division, then the system should prevent the action.
+Confirmation
+Given that the user initiates deletion, then the system should request confirmation before completing the action.
+Audit
+Given that a Division is deleted, then the system should record the deletion activity.
+Edge cases:
+The Division has existing Sections.
+A dependent record is created before deletion is completed.
+The user cancels the deletion confirmation.
+Postconditions:
+An eligible Division should be deleted.
+Required audit information should be retained.
+Dependencies:
+US-009 — Create Division
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+4. Section Management
+US-013 — Create Section
+Priority: High
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to create Sections under Divisions, so that the organization can establish and maintain its lower-level organizational units.
+Business value:
+Supports detailed organizational structures.
+Enables Divisions to be organized into Sections.
+Provides a basis for assigning Job Positions and employees to Sections.
+Preconditions:
+The Organization should exist.
+At least one Department and one Division should exist.
+The user should have permission to create Sections.
+Trigger:
+The authorized user initiates the creation of a Section.
+Business rules:
+Each Section should belong to exactly one Division.
+A Section should not exist independently of a Division.
+A Section code should be unique across the entire Organization.
+A Division may have multiple Sections.
+Sections should be optional; a Division may exist without Sections.
+The Department relationship of a Section should be identifiable through its Division.
+The system should support effective dates and Section status.
+Information required:
+Organization
+Department
+Division
+Section name
+Section code
+Description
+Section head, where applicable
+Effective date
+Status
+Acceptance criteria:
+Create Section
+Given that a Division exists, when an authorized user submits valid Section information and selects the Division, then the system should create the Section under that Division.
+Division selection
+Given that no valid Division is selected, when the user attempts to create a Section, then the system should prevent submission.
+Unique Section code
+Given that a Section code already exists anywhere within the Organization, when the user attempts to create another Section using that code, then the system should reject the duplicate code.
+Multiple Sections
+Given that a Division already has a Section, when the user creates another Section with a different valid code, then the system should allow the additional Section.
+Department relationship
+Given that a Section belongs to a Division, when the Section is created, then the system should identify its Department through the selected Division.
+Mandatory information
+Given that required Section information is missing, when the user submits the record, then the system should display validation messages.
+Permission validation
+Given that the user does not have permission to create Sections, when the user attempts to create one, then the system should prevent the action.
+Audit
+Given that a Section is successfully created, then the system should record the creation activity.
+Edge cases:
+The selected Division is inactive.
+The selected Division belongs to another Organization.
+The user enters a Section code already used by another Division.
+The user submits incomplete information.
+Postconditions:
+The Section should be available under the selected Division.
+Its Department relationship should be identifiable through the Division.
+Dependencies:
+US-009 — Create Division
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-014 — Edit Section
+Priority: High
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to update Section information and its Division relationship, so that the organizational structure remains accurate when changes occur.
+Business value:
+Supports organizational restructuring.
+Maintains accurate Section information.
+Preserves related organizational records.
+Preconditions:
+The Section should exist.
+The user should have permission to edit Sections.
+Trigger:
+The authorized user selects an existing Section for editing.
+Business rules:
+Section codes should remain unique across the entire Organization.
+Each Section should belong to one Division.
+A Section may be moved to another valid Division within the same Organization.
+Existing employee and Job Position relationships should be preserved unless separately changed through an authorized process.
+The system should maintain an audit trail.
+Information required:
+Existing Section information
+Updated Section name
+Updated Section code
+Updated Division
+Description
+Section head, where applicable
+Effective date
+Status
+Reason for change, where applicable
+Acceptance criteria:
+Update Section information
+Given that a Section exists, when the authorized user updates valid information, then the system should save the changes.
+Change Division
+Given that a Section exists, when the user selects another valid Division within the same Organization, then the system should update the Section's Division relationship.
+Validate Section code
+Given that another Section already uses the proposed code within the Organization, when the user attempts to save the change, then the system should reject the duplicate code.
+Preserve related records
+Given that the Section has existing Job Position or employee relationships, when the Section is edited, then the system should preserve those relationships unless an authorized change is made.
+Mandatory information
+Given that required Section information is missing, when the user attempts to save, then the system should display validation messages.
+Permission validation
+Given that the user does not have editing permission, when the user attempts to update the Section, then the system should prevent the action.
+Audit
+Given that Section information is updated, then the system should record the previous and updated information, responsible user, and date.
+Edge cases:
+The proposed Division is inactive.
+The proposed Division belongs to another Organization.
+The Section has existing employee assignments.
+The user enters a duplicate Section code.
+Postconditions:
+The Section should reflect the approved changes.
+Existing relationships should remain intact unless separately changed.
+Dependencies:
+US-013 — Create Section
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-015 — Search and View Section
+Priority: Medium
+Actor: HR Administrator / Authorized HR User
+User story:
+As an authorized HR user, I want to search and view Sections, so that I can access Section information and understand their organizational relationships.
+Business value:
+Improves access to organizational information.
+Supports HR administration and reporting.
+Provides visibility into Department, Division, and Section relationships.
+Preconditions:
+At least one Section should exist.
+The user should have permission to view Section information.
+Trigger:
+The user opens the Section listing or searches for a Section.
+Business rules:
+The system should display only information the user is authorized to access.
+Users should be able to search by Section name, code, Department, Division, and status.
+The system should display the Division to which the Section belongs.
+The related Department should be identifiable through the Division.
+Inactive Sections should remain accessible where the user has the required permission.
+Information required:
+Organization
+Department
+Division
+Section name
+Section code
+Description
+Section head, where applicable
+Effective date
+Status
+Acceptance criteria:
+View Section
+Given that a Section exists, when the authorized user opens it, then the system should display its information.
+Search Section
+Given that Sections exist, when the user searches using available criteria, then the system should display matching records.
+Display organizational relationships
+Given that a Section belongs to a Division, when the user views the Section, then the system should display its Division and related Department.
+No matching records
+Given that no Section matches the search criteria, when the user searches, then the system should display an appropriate message.
+Permission validation
+Given that the user does not have viewing permission, when the user attempts to access Section information, then the system should prevent unauthorized access.
+Edge cases:
+No Sections exist.
+A Section is inactive.
+A Division has no Sections.
+The search returns no matching records.
+Postconditions:
+The user should be able to view authorized Section information.
+Dependencies:
+US-013 — Create Section
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-016 — Delete Section
+Priority: Medium
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to delete a Section when it is no longer required and has no dependent records, so that the organization maintains accurate organizational information.
+Business value:
+Prevents unnecessary Section records.
+Maintains organizational data integrity.
+Protects historical and dependent HR records.
+Preconditions:
+The Section should exist.
+The user should have permission to delete Sections.
+Trigger:
+The authorized user initiates a Section deletion request.
+Business rules:
+A Section referenced by Job Position assignments, employees, recruitment, or other HR transactions should not be deleted.
+Where historical or dependent records exist, the Section should be deactivated instead of deleted.
+The system should request confirmation before deletion.
+Information required:
+Section
+Reason for deletion, where applicable
+Acceptance criteria:
+Delete unused Section
+Given that a Section has no dependent records, when an authorized user confirms deletion, then the system should delete the Section.
+Prevent deletion with dependent records
+Given that a Section is referenced by Job Position assignments, employees, or other HR records, when the user attempts to delete it, then the system should prevent deletion.
+Permission validation
+Given that the user does not have deletion permission, when the user attempts to delete the Section, then the system should prevent the action.
+Confirmation
+Given that the user initiates deletion, then the system should request confirmation before completing the action.
+Audit
+Given that a Section is deleted, then the system should record the deletion activity.
+Edge cases:
+A dependent record is created before deletion is completed.
+The Section is already deleted.
+The user cancels the deletion confirmation.
+Postconditions:
+An eligible Section should be deleted.
+Required audit information should be retained.
+Dependencies:
+US-013 — Create Section
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+5. Job Position Master Data Management
+US-017 — Create Job Position
+Priority: High
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to create Job Positions, so that the organization can maintain standardized position information for recruitment, employee assignment, and workforce planning.
+Business value:
+Establishes standardized Job Position master data.
+Supports recruitment and employee assignment.
+Provides a basis for workforce planning and organizational reporting.
+Preconditions:
+The Organization should exist.
+At least one Department should exist.
+The user should have permission to create Job Positions.
+Trigger:
+The authorized user initiates the creation of a Job Position.
+Business rules:
+Each Job Position should have a unique Job Position code or identifier within the Organization.
+Job Position titles do not need to be unique across the Organization.
+The same Job Position title may be used under different organizational units.
+A Job Position should have a description and other relevant position information.
+A Job Position may be assigned to one or more organizational units through the Job Position Organizational Assignment process.
+A Job Position should not require an associated Job Grade before it can be used in recruitment or employee assignment.
+The system should support effective dates and Job Position status.
+Creating a Job Position master record should be separate from assigning it to an organizational unit.
+Information required:
+Job Position code
+Job Position title
+Job Position description
+Job responsibilities
+Required qualifications
+Required experience
+Required skills and competencies
+Employment type, where applicable
+Effective date
+Status
+Acceptance criteria:
+Create Job Position
+Given that the user has permission to create Job Positions, when the user submits valid Job Position information, then the system should create the Job Position.
+Unique Job Position code
+Given that a Job Position code already exists within the Organization, when the user attempts to create another Job Position using the same code, then the system should reject the duplicate code.
+Allow repeated Job Position titles
+Given that a Job Position title already exists, when the user creates another Job Position using the same title but a different unique code, then the system should allow the creation.
+Mandatory information
+Given that required Job Position information is missing, when the user submits the record, then the system should display validation messages.
+Job Grade is optional
+Given that no Job Grade association exists for the Job Position, when the user saves the Job Position, then the system should allow the record to be created.
+Permission validation
+Given that the user does not have permission to create Job Positions, when the user attempts to create one, then the system should prevent the action.
+Audit
+Given that a Job Position is successfully created, then the system should record the creation activity.
+Edge cases:
+The user enters a duplicate Job Position code.
+Another Job Position has the same title.
+The user creates a Job Position without a Job Grade association.
+The user submits incomplete information.
+Postconditions:
+The Job Position should be available for organizational assignment.
+The Job Position should be available for recruitment and employee assignment, subject to applicable business rules.
+Dependencies:
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-018 — Edit Job Position
+Priority: High
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to update Job Position information, so that position descriptions and requirements remain accurate and reflect organizational needs.
+Business value:
+Maintains accurate Job Position information.
+Supports changes in job responsibilities and qualifications.
+Improves the quality of recruitment and employee assignment information.
+Preconditions:
+The Job Position should exist.
+The user should have permission to edit Job Positions.
+Trigger:
+The authorized user selects an existing Job Position for editing.
+Business rules:
+The Job Position code should remain unique within the Organization.
+Job Position titles do not need to be unique across the Organization.
+Changes to Job Position information should not automatically change existing employee records or recruitment records.
+Changes should preserve historical information where applicable.
+The system should maintain an audit trail.
+A Job Position may be edited without having a Job Grade association.
+Information required:
+Existing Job Position information
+Updated Job Position title
+Updated description
+Updated responsibilities
+Updated qualifications
+Updated experience requirements
+Updated skills and competencies
+Effective date
+Status
+Reason for change, where applicable
+Acceptance criteria:
+Update Job Position
+Given that a Job Position exists, when the authorized user updates valid information, then the system should save the changes.
+Validate Job Position code
+Given that the user attempts to change the code to one already used by another Job Position, when the user saves the change, then the system should reject the duplicate code.
+Allow repeated titles
+Given that another Job Position has the same title, when the user updates a Job Position title to that title, then the system should allow the change.
+Preserve related records
+Given that the Job Position is referenced by employees or recruitment records, when the user updates its master information, then the system should preserve existing references and historical information.
+Optional Job Grade
+Given that the Job Position has no Job Grade association, when the user updates it, then the system should allow the update.
+Permission validation
+Given that the user does not have editing permission, when the user attempts to update the Job Position, then the system should prevent the action.
+Audit
+Given that the Job Position is updated, then the system should record the previous and updated information, responsible user, and date.
+Edge cases:
+The proposed code is already in use.
+The Job Position has active employee assignments.
+The Job Position is referenced by an ongoing recruitment process.
+The user submits incomplete information.
+Postconditions:
+The Job Position should reflect the approved changes.
+Existing references and history should remain intact.
+Dependencies:
+US-017 — Create Job Position
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-019 — Search and View Job Position
+Priority: Medium
+Actor: HR Administrator / Authorized HR User
+User story:
+As an authorized HR user, I want to search and view Job Positions, so that I can access position information for recruitment, employee assignment, and workforce planning.
+Business value:
+Improves access to Job Position information.
+Supports recruitment and workforce planning.
+Promotes consistent use of Job Position master data.
+Preconditions:
+At least one Job Position should exist.
+The user should have permission to view Job Positions.
+Trigger:
+The user opens the Job Position listing or searches for a Job Position.
+Business rules:
+The system should display only information the user is authorized to access.
+Users should be able to search by Job Position code, title, and status.
+The system should allow multiple Job Positions with the same title.
+The system should display the Job Position's organizational assignments and Job Grade associations where available.
+A missing Job Grade association should not prevent a Job Position from being viewed.
+Information required:
+Job Position code
+Job Position title
+Description
+Responsibilities
+Qualifications
+Experience requirements
+Skills and competencies
+Organizational assignments
+Associated Job Grades, where available
+Effective date
+Status
+Acceptance criteria:
+View Job Position
+Given that a Job Position exists, when the authorized user opens it, then the system should display its information.
+Search Job Position
+Given that Job Positions exist, when the user searches using available criteria, then the system should display matching records.
+Repeated titles
+Given that multiple Job Positions have the same title, when the user searches by title, then the system should display all matching Job Positions with sufficient identifying information to distinguish them.
+View organizational assignments
+Given that a Job Position has organizational assignments, when the user views it, then the system should display its active and historical assignments according to the user's permissions.
+View Job Grade associations
+Given that a Job Position has Job Grade associations, when the user views it, then the system should display the associated grades.
+No Job Grade association
+Given that a Job Position has no Job Grade association, when the user views it, then the system should display the Job Position without treating the missing association as an error.
+Permission validation
+Given that the user does not have viewing permission, when the user attempts to access Job Position information, then the system should prevent unauthorized access.
+Edge cases:
+No Job Positions exist.
+Multiple Job Positions have the same title.
+A Job Position has no organizational assignment.
+A Job Position has no Job Grade association.
+Postconditions:
+The user should be able to view authorized Job Position information.
+Dependencies:
+US-017 — Create Job Position
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-020 — Delete Job Position
+Priority: Medium
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to delete a Job Position when it is no longer required and has no dependent records, so that the organization maintains accurate Job Position master data.
+Business value:
+Prevents unnecessary Job Position records.
+Maintains the integrity of Job Position master data.
+Protects historical employee and recruitment records.
+Preconditions:
+The Job Position should exist.
+The user should have permission to delete Job Positions.
+Trigger:
+The authorized user initiates a Job Position deletion request.
+Business rules:
+A Job Position referenced by employee assignments, recruitment records, or other HR transactions should not be deleted.
+A Job Position with active organizational assignments should not be deleted.
+Where historical or dependent records exist, the Job Position should be deactivated instead of deleted.
+The system should request confirmation before deletion.
+Deleting a Job Position should not remove its historical references.
+Information required:
+Job Position
+Reason for deletion, where applicable
+Acceptance criteria:
+Delete unused Job Position
+Given that a Job Position has no dependent records or assignments, when an authorized user confirms deletion, then the system should delete the Job Position.
+Prevent deletion with active assignments
+Given that the Job Position has active organizational assignments, when the user attempts to delete it, then the system should prevent deletion.
+Prevent deletion with dependent records
+Given that the Job Position is referenced by employee or recruitment records, when the user attempts to delete it, then the system should prevent deletion.
+Permission validation
+Given that the user does not have deletion permission, when the user attempts to delete the Job Position, then the system should prevent the action.
+Confirmation
+Given that the user initiates deletion, then the system should request confirmation before completing the action.
+Audit
+Given that a Job Position is deleted, then the system should record the deletion activity.
+Edge cases:
+The Job Position has historical employee assignments.
+A recruitment process is using the Job Position.
+An assignment is created before deletion is completed.
+The user cancels the deletion confirmation.
+Postconditions:
+An eligible Job Position should be deleted.
+Required historical and audit information should be retained.
+Dependencies:
+US-017 — Create Job Position
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+6. Job Grade Master Data Management
+US-021 — Create Job Grade
+Priority: High
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to create Job Grades, so that the organization can maintain standardized grade information for employee classification and compensation administration.
+Business value:
+Establishes standardized Job Grade master data.
+Supports employee classification and compensation administration.
+Provides a basis for associating grades with Job Positions.
+Preconditions:
+The Organization should exist.
+The user should have permission to create Job Grades.
+Trigger:
+The authorized user initiates the creation of a Job Grade.
+Business rules:
+Each Job Grade should have a unique code within the Organization.
+A Job Grade should have a name or description.
+Job Grades may include salary or compensation ranges where applicable.
+Job Grades should be maintained independently from Job Positions.
+A Job Grade may be associated with multiple Job Positions.
+The system should support effective dates and Job Grade status.
+Information required:
+Job Grade code
+Job Grade name
+Description
+Minimum salary, where applicable
+Maximum salary, where applicable
+Effective date
+Status
+Acceptance criteria:
+Create Job Grade
+Given that the user has permission to create Job Grades, when the user submits valid Job Grade information, then the system should create the Job Grade.
+Unique Job Grade code
+Given that a Job Grade code already exists within the Organization, when the user attempts to create another Job Grade using the same code, then the system should reject the duplicate code.
+Validate compensation range
+Given that minimum and maximum salary values are provided, when the maximum value is lower than the minimum value, then the system should display a validation message.
+Mandatory information
+Given that required Job Grade information is missing, when the user submits the record, then the system should display validation messages.
+Permission validation
+Given that the user does not have permission to create Job Grades, when the user attempts to create one, then the system should prevent the action.
+Audit
+Given that a Job Grade is successfully created, then the system should record the creation activity.
+Edge cases:
+The user enters a duplicate Job Grade code.
+The user enters an invalid compensation range.
+The user submits incomplete information.
+Postconditions:
+The Job Grade should be available for association with Job Positions.
+Dependencies:
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-022 — Edit Job Grade
+Priority: High
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to update Job Grade information, so that grade descriptions and compensation information remain accurate and reflect approved organizational changes.
+Business value:
+Maintains accurate Job Grade information.
+Supports compensation and classification updates.
+Preserves the integrity of existing Job Grade associations.
+Preconditions:
+The Job Grade should exist.
+The user should have permission to edit Job Grades.
+Trigger:
+The authorized user selects an existing Job Grade for editing.
+Business rules:
+The Job Grade code should remain unique within the Organization.
+Compensation ranges should be validated where applicable.
+Changes should not automatically overwrite historical employee compensation information.
+Existing Job Position associations should be preserved unless separately changed through an authorized process.
+The system should maintain an audit trail.
+Information required:
+Existing Job Grade information
+Updated Job Grade name
+Updated description
+Updated minimum salary, where applicable
+Updated maximum salary, where applicable
+Effective date
+Status
+Reason for change, where applicable
+Acceptance criteria:
+Update Job Grade
+Given that a Job Grade exists, when the authorized user updates valid information, then the system should save the changes.
+Validate Job Grade code
+Given that the user attempts to change the code to one already used by another Job Grade, when the user saves the change, then the system should reject the duplicate code.
+Validate compensation range
+Given that compensation values are provided, when the maximum value is lower than the minimum value, then the system should prevent saving and display a validation message.
+Preserve existing associations
+Given that a Job Grade is associated with Job Positions, when the Job Grade is edited, then the system should preserve the existing associations unless an authorized change is made.
+Preserve historical information
+Given that the Job Grade has been used in employee records, when the grade information is updated, then the system should preserve historical employee information.
+Permission validation
+Given that the user does not have editing permission, when the user attempts to update the Job Grade, then the system should prevent the action.
+Audit
+Given that a Job Grade is updated, then the system should record the previous and updated information, responsible user, and date.
+Edge cases:
+The proposed code is already in use.
+The updated compensation range is invalid.
+The Job Grade has active Job Position associations.
+The Job Grade is referenced by historical employee records.
+Postconditions:
+The Job Grade should reflect the approved changes.
+Existing associations and historical information should remain intact.
+Dependencies:
+US-021 — Create Job Grade
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-023 — Search and View Job Grade
+Priority: Medium
+Actor: HR Administrator / Authorized HR User
+User story:
+As an authorized HR user, I want to search and view Job Grades, so that I can access grade information for employee classification and Job Position associations.
+Business value:
+Improves access to Job Grade information.
+Supports HR classification and compensation administration.
+Provides visibility into Job Position and Job Grade relationships.
+Preconditions:
+At least one Job Grade should exist.
+The user should have permission to view Job Grades.
+Trigger:
+The user opens the Job Grade listing or searches for a Job Grade.
+Business rules:
+The system should display only information the user is authorized to access.
+Users should be able to search by Job Grade code, name, and status.
+The system should display Job Positions associated with the Job Grade where available.
+Inactive Job Grades should remain accessible where the user has the required permission.
+Information required:
+Job Grade code
+Job Grade name
+Description
+Minimum salary, where applicable
+Maximum salary, where applicable
+Associated Job Positions
+Effective date
+Status
+Acceptance criteria:
+View Job Grade
+Given that a Job Grade exists, when the authorized user opens it, then the system should display its information.
+Search Job Grade
+Given that Job Grades exist, when the user searches using available criteria, then the system should display matching records.
+View Job Position associations
+Given that a Job Grade is associated with Job Positions, when the user views the Job Grade, then the system should display the associated Job Positions.
+No matching records
+Given that no Job Grade matches the search criteria, when the user searches, then the system should display an appropriate message.
+Permission validation
+Given that the user does not have viewing permission, when the user attempts to access Job Grade information, then the system should prevent unauthorized access.
+Edge cases:
+No Job Grades exist.
+A Job Grade has no Job Position association.
+A Job Grade is inactive.
+The search returns no matching records.
+Postconditions:
+The user should be able to view authorized Job Grade information.
+Dependencies:
+US-021 — Create Job Grade
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-024 — Delete Job Grade
+Priority: Medium
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to delete a Job Grade when it is no longer required and has no dependent records, so that the organization maintains accurate Job Grade master data.
+Business value:
+Prevents unnecessary Job Grade records.
+Maintains Job Grade master data integrity.
+Protects historical employee and compensation records.
+Preconditions:
+The Job Grade should exist.
+The user should have permission to delete Job Grades.
+Trigger:
+The authorized user initiates a Job Grade deletion request.
+Business rules:
+A Job Grade associated with Job Positions or referenced by employee records should not be deleted while dependent records exist.
+Where historical or dependent records exist, the Job Grade should be deactivated instead of deleted.
+Deleting a Job Grade should not remove historical employee or compensation information.
+The system should request confirmation before deletion.
+Information required:
+Job Grade
+Reason for deletion, where applicable
+Acceptance criteria:
+Delete unused Job Grade
+Given that a Job Grade has no dependent records or associations, when an authorized user confirms deletion, then the system should delete the Job Grade.
+Prevent deletion with associations
+Given that a Job Grade is associated with Job Positions, when the user attempts to delete it, then the system should prevent deletion.
+Prevent deletion with historical records
+Given that a Job Grade is referenced by employee or compensation records, when the user attempts to delete it, then the system should prevent deletion.
+Permission validation
+Given that the user does not have deletion permission, when the user attempts to delete the Job Grade, then the system should prevent the action.
+Confirmation
+Given that the user initiates deletion, then the system should request confirmation before completing the action.
+Audit
+Given that a Job Grade is deleted, then the system should record the deletion activity.
+Edge cases:
+The Job Grade has active Job Position associations.
+The Job Grade has historical employee references.
+The user cancels the deletion confirmation.
+Postconditions:
+An eligible Job Grade should be deleted.
+Required historical and audit information should be retained.
+Dependencies:
+US-021 — Create Job Grade
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+7. Job Position Organizational Assignment Management
+US-025 — Create Job Position Organizational Assignment
+Priority: High
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to assign Job Positions to Departments, Divisions, or Sections, so that the organization can identify where each Job Position is applicable and manage its organizational distribution.
+Business value:
+Connects Job Position master data with the organizational structure.
+Supports workforce planning and recruitment.
+Allows the same Job Position to be used across multiple organizational units.
+Supports Job Position assignments at different organizational levels.
+Preconditions:
+The Job Position should exist.
+At least one Department should exist.
+The user should have permission to create organizational assignments.
+Trigger:
+The authorized user initiates a Job Position organizational assignment.
+Business rules:
+A Job Position should be assignable at the Department, Division, or Section level.
+Each assignment should identify a Department.
+Division and Section should be optional, depending on the assignment level.
+When a Division is selected, it should belong to the selected Department.
+When a Section is selected, it should belong to the selected Division.
+A Job Position may have multiple active organizational assignments at the same time.
+Multiple assignments of the same Job Position to different organizational units should be allowed.
+The system should prevent duplicate identical active assignments for the same Job Position and organizational unit over overlapping effective periods.
+The assignment should have an effective period and status.
+A Job Position should not require a Job Grade association before it can be assigned.
+The system should preserve historical assignments.
+Information required:
+Job Position
+Department
+Division, where applicable
+Section, where applicable
+Effective start date
+Effective end date, where applicable
+Status
+Reason for assignment, where applicable
+Acceptance criteria:
+Assign Job Position to Department
+Given that a Job Position and Department exist, when the authorized user creates an assignment at Department level, then the system should save the assignment.
+Assign Job Position to Division
+Given that a Division belongs to a Department, when the user assigns a Job Position to that Division and its Department, then the system should save the assignment.
+Assign Job Position to Section
+Given that a Section belongs to a Division and the Division belongs to a Department, when the user assigns a Job Position to that Section and its organizational hierarchy, then the system should save the assignment.
+Validate organizational relationships
+Given that the selected Division does not belong to the selected Department, when the user submits the assignment, then the system should reject the invalid relationship.
+Given that the selected Section does not belong to the selected Division, when the user submits the assignment, then the system should reject the invalid relationship.
+Allow multiple active assignments
+Given that a Job Position already has an active assignment, when the user assigns the same Job Position to another valid organizational unit, then the system should allow the additional active assignment.
+Prevent duplicate identical active assignments
+Given that the same Job Position already has an active assignment to the same organizational unit for an overlapping effective period, when the user attempts to create a duplicate assignment, then the system should prevent the duplicate.
+Validate effective dates
+Given that an effective end date is provided, when it is earlier than the effective start date, then the system should display a validation message.
+Allow assignment without Job Grade
+Given that the Job Position has no Job Grade association, when the user creates an organizational assignment, then the system should allow the assignment.
+Permission validation
+Given that the user does not have permission to create assignments, when the user attempts to create one, then the system should prevent the action.
+Audit
+Given that an assignment is successfully created, then the system should record the creation activity.
+Edge cases:
+The selected Department is inactive.
+The selected Division or Section is inactive.
+The organizational relationships do not match.
+The same Job Position is already assigned to another organizational unit.
+An identical assignment exists for an overlapping effective period.
+The Job Position has no Job Grade association.
+Postconditions:
+The Job Position should be assigned to the selected organizational unit.
+Multiple valid active assignments should be maintained where applicable.
+The assignment should be available for recruitment and employee assignment processes.
+Dependencies:
+US-005 — Create Department
+US-009 — Create Division
+US-013 — Create Section
+US-017 — Create Job Position
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-026 — Edit Job Position Organizational Assignment
+Priority: High
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to update Job Position organizational assignments, so that changes in organizational requirements can be reflected accurately.
+Business value:
+Supports changes in Job Position distribution.
+Maintains accurate organizational assignments.
+Preserves historical assignment information.
+Preconditions:
+The Job Position organizational assignment should exist.
+The user should have permission to edit assignments.
+Trigger:
+The authorized user selects an existing assignment for editing.
+Business rules:
+The assignment may be moved between valid organizational units.
+The Department, Division, and Section relationships should remain valid.
+Multiple active assignments for the same Job Position should remain permitted.
+The system should prevent duplicate identical assignments with overlapping effective periods.
+Changes should preserve historical assignment information.
+The system should maintain an audit trail.
+Information required:
+Existing Job Position assignment
+Updated Department
+Updated Division, where applicable
+Updated Section, where applicable
+Updated effective start date
+Updated effective end date
+Status
+Reason for change, where applicable
+Acceptance criteria:
+Update assignment
+Given that an assignment exists, when the authorized user updates valid information, then the system should save the changes.
+Change organizational level
+Given that an assignment exists at one organizational level, when the user changes it to another valid level, then the system should update the assignment accordingly.
+Validate organizational relationships
+Given that the selected Division or Section does not belong to the selected parent unit, when the user saves the assignment, then the system should reject the invalid relationship.
+Allow multiple active assignments
+Given that the Job Position has another active assignment to a different organizational unit, when the user edits the assignment, then the system should allow the change if it does not create an identical overlapping assignment.
+Prevent duplicate assignment
+Given that another identical assignment exists for an overlapping effective period, when the user attempts to save the change, then the system should prevent the duplicate.
+Validate effective dates
+Given that the user enters an end date earlier than the start date, when the user saves the assignment, then the system should display a validation message.
+Preserve history
+Given that the assignment has been used in recruitment or employee records, when the user edits it, then the system should preserve the historical references.
+Permission validation
+Given that the user does not have editing permission, when the user attempts to update the assignment, then the system should prevent the action.
+Audit
+Given that an assignment is updated, then the system should record the previous and updated information, responsible user, and date.
+Edge cases:
+The proposed organizational unit is inactive.
+The proposed organizational relationship is invalid.
+The updated period overlaps with an identical assignment.
+The assignment is referenced by an ongoing recruitment process.
+Postconditions:
+The assignment should reflect the approved changes.
+Historical information should remain available.
+Dependencies:
+US-025 — Create Job Position Organizational Assignment
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-027 — Search and View Job Position Organizational Assignment
+Priority: Medium
+Actor: HR Administrator / Authorized HR User
+User story:
+As an authorized HR user, I want to search and view Job Position organizational assignments, so that I can identify where Job Positions are assigned within the organization.
+Business value:
+Improves visibility of Job Position distribution.
+Supports workforce planning and recruitment.
+Helps identify active and historical assignments.
+Preconditions:
+At least one Job Position organizational assignment should exist.
+The user should have permission to view assignments.
+Trigger:
+The user opens the assignment listing or searches for an assignment.
+Business rules:
+The system should display only information the user is authorized to access.
+Users should be able to search by Job Position, Department, Division, Section, and status.
+The system should distinguish active and historical assignments.
+Multiple active assignments for the same Job Position should be displayed separately.
+The system should display the organizational level of each assignment.
+Information required:
+Job Position
+Department
+Division, where applicable
+Section, where applicable
+Effective start date
+Effective end date
+Status
+Reason for assignment, where applicable
+Acceptance criteria:
+View assignment
+Given that an assignment exists, when the authorized user opens it, then the system should display its information.
+Search assignments
+Given that assignments exist, when the user searches using available criteria, then the system should display matching records.
+Display multiple active assignments
+Given that a Job Position has multiple active assignments, when the user views its assignments, then the system should display all active assignments separately.
+Display assignment level
+Given that an assignment is made at Department, Division, or Section level, when the user views the assignment, then the system should identify the applicable level.
+Display historical assignments
+Given that a Job Position has historical assignments, when the user views its assignment history, then the system should display the historical records according to the user's permissions.
+No matching records
+Given that no assignment matches the search criteria, when the user searches, then the system should display an appropriate message.
+Permission validation
+Given that the user does not have viewing permission, when the user attempts to access assignment information, then the system should prevent unauthorized access.
+Edge cases:
+A Job Position has no organizational assignment.
+A Job Position has multiple active assignments.
+An assignment is inactive or expired.
+The search returns no matching records.
+Postconditions:
+The user should be able to view authorized assignment information.
+Dependencies:
+US-025 — Create Job Position Organizational Assignment
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-028 — Delete Job Position Organizational Assignment
+Priority: Medium
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to delete a Job Position organizational assignment when it is no longer required and has no dependent records, so that the organization maintains accurate assignment information.
+Business value:
+Prevents unnecessary assignment records.
+Maintains organizational assignment integrity.
+Protects historical employee and recruitment records.
+Preconditions:
+The assignment should exist.
+The user should have permission to delete assignments.
+Trigger:
+The authorized user initiates an assignment deletion request.
+Business rules:
+An assignment referenced by employee, recruitment, or other HR records should not be deleted.
+Historical assignments should be retained where they are required for audit or reporting.
+Where an assignment is no longer applicable but has dependent records, it should be ended or deactivated instead of deleted.
+The system should request confirmation before deletion.
+Information required:
+Job Position assignment
+Reason for deletion, where applicable
+Acceptance criteria:
+Delete unused assignment
+Given that an assignment has no dependent records, when an authorized user confirms deletion, then the system should delete the assignment.
+Prevent deletion with dependent records
+Given that an assignment is referenced by employee or recruitment records, when the user attempts to delete it, then the system should prevent deletion.
+Preserve historical assignments
+Given that an assignment is required for historical reporting or audit, when the user attempts to delete it, then the system should prevent deletion.
+Permission validation
+Given that the user does not have deletion permission, when the user attempts to delete the assignment, then the system should prevent the action.
+Confirmation
+Given that the user initiates deletion, then the system should request confirmation before completing the action.
+Audit
+Given that an assignment is deleted, then the system should record the deletion activity.
+Edge cases:
+The assignment is used by an ongoing recruitment process.
+The assignment has historical employee references.
+The user cancels the deletion confirmation.
+Postconditions:
+An eligible assignment should be deleted.
+Required historical and audit information should be retained.
+Dependencies:
+US-025 — Create Job Position Organizational Assignment
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+8. Job Grade and Job Position Association Management
+US-029 — Create Job Grade and Job Position Association
+Priority: High
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to associate Job Grades with Job Positions, so that the organization can define the applicable grade classifications for each position.
+Business value:
+Supports Job Position classification.
+Provides flexibility in associating grades with positions.
+Supports compensation and workforce administration.
+Preconditions:
+At least one Job Position should exist.
+At least one Job Grade should exist.
+The user should have permission to create associations.
+Trigger:
+The authorized user initiates a Job Grade and Job Position association.
+Business rules:
+A Job Position may be associated with multiple Job Grades.
+Multiple Job Grade associations for the same Job Position may be active at the same time.
+A Job Grade may be associated with multiple Job Positions.
+A Job Position does not require a Job Grade association before it can be used in recruitment or employee assignment.
+The system should prevent duplicate identical Job Position and Job Grade associations for overlapping effective periods.
+Each association should have an effective period and status.
+The system should preserve historical associations.
+Job Grade association should be managed independently from the creation of Job Position master data.
+Information required:
+Job Position
+Job Grade
+Effective start date
+Effective end date, where applicable
+Status
+Reason for association, where applicable
+Acceptance criteria:
+Create association
+Given that a Job Position and Job Grade exist, when the authorized user selects both and submits valid information, then the system should create the association.
+Allow multiple active Job Grades
+Given that a Job Position already has an active Job Grade association, when the user associates another distinct Job Grade with the same Job Position, then the system should allow the additional active association.
+Allow shared Job Grades
+Given that a Job Grade is already associated with another Job Position, when the user associates that Job Grade with another valid Job Position, then the system should allow the association.
+Prevent duplicate identical association
+Given that the same Job Position and Job Grade association already exists for an overlapping effective period, when the user attempts to create a duplicate association, then the system should prevent the duplicate.
+Validate effective dates
+Given that an effective end date is provided, when it is earlier than the effective start date, then the system should display a validation message.
+Optional association
+Given that a Job Position has no Job Grade association, when the Job Position is used for recruitment or employee assignment, then the system should allow the process without requiring a Job Grade association.
+Permission validation
+Given that the user does not have permission to create associations, when the user attempts to create one, then the system should prevent the action.
+Audit
+Given that an association is successfully created, then the system should record the creation activity.
+Edge cases:
+The selected Job Position is inactive.
+The selected Job Grade is inactive.
+The same association already exists for an overlapping period.
+A Job Position has multiple active Job Grade associations.
+A Job Position has no Job Grade association.
+Postconditions:
+The Job Position and Job Grade should be associated.
+Multiple distinct active Job Grade associations should be supported.
+The association should be available for applicable HR processes.
+Dependencies:
+US-017 — Create Job Position
+US-021 — Create Job Grade
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-030 — Edit Job Grade and Job Position Association
+Priority: High
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to update Job Grade and Job Position associations, so that changes in grade classification can be reflected accurately.
+Business value:
+Supports changes in Job Position classification.
+Maintains accurate Job Grade associations.
+Preserves historical association information.
+Preconditions:
+The Job Grade and Job Position association should exist.
+The user should have permission to edit associations.
+Trigger:
+The authorized user selects an existing association for editing.
+Business rules:
+The association may be updated to another valid Job Grade or effective period.
+Multiple distinct active Job Grade associations for the same Job Position should be allowed.
+Duplicate identical associations with overlapping effective periods should not be allowed.
+Changes should preserve historical association information.
+Existing employee records should not be automatically changed when an association is updated.
+The system should maintain an audit trail.
+Information required:
+Existing Job Position
+Existing Job Grade
+Updated Job Grade, where applicable
+Updated effective start date
+Updated effective end date
+Status
+Reason for change, where applicable
+Acceptance criteria:
+Update association
+Given that an association exists, when the authorized user updates valid information, then the system should save the changes.
+Change associated Job Grade
+Given that an association exists, when the user selects another valid Job Grade, then the system should update the association.
+Allow multiple active Job Grades
+Given that the Job Position has another active association with a different Job Grade, when the user edits the association, then the system should allow the change if it does not create a duplicate identical association.
+Prevent duplicate association
+Given that the same Job Position and Job Grade association exists for an overlapping effective period, when the user attempts to save the change, then the system should prevent the duplicate.
+Validate effective dates
+Given that the user enters an end date earlier than the start date, when the user saves the association, then the system should display a validation message.
+Preserve historical information
+Given that the association has been referenced by employee records, when the user edits it, then the system should preserve historical references.
+Permission validation
+Given that the user does not have editing permission, when the user attempts to update the association, then the system should prevent the action.
+Audit
+Given that an association is updated, then the system should record the previous and updated information, responsible user, and date.
+Edge cases:
+The proposed Job Grade is inactive.
+The proposed association already exists for an overlapping period.
+The association is referenced by employee records.
+The Job Position has other active Job Grade associations.
+Postconditions:
+The association should reflect the approved changes.
+Historical information should remain available.
+Dependencies:
+US-029 — Create Job Grade and Job Position Association
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-031 — Search and View Job Grade and Job Position Association
+Priority: Medium
+Actor: HR Administrator / Authorized HR User
+User story:
+As an authorized HR user, I want to search and view Job Grade and Job Position associations, so that I can understand the grade classifications applicable to each Job Position.
+Business value:
+Improves visibility of Job Position classification.
+Supports compensation and workforce administration.
+Provides access to active and historical grade associations.
+Preconditions:
+At least one Job Grade and Job Position association should exist.
+The user should have permission to view associations.
+Trigger:
+The user opens the association listing or searches for an association.
+Business rules:
+The system should display only information the user is authorized to access.
+Users should be able to search by Job Position, Job Grade, and status.
+The system should display multiple active Job Grades associated with the same Job Position.
+The system should distinguish active and historical associations.
+Job Positions without Job Grade associations should remain available for viewing and use in other HR processes.
+Information required:
+Job Position
+Job Grade
+Effective start date
+Effective end date
+Status
+Reason for association, where applicable
+Acceptance criteria:
+View association
+Given that an association exists, when the authorized user opens it, then the system should display its information.
+Search associations
+Given that associations exist, when the user searches using available criteria, then the system should display matching records.
+Display multiple active associations
+Given that a Job Position has multiple active Job Grade associations, when the user views its associations, then the system should display all active associations separately.
+Display historical associations
+Given that a Job Position has historical Job Grade associations, when the user views its association history, then the system should display the historical records according to the user's permissions.
+View Job Position without Job Grade
+Given that a Job Position has no Job Grade association, when the user views the Job Position, then the system should display the Job Position without treating the missing association as an error.
+No matching records
+Given that no association matches the search criteria, when the user searches, then the system should display an appropriate message.
+Permission validation
+Given that the user does not have viewing permission, when the user attempts to access association information, then the system should prevent unauthorized access.
+Edge cases:
+A Job Position has no Job Grade association.
+A Job Position has multiple active Job Grade associations.
+An association is inactive or expired.
+The search returns no matching records.
+Postconditions:
+The user should be able to view authorized association information.
+Dependencies:
+US-029 — Create Job Grade and Job Position Association
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+US-032 — Delete Job Grade and Job Position Association
+Priority: Medium
+Actor: HR Administrator / Authorized HR Officer
+User story:
+As an HR Administrator, I want to delete a Job Grade and Job Position association when it is no longer required and has no dependent records, so that the organization maintains accurate grade classification information.
+Business value:
+Prevents unnecessary Job Grade associations.
+Maintains the integrity of Job Position classification.
+Protects historical employee and compensation records.
+Preconditions:
+The association should exist.
+The user should have permission to delete associations.
+Trigger:
+The authorized user initiates an association deletion request.
+Business rules:
+An association referenced by employee or compensation records should not be deleted.
+Historical associations should be retained where they are required for audit or reporting.
+Where an association is no longer applicable but has dependent records, it should be ended or deactivated instead of deleted.
+Deleting an association should not delete the Job Position or Job Grade master records.
+A Job Position should remain usable without a Job Grade association.
+The system should request confirmation before deletion.
+Information required:
+Job Position
+Job Grade
+Reason for deletion, where applicable
+Acceptance criteria:
+Delete unused association
+Given that an association has no dependent records, when an authorized user confirms deletion, then the system should delete the association.
+Prevent deletion with dependent records
+Given that an association is referenced by employee or compensation records, when the user attempts to delete it, then the system should prevent deletion.
+Preserve historical association
+Given that an association is required for historical reporting or audit, when the user attempts to delete it, then the system should prevent deletion.
+Preserve Job Position and Job Grade
+Given that the user deletes an eligible association, when the deletion is completed, then the system should retain the Job Position and Job Grade master records.
+Allow Job Position without Job Grade
+Given that a Job Position has only one Job Grade association, when that association is eligible for deletion and is deleted, then the Job Position should remain available without requiring another Job Grade association.
+Permission validation
+Given that the user does not have deletion permission, when the user attempts to delete the association, then the system should prevent the action.
+Confirmation
+Given that the user initiates deletion, then the system should request confirmation before completing the action.
+Audit
+Given that an association is deleted, then the system should record the deletion activity.
+Edge cases:
+The association has historical employee references.
+The association is used by compensation records.
+The Job Position has other active Job Grade associations.
+The association is the only Job Grade association for the Job Position.
+The user cancels the deletion confirmation.
+Postconditions:
+An eligible association should be deleted.
+The Job Position and Job Grade master records should remain available.
+Required historical and audit information should be retained.
+Dependencies:
+US-029 — Create Job Grade and Job Position Association
+User Access and Permission Management
+Attachments: None
+Open decisions: None
+9. General Business Rules and Cross-Cutting Requirements
+The following rules should apply across the Organizational Structure and Job Master Data Management module.
+9.1 Organizational Hierarchy
+The Organization should be the highest organizational level.
+Departments should be the primary organizational units.
+Departments should support parent-child relationships and multiple hierarchy levels.
+Divisions should belong to Departments.
+Sections should belong to Divisions.
+Divisions and Sections should be optional organizational levels.
+9.2 Department Hierarchy Integrity
+A Department may be a top-level Department or a child Department.
+A Department should have no more than one direct parent Department.
+A Department may have multiple child Departments.
+A Department should not be its own parent.
+Circular Department relationships should not be allowed.
+Moving a Department under another Department should preserve its existing child Departments automatically.
+9.3 Organization-Wide Uniqueness
+Department names should be unique across the entire Organization.
+Department codes should be unique across the entire Organization.
+Division codes should be unique across the entire Organization.
+Section codes should be unique across the entire Organization.
+Job Position codes or identifiers should be unique within the Organization.
+Job Grade codes should be unique within the Organization.
+Job Position titles do not need to be unique across the Organization.
+9.4 Job Position Management
+Job Position master data should be managed separately from organizational assignments.
+The same Job Position title may be used under different organizational units.
+A Job Position may have multiple active organizational assignments.
+Job Positions should be assignable at Department, Division, and Section levels.
+9.5 Job Grade Management
+Job Grade master data should be managed separately from Job Position master data.
+A Job Position may be associated with multiple active Job Grades.
+A Job Grade may be associated with multiple Job Positions.
+Job Grade association should be optional.
+A Job Position should be usable in recruitment and employee assignment without a Job Grade association.
+9.6 Effective Dates
+Organizational units, Job Positions, Job Grades, and their associations should support effective dates where applicable.
+The effective end date should not be earlier than the effective start date.
+Historical records should remain available according to the organization's record management requirements.
+9.7 Status Management
+The system should support active and inactive statuses for applicable master records.
+Inactive records should not be available for new assignments where they are no longer valid.
+Historical references to inactive records should remain accessible.
+9.8 Deletion and Historical Integrity
+Records with dependent or historical references should not be physically deleted.
+Where deletion is not permitted, authorized users should be able to deactivate or end-date records where applicable.
+Deleting an association should not delete its related master records.
+9.9 Access Control
+Only authorized users should create, edit, view, or delete records according to their assigned permissions.
+The system should prevent unauthorized access and actions.
+9.10 Audit Trail
+The system should record relevant creation, update, status change, and deletion activities.
+Audit information should identify the responsible user, activity date, and relevant changes.
+Where applicable, the system should retain previous and updated values.
+9.11 Data Integrity
+The system should validate organizational relationships before saving records.
+A Division should not be assigned to a Department from another Organization.
+A Section should not be assigned to a Division from another Organization.
+Job Position organizational assignments should reference valid organizational units.
+Duplicate active assignments and associations should be prevented only where they represent the same relationship over overlapping effective periods.
+9.12 Recruitment and Employee Assignment
+Job Positions should be available for recruitment and employee assignment based on valid organizational assignments.
+A Job Grade association should not be a mandatory prerequisite for recruitment or employee assignment.
+Recruitment and employee assignment processes should use valid Job Position and organizational master data.
+10. Confirmed Business Decisions
+The following business decisions have been confirmed and should not be treated as open decisions.
+No.
+Business decision
+Confirmed rule
+1
+Department name uniqueness
+Unique across the entire Organization
+2
+Department code uniqueness
+Unique across the entire Organization
+3
+Division code uniqueness
+Unique across the entire Organization
+4
+Section code uniqueness
+Unique across the entire Organization
+5
+Job Position title uniqueness
+Titles do not need to be unique across the Organization
+6
+Job Position assignment level
+Department, Division, and Section
+7
+Multiple active Job Position assignments
+Allowed for the same Job Position
+8
+Multiple active Job Grades per Job Position
+Allowed
+9
+Mandatory Job Grade association
+Not required before recruitment or employee assignment
+10
+Department restructuring
+Existing child Departments remain under the moved Department automatically
+Outstanding open decisions: None identified from the decisions discussed for this document.

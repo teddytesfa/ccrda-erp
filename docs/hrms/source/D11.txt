@@ -1,0 +1,320 @@
+Employee Training Information – User Stories
+US-001 — Add Employee Training Information
+User story:
+As an HR Officer, I want to add training information under an existing Employee Profile, so that the organization can maintain an accurate record of each employee's training history.
+Business value:
+Maintains a centralized employee training history.
+Supports employee development tracking.
+Avoids duplicate entry of employee information.
+Preconditions:
+The Employee Record already exists in the ERP.
+The HR Officer has permission to add training information.
+Trigger:
+The HR Officer opens an existing Employee Profile and selects the Training Information section.
+Business rules:
+BR-001: Training information should be maintained as a sub-record within the existing Employee Profile.
+BR-002: The system should automatically associate each training record with the selected employee.
+BR-003: The system should allow multiple training records under one Employee Profile.
+BR-004: Training records should support both internal and external training.
+BR-005: Training status should include Planned, Ongoing, Completed, and Cancelled.
+BR-006: The training end date should not be earlier than the start date.
+BR-007: Employee information, including employee name, employee number, department, and position, should be inherited from the existing Employee Record and should not be entered again.
+BR-008: Only authorized users should be allowed to create training records.
+Information required:
+Training title.
+Training category.
+Training type (Internal or External).
+Training provider or institution.
+Training location.
+Training objective and description.
+Training start date and end date.
+Training duration.
+Training cost and currency.
+Training status.
+Training result or outcome.
+Certificate availability.
+Remarks and supporting documents.
+Acceptance criteria:
+AC-001: Given the HR Officer has opened an existing Employee Profile, when the HR Officer adds the required training information and saves the record, then the system should save the training record under the selected employee.
+AC-002: Given the HR Officer is adding training information from an Employee Profile, when the training record is saved, then the system should automatically associate it with that employee without requiring employee details to be entered again.
+AC-003: Given an employee already has a training record, when the HR Officer adds another training record, then the system should allow multiple training records under the same Employee Profile.
+AC-004: Given the HR Officer is adding a training record, when mandatory information is missing, then the system should display appropriate validation messages and prevent saving until the required information is provided.
+AC-005: Given the HR Officer enters training dates, when the end date is earlier than the start date, then the system should display a validation message and prevent saving.
+AC-006: Given a user does not have permission to create training records, when the user attempts to add training information, then the system should prevent the action.
+AC-007: Given a training record is successfully created, when the record is saved, then the system should record the creation activity, including the responsible user and date, in the audit trail.
+Edge cases:
+The employee has no previous training records.
+The training is still ongoing.
+The training is cancelled before completion.
+The training does not provide a certificate.
+The training is provided internally by the organization.
+Postconditions:
+The training record is saved under the selected Employee Profile.
+The employee's training history is updated.
+The creation activity is recorded in the audit trail.
+Dependencies:
+Employee Record Management.
+User Access and Permission Management.
+Audit Trail Management.
+Related policies / attachments:
+Employee Training and Development Policy.
+Employee Records Management Policy.
+Open decisions:
+OPEN-001: Should employees be allowed to submit their own external training information through Employee Self-Service? Product-owner decision needed. Proposed default: HR should create official training records, while employee-submitted information may be considered for HR verification.
+US-002 — View Employee Training Information
+User story:
+As an authorized HR user, I want to view training information under an existing Employee Profile, so that I can review the employee's training history and development activities.
+Business value:
+Provides quick access to employee training history.
+Supports HR reporting and employee development decisions.
+Improves visibility of completed and ongoing training.
+Preconditions:
+The Employee Record exists.
+The user has permission to view employee training information.
+Trigger:
+The authorized user opens an Employee Profile and selects the Training Information section.
+Business rules:
+BR-001: The system should display training records associated with the selected employee.
+BR-002: Training records should be displayed in chronological order.
+BR-003: The system should clearly distinguish Planned, Ongoing, Completed, and Cancelled training.
+BR-004: Authorized users should be able to view available certificates and supporting documents.
+BR-005: Viewing a training record should not allow unauthorized modification.
+Information required:
+Training title.
+Training category and type.
+Training provider.
+Training location.
+Training start date and end date.
+Training duration.
+Training status.
+Training result.
+Certificate information.
+Supporting documents.
+Remarks.
+Acceptance criteria:
+AC-001: Given an employee has existing training records, when the authorized user opens the Training Information section, then the system should display all training records associated with that employee.
+AC-002: Given an employee has no training records, when the user opens the Training Information section, then the system should display an appropriate message indicating that no training records are available.
+AC-003: Given an employee has multiple training records, when the records are displayed, then the system should arrange them in chronological order.
+AC-004: Given a training record has an attached certificate or supporting document, when the authorized user opens the record, then the system should allow the user to view the available documents according to their permissions.
+AC-005: Given a user does not have permission to view training information, when the user attempts to access the section, then the system should prevent unauthorized access.
+Edge cases:
+The employee has multiple training records with overlapping dates.
+A training record has no certificate.
+A supporting document is unavailable.
+The employee has only planned or cancelled training records.
+Postconditions:
+Training information is displayed to authorized users.
+No training information is modified by the viewing action.
+Dependencies:
+Employee Record Management.
+User Access and Permission Management.
+Document Management.
+Related policies / attachments:
+Employee Training and Development Policy.
+Employee Records Management Policy.
+Open decisions:
+OPEN-001: Should employees be allowed to view their own training history through Employee Self-Service? Product-owner decision needed. Proposed default: Yes, subject to the organization's access permissions.
+US-003 — Update Employee Training Information
+User story:
+As an HR Officer, I want to update an existing employee training record, so that the training information remains accurate and up to date.
+Business value:
+Maintains accurate employee training records.
+Allows correction of incomplete or incorrect information.
+Supports reliable HR reporting.
+Preconditions:
+The Employee Record exists.
+The training record already exists under the Employee Profile.
+The HR Officer has permission to update training information.
+Trigger:
+The HR Officer opens an existing training record and selects the update action.
+Business rules:
+BR-001: The system should allow authorized HR users to update existing training records.
+BR-002: Updated information should remain associated with the same Employee Profile.
+BR-003: Updating a training record should not create a duplicate record.
+BR-004: The system should validate mandatory information and training dates.
+BR-005: The system should maintain an audit trail of changes.
+BR-006: Completed training records should remain traceable after updates.
+Information required:
+Existing training information to be updated.
+Revised training title, category, type, provider, location, dates, duration, cost, status, result, certificate information, and remarks, as applicable.
+Reason for correction, where required.
+Acceptance criteria:
+AC-001: Given an existing training record is available, when the HR Officer updates the information and saves the changes, then the system should update the selected record under the same Employee Profile.
+AC-002: Given the HR Officer is updating an existing training record, when the changes are saved, then the system should update the original record rather than create a new one.
+AC-003: Given the HR Officer updates training information, when mandatory information is missing or the end date is earlier than the start date, then the system should display appropriate validation messages and prevent saving.
+AC-004: Given a training record is updated, when the changes are saved, then the system should record the responsible user, date, and changes made in the audit trail.
+AC-005: Given a user does not have permission to update training records, when the user attempts to modify a record, then the system should prevent the action.
+Edge cases:
+The HR Officer updates a completed training record.
+The training provider changes.
+The training dates are revised.
+The training status changes from Ongoing to Completed.
+The certificate information is corrected.
+Postconditions:
+The selected training record is updated.
+The record remains associated with the same employee.
+Changes are recorded in the audit trail.
+Dependencies:
+Employee Record Management.
+User Access and Permission Management.
+Audit Trail Management.
+Related policies / attachments:
+Employee Training and Development Policy.
+Employee Records Management Policy.
+Open decisions:
+OPEN-001: Should the system require a reason when modifying a completed training record? Product-owner decision needed. Proposed default: Yes, to maintain accountability and traceability.
+US-004 — Delete Employee Training Information
+User story:
+As an authorized HR Manager, I want to delete an incorrect or duplicate training record, so that the employee's training history remains accurate.
+Business value:
+Removes incorrect or duplicate records.
+Maintains reliable employee training information.
+Supports proper record management.
+Preconditions:
+The training record exists under an Employee Profile.
+The user has permission to delete training records.
+The record is not restricted from deletion by applicable retention policies.
+Trigger:
+The authorized HR Manager selects a training record and initiates the delete action.
+Business rules:
+BR-001: Only authorized users should be allowed to delete training records.
+BR-002: The system should request confirmation before deleting a record.
+BR-003: The system should maintain an audit trail of deleted records.
+BR-004: The deletion activity should capture the responsible user, date, and reason.
+BR-005: Records restricted by applicable retention policies should not be deleted.
+Information required:
+Selected training record.
+Reason for deletion.
+Acceptance criteria:
+AC-001: Given an authorized HR Manager selects an existing training record, when the user confirms the deletion, then the system should delete the selected record according to the organization's record-retention policy.
+AC-002: Given the user initiates deletion, when the system displays a confirmation message, then the system should proceed only after the user confirms the action.
+AC-003: Given the deletion confirmation message is displayed, when the user cancels the action, then the system should retain the training record without changes.
+AC-004: Given a training record is deleted, when the deletion is completed, then the system should record the responsible user, date, and reason in the audit trail.
+AC-005: Given a user does not have permission to delete training records, when the user attempts to delete a record, then the system should prevent the action.
+Edge cases:
+The selected record is already deleted.
+The record is restricted by a retention policy.
+The user cancels the deletion.
+The record contains attached certificates or supporting documents.
+Postconditions:
+The selected record is deleted according to the applicable retention policy.
+The deletion activity is recorded in the audit trail.
+Related documents are handled according to the document-retention policy.
+Dependencies:
+Employee Record Management.
+User Access and Permission Management.
+Document Management.
+Audit Trail Management.
+Related policies / attachments:
+Employee Records Management Policy.
+Document Retention Policy.
+Open decisions:
+OPEN-001: Should the system use soft deletion or permanent deletion? Product-owner decision needed. Proposed default: Soft deletion, to preserve historical traceability.
+US-005 — Manage Training Certificates and Supporting Documents
+User story:
+As an HR Officer, I want to attach and manage training certificates and supporting documents within an employee training record, so that evidence of completed training is maintained.
+Business value:
+Maintains supporting evidence of employee training.
+Improves document accessibility and traceability.
+Supports employee development verification and audits.
+Preconditions:
+The Employee Record exists.
+The relevant training record exists.
+The HR Officer has permission to manage training documents.
+Trigger:
+The HR Officer opens a training record and selects the document attachment option.
+Business rules:
+BR-001: Certificates and supporting documents should be linked to their respective training records.
+BR-002: The system should allow authorized users to upload and view supporting documents.
+BR-003: Certificate details should be recorded where applicable.
+BR-004: The system should allow training records without certificates.
+BR-005: Access to certificates and supporting documents should follow the user's permissions.
+BR-006: Document replacement or updates should be traceable through the audit trail.
+BR-007: The system should not send notifications to HR when a training certificate is approaching its expiry date.
+Information required:
+Certificate number, where applicable.
+Issuing institution.
+Certificate issue date.
+Certificate expiry date, where applicable.
+Certificate attachment.
+Other supporting documents.
+Remarks.
+Acceptance criteria:
+AC-001: Given a training record exists, when the HR Officer uploads a certificate, then the system should attach the certificate to the selected training record.
+AC-002: Given a training record contains supporting documents, when an authorized user opens the record, then the system should allow the user to view or download the available documents according to their permissions.
+AC-003: Given a training record already has an attached document, when the HR Officer replaces the document, then the system should update the attachment and maintain an audit trail of the change.
+AC-004: Given a training program does not provide a certificate, when the HR Officer saves the training record, then the system should allow the record to be saved without a certificate.
+AC-005: Given a user does not have permission to access training documents, when the user attempts to view or download a document, then the system should prevent unauthorized access.
+AC-006: Given a training certificate has an expiry date, when the certificate approaches or reaches its expiry date, then the system should not send an expiry notification to HR.
+AC-007: Given a certificate or supporting document is uploaded, replaced, or updated, when the action is completed, then the system should record the responsible user and date in the audit trail.
+Edge cases:
+The training does not provide a certificate.
+The certificate has no expiry date.
+An incorrect certificate is uploaded.
+A supporting document is replaced.
+The uploaded document cannot be accessed.
+Postconditions:
+Certificates and supporting documents are linked to the relevant training record.
+Authorized users can access the documents.
+Document activities are recorded in the audit trail.
+No certificate-expiry notification is generated.
+Dependencies:
+Employee Record Management.
+Document Management.
+User Access and Permission Management.
+Audit Trail Management.
+Related policies / attachments:
+Employee Training and Development Policy.
+Document Management Policy.
+Document Retention Policy.
+Open decisions:
+None.
+US-006 — Search and Filter Employee Training Information Records
+User story:
+As an authorized HR user, I want to search and filter employee training records, so that I can quickly retrieve relevant training information.
+Business value:
+Improves access to employee training information.
+Supports HR reporting and analysis.
+Reduces time spent locating training records.
+Preconditions:
+Employee records and training records exist in the ERP.
+The user has permission to access the relevant information.
+Trigger:
+The user opens the Employee Training Information section and performs a search or applies filters.
+Business rules:
+BR-001: The system should allow users to search training records using employee identification information.
+BR-002: The system should support filtering by training title, provider, category, type, department, training period, and status.
+BR-003: Search results should display only records the user is authorized to access.
+BR-004: Employee information used for searching should be retrieved from the existing Employee Record.
+BR-005: The system should display an appropriate message when no matching records are found.
+Information required:
+Employee name or employee number for search.
+Department for filtering.
+Training title.
+Training category and type.
+Training provider.
+Training period.
+Training status.
+Acceptance criteria:
+AC-001: Given training records exist, when the user searches using an employee name or employee number, then the system should display the training records associated with the matching employee.
+AC-002: Given multiple training records exist, when the user applies filters such as training title, provider, category, type, department, period, or status, then the system should display records matching the selected criteria.
+AC-003: Given no training records match the search or filter criteria, when the user performs the search, then the system should display an appropriate message indicating that no records were found.
+AC-004: Given the user has restricted access to employee records, when the user performs a search, then the system should display only training records the user is authorized to access.
+Edge cases:
+The search returns multiple employees with similar names.
+The user applies filters that return no results.
+The employee has no training records.
+The user searches using an incomplete employee name or number.
+Postconditions:
+Matching training records are displayed.
+Search results respect the user's access permissions.
+No employee or training information is modified by the search action.
+Dependencies:
+Employee Record Management.
+User Access and Permission Management.
+Employee Training Information Management.
+Related policies / attachments:
+Employee Records Management Policy.
+Employee Training and Development Policy.
+Open decisions:
+OPEN-001: Should the system allow users to apply multiple search filters simultaneously? Product-owner decision needed. Proposed default: Yes, users should be able to combine multiple filters to narrow search results.

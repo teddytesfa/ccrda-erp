@@ -1,0 +1,915 @@
+US-001 — Employee Performance Planning and Objective Setting
+Priority: High
+Actor: Employee, Immediate Supervisor, Human Resource Management
+User story: As an employee and immediate supervisor, I want to establish and agree on performance objectives at the beginning of the fiscal year so that employee responsibilities and expected results are clearly aligned with CCRDA's organizational and work-unit objectives.
+Business value: Ensures employees understand their responsibilities, expected results, and contribution to organizational objectives.
+Preconditions:
+The employee has an active employment relationship with CCRDA.
+The employee's job description is available.
+The work unit's biannual operational plan is available.
+The applicable approved performance appraisal form is available.
+Trigger: Beginning of a fiscal year or commencement of an applicable performance planning period.
+Business rules:
+BR-001: Performance objectives shall be established jointly by the employee and immediate supervisor.
+BR-002: Performance objectives shall consider the work unit's biannual operational plan and the employee's job description.
+BR-003: Managerial and technical staff shall have biannual performance plans prepared using the approved PE-01 form.
+BR-004: Non-clerical staff shall be evaluated against relevant core competencies and shall not require performance plans under the policy.
+BR-005: Performance objectives shall clearly state expected results and the required level of achievement.
+BR-006: Performance objectives shall incorporate human rights principles, including dignity, respect, equality, non-discrimination, and reporting exploitation and abuse.
+BR-007: Performance plans shall be agreed upon and signed by the employee and immediate supervisor.
+BR-008: Performance planning shall align individual responsibilities with CCRDA's organizational objectives.
+Information required:
+Employee information.
+Job title and job description.
+Work unit and team information.
+Work-unit operational plan.
+Performance period.
+Performance objectives and expected results.
+Relevant core competencies.
+Human rights and organizational values requirements.
+Applicable performance appraisal form.
+Acceptance criteria:
+Happy path
+Given that an employee and immediate supervisor are preparing a performance plan, when they establish objectives using the job description and work-unit operational plan, then the agreed objectives shall reflect the employee's responsibilities and expected results.
+Given that the employee and supervisor agree on the performance plan, when they complete the planning process, then both parties shall sign the agreed plan.
+Validation/failure
+Given that proposed objectives do not relate to the employee's responsibilities or organizational objectives, when the supervisor reviews them, then the objectives shall be revised before agreement.
+Given that applicable human rights requirements are missing, when the plan is reviewed, then the missing requirements shall be addressed.
+Permission
+Given that an unauthorized person attempts to prepare or change an employee's performance plan, when the action is initiated, then the action shall not be permitted.
+Notification
+Given that a performance plan has been agreed upon, when the planning process is completed, then the employee and supervisor shall have access to the agreed plan.
+Audit
+Given that a performance plan is established or revised, when the action is completed, then the responsible participants and relevant action history shall be recorded.
+Edge cases:
+Employee and supervisor disagree on proposed objectives.
+An employee changes position during the performance period.
+The work-unit operational plan changes.
+An employee assumes additional responsibilities.
+An employee belongs to the non-clerical staff category.
+Postconditions:
+An agreed performance plan exists for applicable managerial and technical employees.
+Performance expectations are established.
+The employee and supervisor have acknowledged the plan.
+Dependencies:
+Employee records.
+Job descriptions.
+Work-unit operational plans.
+Approved performance appraisal forms.
+Organizational structure.
+Related policies/attachments:
+CCRDA HRM Policy Manual, Section 10.1.
+Section 10.2(i), Planning.
+Form PE-01.
+Approved Performance Appraisal and Development Forms.
+Open decisions:
+None beyond the recorded configuration and approval decisions in the Open Decisions Register.
+US-002 — Performance Plan Agreement and Revision
+Priority: High
+Actor: Employee, Immediate Supervisor
+User story: As an employee and immediate supervisor, I want to review and revise an agreed performance plan when additional assignments or changes in responsibilities occur so that the evaluation reflects the employee's actual responsibilities during the performance period.
+Business value: Maintains relevant and accurate performance expectations throughout the appraisal period.
+Preconditions:
+An applicable performance plan has been established.
+The employee and immediate supervisor are authorized to participate in the planning process.
+Trigger: Additional assignments, changes in responsibilities, or changes in agreed performance expectations.
+Business rules:
+BR-009: Performance plans may be revised periodically to reflect additional assignments given to employees during a performance period.
+BR-010: Revisions shall reflect actual work responsibilities and agreed expectations.
+BR-011: The employee and supervisor shall discuss and agree on applicable revisions.
+BR-012: Changes to agreed appraisal information shall not be made without the concerned employee's knowledge and agreement.
+BR-013: Revised performance expectations shall be communicated to the employee.
+Information required:
+Existing performance plan.
+Additional assignments.
+Revised responsibilities.
+Reason for revision.
+Revised objectives and expected results.
+Employee and supervisor agreement.
+Acceptance criteria:
+Happy path
+Given that an employee receives additional assignments, when the supervisor proposes a revision, then the employee and supervisor shall review and agree on the revised expectations.
+Given that both parties agree on the revision, when the revision is completed, then the revised plan shall become the applicable performance reference.
+Validation/failure
+Given that a proposed revision has not been discussed with the employee, when it is submitted, then it shall not be treated as an agreed revision.
+Given that a revision does not reflect the employee's actual responsibilities, when reviewed, then it shall be corrected.
+Permission
+Given that an unauthorized person attempts to revise a performance plan, when the action is initiated, then the action shall be restricted.
+Notification
+Given that a performance plan is revised, when the revision is agreed upon, then the employee and supervisor shall be informed of the revised expectations.
+Audit
+Given that a performance plan is revised, when the revision is completed, then the revision history and agreement shall be retained.
+Edge cases:
+Additional assignments are temporary.
+The employee disagrees with the proposed revision.
+Multiple revisions occur within one performance period.
+The employee changes supervisors.
+Organizational priorities change during the performance period.
+Postconditions:
+The agreed performance plan reflects applicable responsibilities and expectations.
+Previous and revised agreements remain traceable.
+Dependencies:
+US-001 — Employee Performance Planning and Objective Setting.
+Employee records.
+Assignment and job responsibility information.
+Related policies/attachments:
+CCRDA HRM Policy Manual, Section 10.2(i)(f–g).
+Form PE-01.
+Open decisions:
+None.
+US-003 — Monthly Performance Monitoring and Feedback
+Priority: High
+Actor: Immediate Supervisor, Employee
+User story: As an employee, I want my immediate supervisor to monitor my performance and provide regular feedback so that I can understand my progress, address performance gaps, and improve my contribution to CCRDA.
+Business value: Promotes continuous performance improvement, accountability, communication, and timely identification of performance challenges.
+Preconditions:
+The employee has an active employment relationship.
+Applicable performance expectations have been established.
+The immediate supervisor is assigned.
+Trigger: Monthly performance monitoring and feedback activities during the performance period.
+Business rules:
+BR-014: Supervisors shall consistently monitor employee performance during the performance period.
+BR-015: Monthly check-in meetings shall be conducted before the biannual performance appraisal.
+BR-016: Supervisors shall provide feedback, coaching, encouragement, mentorship, and backstopping.
+BR-017: Performance monitoring shall compare employee progress against predetermined expectations and standards.
+BR-018: Supervisors shall maintain written records of employee performance and behavior.
+BR-019: Performance records shall include the occurrence date, employee name, and narrative description of relevant events.
+BR-020: Personal and unrelated comments shall not be included in performance documentation.
+Information required:
+Employee information.
+Performance objectives and expectations.
+Progress and achievement information.
+Performance observations.
+Feedback and coaching information.
+Monthly meeting date.
+Identified performance gaps.
+Agreed improvement actions.
+Acceptance criteria:
+Happy path
+Given that a monthly monitoring period has been reached, when the supervisor conducts a performance check-in, then the employee's progress shall be discussed against agreed expectations.
+Given that performance gaps are identified, when the supervisor provides feedback, then appropriate coaching and improvement guidance shall be discussed.
+Validation/failure
+Given that performance documentation contains unrelated personal comments, when it is reviewed, then those comments shall be excluded.
+Given that performance observations lack sufficient factual context, when recorded, then the supervisor shall provide the relevant occurrence information.
+Permission
+Given that an unauthorized person attempts to access confidential performance monitoring records, when access is requested, then access shall be denied.
+Notification
+Given that a monitoring discussion results in agreed improvement actions, when the discussion is completed, then the employee shall be informed of the agreed actions.
+Audit
+Given that monitoring observations or feedback are recorded, when the records are saved, then the responsible supervisor and relevant record history shall be maintained.
+Edge cases:
+A monthly meeting is missed.
+The employee is on approved leave.
+The employee's supervisor changes.
+Performance expectations change during the monitoring period.
+The employee disputes an observation.
+Postconditions:
+Employee performance progress is monitored.
+Feedback and improvement actions are documented.
+Relevant performance observations are available for the biannual appraisal.
+Dependencies:
+US-001 — Performance Planning.
+US-002 — Performance Plan Revision.
+Employee records.
+Supervisor assignments.
+Related policies/attachments:
+CCRDA HRM Policy Manual, Section 10.2(ii).
+Section 10.5, Documentation.
+Open decisions:
+None.
+US-004 — Biannual Performance Evaluation
+Priority: Critical
+Actor: Immediate Supervisor, Next-Level Manager, Team Members, Other Relevant Staff, Human Resource Management, Employee
+User story: As an employee and supervisor, I want to conduct a formal biannual performance evaluation using the approved CCRDA appraisal forms so that employee performance is assessed fairly and consistently against the applicable performance objectives and core competencies.
+Business value: Establishes a formal and objective basis for assessing employee performance and identifying achievements and development needs.
+Preconditions:
+The employee has an applicable performance evaluation record.
+The relevant appraisal period has been reached.
+The approved appraisal forms are available.
+Relevant performance information is available.
+Trigger: End of the second and fourth quarters of the fiscal year, or an applicable probationary or contract-expiry evaluation.
+Business rules:
+BR-021: Regular staff shall undergo performance evaluation twice a year at the end of the second and fourth quarters.
+BR-022: Probationary employee evaluations shall be conducted at least 15 days before the expiry of the probation period.
+BR-023: Fixed-term contract employee evaluations shall be conducted at least one week before contract expiry.
+BR-024: Contract extension shall not be effected without performance evaluation.
+BR-025: CCRDA-approved Performance Evaluation Forms shall be used for formal appraisal.
+BR-026: Managerial and technical staff shall be assessed against predetermined performance objectives and relevant core competencies.
+BR-027: Supervisory staff shall also be evaluated on accountability to human rights principles, including basic respect and non-discrimination.
+BR-028: Non-clerical staff shall be evaluated against relevant core competencies.
+BR-029: The Executive Director and Senior Directors shall use the Management Staff Performance Appraisal and Development Form.
+BR-030: Employees below Senior Director positions shall use the Non-Management Staff Performance Appraisal and Development Form.
+BR-031: The immediate supervisor shall evaluate the employee against applicable performance objectives.
+BR-032: The direct supervisor shall remain primarily accountable for the appraisal process.
+BR-033: The direct supervisor, next-level manager, team members, and other relevant staff who come into contact with the employee may participate in the assessment process.
+BR-034: The appraisal process shall be fair, objective, transparent, and development-oriented.
+Information required:
+Employee information.
+Job title and organizational unit.
+Appraisal period.
+Applicable performance plan, where required.
+Performance achievements.
+Core competencies.
+Human rights and organizational values assessment.
+Supervisor assessment.
+Relevant team and other assessment input.
+Approved appraisal form.
+Acceptance criteria:
+Happy path
+Given that a biannual appraisal period has ended, when the supervisor initiates the evaluation, then the applicable employee appraisal shall be conducted using the approved CCRDA form.
+Given that the employee is managerial or technical staff, when the appraisal is conducted, then performance objectives and applicable core competencies shall be assessed.
+Given that the employee is non-clerical staff, when the appraisal is conducted, then the applicable core competencies shall be assessed.
+Given that the employee holds a supervisory position, when the appraisal is conducted, then relevant human rights accountability requirements shall be included.
+Validation/failure
+Given that the wrong appraisal form is selected, when the evaluation is reviewed, then the appropriate form shall be used.
+Given that required assessment information is missing, when the evaluation is submitted, then the missing information shall be addressed before approval.
+Given that a fixed-term employee is approaching contract expiry, when the evaluation is due, then the required evaluation shall be completed before the applicable deadline.
+Permission
+Given that an employee's appraisal is being conducted, when an unauthorized person attempts to participate or access confidential information, then the action shall be restricted.
+Notification
+Given that the appraisal is initiated, when the evaluation process begins, then the relevant participants shall be informed of their responsibilities.
+Audit
+Given that an appraisal is conducted, when the evaluation is completed, then the participants and relevant appraisal history shall be retained.
+Edge cases:
+Employee changes position during the appraisal period.
+Employee changes supervisor.
+Employee is absent during the appraisal period.
+Employee has multiple assignments.
+Employee has a fixed-term contract approaching expiry.
+Required appraisal participants are unavailable.
+Postconditions:
+A formal biannual appraisal is completed.
+Employee performance is assessed against applicable criteria.
+The appraisal is available for discussion, acknowledgement, and HRM coordination.
+Dependencies:
+US-001 — Performance Planning.
+US-002 — Performance Plan Revision.
+US-003 — Performance Monitoring.
+Employee records.
+Approved appraisal forms.
+Related policies/attachments:
+CCRDA HRM Policy Manual, Sections 10.1 and 10.2(iii).
+Management Staff Performance Appraisal and Development Form.
+Non-Management Staff Performance Appraisal and Development Form.
+Open decisions:
+OPEN-PM-002 — Five rating-level definitions shall follow approved appraisal forms.
+OPEN-PM-003 — Rounding rules shall be confirmed during requirements approval.
+US-005 — Performance Rating and Result Calculation
+Priority: Critical
+Actor: Immediate Supervisor, Appraisal Participants, Human Resource Management
+User story: As Human Resource Management, I want employee performance ratings and results to be calculated according to approved appraisal criteria so that the final evaluation results are consistent, transparent, and aligned with CCRDA policy.
+Business value: Ensures consistent performance scoring and reliable results for employee development and management decisions.
+Preconditions:
+The applicable performance evaluation has been conducted.
+Required appraisal information is available.
+Approved appraisal forms and rating criteria are available.
+Trigger: Completion of the assessment and rating process.
+Business rules:
+BR-035: Employee performance shall be rated on a five-point scale.
+BR-036: For managerial and technical staff, predetermined performance objectives and core competencies shall each carry half of the applicable performance points.
+BR-037: The average of ratings given by the appraisers involved in assessing core competencies shall be taken as the performance evaluation result for core competencies.
+BR-038: The five rating-level definitions shall follow the approved appraisal forms.
+BR-039: The minimum performance threshold shall be configurable according to management-approved policy interpretation.
+BR-040: Rounding rules for performance calculations shall be confirmed during requirements approval.
+BR-041: Incomplete appraisal information shall not be treated as an approved final result.
+BR-042: The result shall identify performance strengths, areas requiring improvement, and development needs.
+BR-043: Non-clerical staff shall be assessed against the applicable core competencies rather than objectives that are not required for their category.
+Information required:
+Employee information.
+Appraisal period.
+Individual performance ratings.
+Performance objectives and results, where applicable.
+Core competency ratings.
+Appraiser assessments.
+Approved rating definitions.
+Approved minimum performance threshold.
+Approved calculation and rounding rules.
+Acceptance criteria:
+Happy path
+Given that all required appraisal ratings are available, when HRM summarizes the evaluation, then the performance result shall be calculated using the approved rating criteria.
+Given that multiple appraisers assess core competencies, when the competency result is calculated, then the average of their ratings shall be used.
+Given that an employee belongs to the managerial or technical category, when the result is calculated, then the objectives and core competency components shall each carry half of the applicable points.
+Given that the approved minimum threshold is configured, when an employee result is assessed, then the result shall be evaluated against that threshold.
+Validation/failure
+Given that required ratings are incomplete, when a final result is requested, then the system shall not produce an approved final result.
+Given that an unapproved rating definition or calculation rule is used, when the result is reviewed, then the result shall not be accepted as final.
+Given that the rounding rule has not been approved, when a result requires rounding, then the applicable calculation shall remain subject to requirements approval.
+Permission
+Given that an unauthorized user attempts to modify a performance rating, when the action is initiated, then the modification shall be restricted.
+Notification
+Given that an evaluation result is calculated, when the result is ready for review, then the authorized appraisal participants and HRM shall be informed.
+Audit
+Given that a rating or result is calculated or amended, when the action is completed, then the calculation basis and authorized changes shall be traceable.
+Edge cases:
+One appraiser does not submit a rating.
+Appraisers provide different ratings.
+Required performance objectives are incomplete.
+The employee changes job category during the appraisal period.
+An appraisal form is revised during a performance cycle.
+A result falls close to the configured minimum threshold.
+Postconditions:
+The applicable performance result is calculated when sufficient approved information exists.
+The result is available for discussion and review.
+Performance gaps and strengths are identified.
+Dependencies:
+US-004 — Biannual Performance Evaluation.
+Approved appraisal forms.
+Approved rating definitions.
+Approved calculation and rounding rules.
+HRM configuration authority.
+Related policies/attachments:
+CCRDA HRM Policy Manual, Section 10.2(iii)(b–j).
+Approved Performance Appraisal and Development Forms.
+Open decisions:
+OPEN-PM-001 — Minimum performance threshold shall be configurable according to management-approved policy interpretation.
+OPEN-PM-002 — Five rating-level definitions shall follow approved appraisal forms.
+OPEN-PM-003 — Rounding rules shall be confirmed during requirements approval.
+US-006 — Appraisal Discussion and Employee Acknowledgement
+Priority: High
+Actor: Employee, Immediate Supervisor, Human Resource Management
+User story: As an employee, I want to discuss my performance appraisal with my immediate supervisor and acknowledge that the evaluation has taken place so that I understand the assessment and have an opportunity to provide my comments.
+Business value: Promotes transparency, employee participation, mutual understanding, and accountability in the appraisal process.
+Preconditions:
+The performance evaluation has been completed.
+The appraisal result is available for discussion.
+The employee and supervisor are available for the discussion.
+Trigger: Completion of the employee performance evaluation.
+Business rules:
+BR-044: The appraisal result shall be discussed with the employee.
+BR-045: The employee and immediate supervisor shall sign the appraisal document in accordance with the approved appraisal form.
+BR-046: Employee signature shall signify that the appraisal discussion has taken place and shall not automatically mean agreement with the evaluation.
+BR-047: If an employee refuses to sign, the refusal shall be recorded.
+BR-048: The employee shall be allowed to provide comments explaining the refusal or disagreement.
+BR-049: Refusal to sign shall not be treated as agreement with the appraisal.
+BR-050: A copy of the appraisal report or evaluation sheet shall be made available to the employee.
+BR-051: Agreed appraisal information shall not be altered without the knowledge and agreement of the concerned employee.
+Information required:
+Employee information.
+Appraisal period.
+Performance evaluation result.
+Supervisor comments.
+Employee comments.
+Appraisal discussion date.
+Employee acknowledgement or refusal.
+Reason for refusal, where applicable.
+Supervisor acknowledgement.
+Acceptance criteria:
+Happy path
+Given that an appraisal has been completed, when the supervisor discusses the result with the employee, then the employee shall have an opportunity to understand the evaluation and provide comments.
+Given that the employee acknowledges that the appraisal discussion has taken place, when the acknowledgement is recorded, then it shall be retained with the appraisal document.
+Given that the appraisal process is completed, when the record is finalized, then the employee shall receive a copy of the appraisal report.
+Validation/failure
+Given that the employee refuses to sign, when the refusal is recorded, then the system shall record the refusal and employee comments without treating the refusal as agreement.
+Given that an appraisal is changed after agreement, when the change is requested, then the concerned employee's knowledge and agreement shall be required.
+Permission
+Given that an unauthorized person attempts to change an acknowledged appraisal, when the action is initiated, then the action shall be restricted.
+Notification
+Given that an appraisal discussion is completed, when the acknowledgement process is finalized, then the employee and relevant supervisor shall be informed.
+Audit
+Given that the employee signs or refuses to sign, when the action is recorded, then the acknowledgement status, date, and relevant comments shall be retained.
+Edge cases:
+Employee disagrees with the evaluation.
+Employee refuses to sign.
+Employee is unavailable for the discussion.
+Supervisor is unavailable.
+Employee requests clarification or supporting information.
+A previously agreed appraisal requires correction.
+Postconditions:
+Appraisal discussion is documented.
+Employee acknowledgement or refusal is recorded.
+Employee comments are retained.
+A copy is made available to the employee.
+Dependencies:
+US-004 — Biannual Performance Evaluation.
+US-005 — Performance Rating and Result Calculation.
+Employee records.
+Related policies/attachments:
+CCRDA HRM Policy Manual, Sections 10.2(iii)(k–l), 10.3.2 and 10.3.6.
+Approved Performance Appraisal and Development Forms.
+Open decisions:
+OPEN-PM-005 — Employee refusal to sign shall be recorded, including employee comments, without treating the refusal as agreement.
+US-007 — Annual Performance Result Calculation
+Priority: Critical
+Actor: Human Resource Management
+User story: As Human Resource Management, I want to calculate an employee's annual performance result from the applicable biannual performance results so that annual performance outcomes can be used for identifying outstanding and underperforming employees.
+Business value: Provides an annual performance basis for employee recognition, rewards, development, and organizational performance reporting.
+Preconditions:
+The applicable biannual performance evaluations have been completed.
+Approved biannual results are available.
+Applicable annual calculation rules have been approved.
+Trigger: End of the annual performance cycle.
+Business rules:
+BR-052: The annual performance result shall be based on the average of the applicable biannual performance results.
+BR-053: Only approved and sufficient performance data shall be used for a final annual result.
+BR-054: A final annual result shall not be calculated when sufficient approved data is unavailable.
+BR-055: The treatment of incomplete biannual evaluations shall be configurable.
+BR-056: The annual calculation shall follow approved calculation and rounding rules.
+BR-057: Annual results shall be used to support the identification of outstanding and underperforming employees.
+Information required:
+Employee information.
+Annual performance period.
+First biannual performance result.
+Second biannual performance result.
+Evaluation approval status.
+Applicable calculation rules.
+Approved treatment of incomplete evaluations.
+Acceptance criteria:
+Happy path
+Given that all required biannual performance results are approved, when HRM calculates the annual result, then the annual result shall be based on their average.
+Given that the annual result has been calculated, when HRM reviews the result, then the result shall be available for annual performance management activities.
+Validation/failure
+Given that one or more required biannual evaluations are incomplete, when HRM requests a final annual result, then the system shall apply the approved configuration and shall not calculate a final result without sufficient approved data.
+Given that the annual calculation rules are not approved, when annual results are requested, then the calculation shall not be treated as final.
+Permission
+Given that an unauthorized person attempts to modify an annual result, when the action is initiated, then the modification shall be restricted.
+Notification
+Given that annual results are finalized, when HRM completes the calculation, then authorized management and HRM users shall be informed.
+Audit
+Given that an annual result is calculated or recalculated, when the action is completed, then the source appraisal results and calculation basis shall be traceable.
+Edge cases:
+One biannual evaluation is missing.
+An appraisal is under an authorized complaint or review process.
+An employee joins CCRDA during the fiscal year.
+An employee leaves CCRDA before the end of the year.
+An employee changes position during the year.
+An approved biannual result is corrected.
+Postconditions:
+An annual result is available where sufficient approved data exists.
+Incomplete cases remain identifiable.
+Annual results are available for the applicable recognition and development processes.
+Dependencies:
+US-004 — Biannual Performance Evaluation.
+US-005 — Performance Rating and Result Calculation.
+Approved calculation rules.
+Related policies/attachments:
+CCRDA HRM Policy Manual, Section 10.2(iv)(1)(b).
+Approved performance appraisal forms.
+Open decisions:
+OPEN-PM-003 — Rounding rules shall be confirmed during requirements approval.
+OPEN-PM-004 — Treatment of incomplete biannual evaluations shall be configurable. A final annual result shall not be calculated without sufficient approved data.
+US-008 — Identification of Outstanding Performers
+Priority: High
+Actor: Human Resource Management
+User story: As Human Resource Management, I want to identify outstanding performers using management-approved criteria so that employees with exceptional contributions can be considered for recognition and rewards fairly and transparently.
+Business value: Encourages excellence, motivation, accountability, and recognition of contributions to CCRDA's organizational objectives and human rights-based approach.
+Preconditions:
+Applicable annual performance results are available.
+Management-approved outstanding performer criteria are established.
+The relevant employee performance records are accessible to HRM.
+Trigger: Completion of the annual performance evaluation cycle.
+Business rules:
+BR-058: Outstanding performers shall be identified using management-approved criteria.
+BR-059: Outstanding performer identification criteria shall be configurable.
+BR-060: Annual performance results shall be considered when identifying outstanding performers.
+BR-061: Contributions to CCRDA's organizational objectives and the promotion and protection of human rights shall be considered according to approved criteria.
+BR-062: Identification shall be fair, transparent, and consistently applied.
+BR-063: HRM shall identify outstanding performers and propose appropriate recognition and rewards on a yearly basis.
+Information required:
+Employee information.
+Annual performance result.
+Approved outstanding performer criteria.
+Relevant performance achievements.
+Organizational contribution information.
+Human rights-based approach contributions.
+HRM recommendation.
+Acceptance criteria:
+Happy path
+Given that annual performance results are available, when HRM applies approved outstanding performer criteria, then employees meeting the criteria shall be identified for consideration.
+Given that an employee is identified as an outstanding performer, when HRM completes the identification process, then a recommendation shall be prepared for the applicable recognition process.
+Validation/failure
+Given that outstanding performer criteria have not been approved, when HRM attempts to finalize identification, then the identification shall not be treated as approved.
+Given that required annual performance information is incomplete, when identification is conducted, then the employee shall not be classified using insufficient data.
+Permission
+Given that an unauthorized person attempts to change approved identification criteria or employee classifications, when the action is initiated, then the action shall be restricted.
+Notification
+Given that outstanding performer identification is completed, when HRM submits its recommendations, then the authorized management participants shall be informed.
+Audit
+Given that an employee is identified or excluded, when the identification process is completed, then the applicable criteria and decision rationale shall be traceable.
+Edge cases:
+Several employees meet the same criteria.
+No employee meets the approved criteria.
+Annual performance data is incomplete.
+Outstanding contributions are not adequately documented.
+Approved criteria change between performance cycles.
+Postconditions:
+Outstanding performers are identified for management consideration.
+HRM recommendations are available.
+The criteria and identification rationale are retained.
+Dependencies:
+US-007 — Annual Performance Result Calculation.
+Approved outstanding performer criteria.
+Performance records.
+Related policies/attachments:
+CCRDA HRM Policy Manual, Section 10.2(iv)(1)(b–d).
+Open decisions:
+OPEN-PM-009 — Outstanding performer criteria shall be management-approved and configurable.
+US-009 — Performance-Based Rewards and Recognition
+Priority: High
+Actor: Human Resource Management, Executive Director, Authorized Reward Approvers
+User story: As Human Resource Management, I want to recommend and administer approved financial and non-financial rewards based on employee performance so that outstanding employees are recognized according to CCRDA's policies and delegated approval authority.
+Business value: Promotes employee motivation, organizational commitment, excellence, and recognition of outstanding contributions.
+Preconditions:
+Outstanding performers have been identified.
+Approved reward categories are available.
+Applicable reward approval authorities are established.
+Required approval and resource availability have been confirmed.
+Trigger: HRM recommendation of outstanding performers for recognition and rewards.
+Business rules:
+BR-064: Financial and non-financial rewards shall be linked to approved performance levels.
+BR-065: Available reward categories shall be configurable.
+BR-066: Reward categories shall be approved by management before use.
+BR-067: Reward approval authorities shall be configurable according to delegated authority.
+BR-068: HRM shall propose recognition and rewards for outstanding performers.
+BR-069: Rewards shall be administered fairly and transparently.
+BR-070: A reward shall not be implemented before the required approval is obtained.
+BR-071: Financial rewards shall be subject to applicable financial and organizational approvals.
+Information required:
+Employee information.
+Annual performance result.
+Outstanding performer identification.
+Approved reward categories.
+Proposed reward.
+Reward justification.
+Applicable approval authority.
+Approval status.
+Relevant budget or resource availability information.
+Acceptance criteria:
+Happy path
+Given that an employee has been identified as an outstanding performer, when HRM proposes an approved reward, then the proposal shall be submitted to the appropriate approval authority.
+Given that the reward is approved by the authorized approver, when the approval is completed, then the approved reward shall be recorded for implementation.
+Given that reward categories have been approved, when HRM prepares a reward recommendation, then the available approved categories shall be used.
+Validation/failure
+Given that a proposed reward is not included in the approved reward categories, when the recommendation is submitted, then it shall require appropriate approval before being considered available.
+Given that the approver does not have the required delegated authority, when approval is attempted, then the approval shall not be accepted.
+Given that required financial authorization is missing, when a financial reward is proposed for implementation, then implementation shall not proceed.
+Permission
+Given that an unauthorized person attempts to approve a reward, when the action is initiated, then the approval shall be restricted.
+Notification
+Given that a reward recommendation is submitted, when the approval process begins, then the designated approver shall be informed.
+Given that a reward is approved or rejected, when the decision is recorded, then HRM shall be informed.
+Audit
+Given that a reward is proposed, approved, rejected, or implemented, when the action is completed, then the decision and responsible authority shall be traceable.
+Edge cases:
+An employee qualifies for more than one reward.
+A reward category is discontinued.
+The proposed reward exceeds available resources.
+The designated approver is unavailable.
+Delegated authority changes.
+An employee disputes reward eligibility.
+Postconditions:
+Approved reward recommendations are recorded.
+Reward decisions are traceable.
+Approved rewards are available for implementation.
+Dependencies:
+US-007 — Annual Performance Result Calculation.
+US-008 — Identification of Outstanding Performers.
+Approved reward categories.
+Delegated authority arrangements.
+Applicable financial approval processes.
+Related policies/attachments:
+CCRDA HRM Policy Manual, Sections 10.2(iv)(1) and 10.3.4.
+Approved reward and recognition procedures.
+Delegated authority arrangements.
+Open decisions:
+OPEN-PM-010 — Financial and non-financial reward categories shall be configurable.
+OPEN-PM-011 — Reward approval authorities shall be configurable according to delegated authority.
+US-010 — Identification and Management of Underperforming Employees
+Priority: Critical
+Actor: Immediate Supervisor, Human Resource Management, Employee, Executive Director
+User story: As an immediate supervisor, I want to identify employees whose performance falls below the approved minimum threshold and initiate appropriate improvement measures so that employees receive the support needed to improve their performance.
+Business value: Supports early intervention, employee development, accountability, and improvement of organizational performance.
+Preconditions:
+An employee performance evaluation has been completed.
+The approved minimum performance threshold is available.
+The supervisor and HRM have access to relevant appraisal information.
+Trigger: An employee receives a performance result below the approved minimum threshold.
+Business rules:
+BR-072: An employee whose appraisal result falls below the minimum threshold shall be identified for performance improvement measures.
+BR-073: The immediate supervisor shall discuss the result with the employee.
+BR-074: The supervisor shall propose appropriate developmental measures in consultation with HRM and the Executive Director.
+BR-075: Developmental measures may include training, transfer, mentorship, and other approved interventions.
+BR-076: If performance does not improve, the employee may not be entitled to horizontal salary increment or promotion, subject to the applicable policy and approval.
+BR-077: The performance management system shall remain development-oriented and not punitive.
+BR-078: Disciplinary referral shall only be considered according to the approved disciplinary procedure and applicable policy interpretation.
+BR-079: The second-year final performance review provision shall not be interpreted or automated beyond the confirmed HR management interpretation.
+Information required:
+Employee information.
+Appraisal period.
+Performance result.
+Approved minimum threshold.
+Identified performance gaps.
+Previous improvement measures.
+Supervisor recommendations.
+HRM consultation.
+Management decision.
+Acceptance criteria:
+Happy path
+Given that an employee receives a result below the approved threshold, when the supervisor reviews the appraisal, then the employee shall be identified for performance improvement discussion.
+Given that performance gaps are identified, when the supervisor discusses the result with the employee, then appropriate developmental measures shall be proposed.
+Given that developmental measures require consultation, when the case is referred, then HRM and the Executive Director shall participate according to the policy.
+Validation/failure
+Given that the minimum threshold is not configured, when an underperformance decision is requested, then the system shall not assume a threshold.
+Given that an employee has not received the required appraisal, when underperformance is assessed, then the system shall not create an unsupported final classification.
+Given that a disciplinary referral is proposed without following the approved procedure, when the referral is reviewed, then it shall not be treated as an authorized disciplinary action.
+Permission
+Given that an unauthorized person attempts to initiate an underperformance or disciplinary decision, when the action is requested, then access shall be restricted.
+Notification
+Given that an employee is identified for improvement measures, when the case is initiated, then the employee, supervisor, and relevant HRM participants shall be informed.
+Audit
+Given that an improvement measure or management decision is recorded, when the action is completed, then its justification and responsible participants shall be traceable.
+Edge cases:
+Employee has repeated below-threshold results.
+Employee's performance improves after intervention.
+Employee disputes the appraisal result.
+Employee changes supervisor during an improvement period.
+The minimum threshold changes after management approval.
+Disciplinary interpretation remains unresolved.
+Postconditions:
+Underperforming employees are identified using approved criteria.
+Improvement measures are documented.
+Follow-up actions are available for monitoring.
+Any disciplinary referral follows the approved procedure.
+Dependencies:
+US-004 — Biannual Performance Evaluation.
+US-005 — Performance Rating and Result Calculation.
+US-006 — Appraisal Discussion.
+Approved minimum performance threshold.
+Approved disciplinary procedure.
+Related policies/attachments:
+CCRDA HRM Policy Manual, Sections 10.4.1–10.4.4.
+Section 18, Disciplinary Measures and Grievance Handling.
+Approved disciplinary procedure.
+Open decisions:
+OPEN-PM-001 — Minimum performance threshold shall be configurable.
+OPEN-PM-006 — Interpretation of the second year in the disciplinary provision requires HR management confirmation.
+OPEN-PM-007 — Detailed disciplinary referral shall follow the approved disciplinary procedure.
+US-011 — Performance Development and Improvement Planning
+Priority: High
+Actor: Immediate Supervisor, Employee, Human Resource Management, Management Team
+User story: As an employee and immediate supervisor, I want to identify performance gaps and prepare development interventions so that the employee can improve job performance, strengthen competencies, and contribute more effectively to CCRDA's objectives.
+Business value: Improves employee capabilities, supports professional development, and addresses performance deficiencies through constructive interventions.
+Preconditions:
+An appraisal or monitoring process has identified development needs.
+The supervisor and HRM have relevant performance information.
+Applicable development opportunities and resources can be assessed.
+Trigger: Identification of a development need during performance monitoring or appraisal.
+Business rules:
+BR-080: Supervisors shall identify employee development needs during monitoring and evaluation.
+BR-081: Development needs shall be communicated by HRM to the Management Team for appropriate action.
+BR-082: Supervisors shall propose developmental interventions during biannual performance evaluations.
+BR-083: Development interventions may include training, exposure visits, mentorship, additional assignments, and assignments involving new skills or higher responsibilities.
+BR-084: Development measures shall address identified performance or competency gaps.
+BR-085: Development interventions shall consider institutional needs and availability of resources.
+BR-086: Development recommendations shall be fair and consistent.
+BR-087: Employee transfers used as developmental interventions shall follow an approved management decision and applicable transfer policy.
+Information required:
+Employee information.
+Performance evaluation results.
+Identified competency gaps.
+Development objectives.
+Proposed intervention.
+Supervisor recommendation.
+HRM assessment.
+Management decision.
+Available training and development resources.
+Acceptance criteria:
+Happy path
+Given that a performance evaluation identifies a competency gap, when the supervisor prepares development recommendations, then appropriate interventions shall be proposed.
+Given that HRM receives development recommendations, when the needs are reviewed, then relevant needs shall be communicated to the Management Team.
+Given that a development intervention is approved, when it is implemented, then the employee's development progress shall be available for follow-up.
+Validation/failure
+Given that a proposed development intervention is unrelated to an identified gap, when HRM reviews it, then the recommendation shall be reconsidered.
+Given that a proposed transfer is not supported by an approved management decision, when it is submitted, then it shall not be treated as an approved intervention.
+Given that resources are unavailable, when an intervention is reviewed, then the limitation shall be recorded for management consideration.
+Permission
+Given that an unauthorized person attempts to approve a development intervention, when approval is requested, then the action shall be restricted.
+Notification
+Given that a development recommendation is submitted, when HRM forwards it for management consideration, then the relevant participants shall be informed.
+Audit
+Given that a development intervention is recommended, approved, changed, or completed, when the action is recorded, then the responsible persons and decision history shall be retained.
+Edge cases:
+Employee has multiple development needs.
+Employee disagrees with the proposed development intervention.
+Training resources are unavailable.
+Employee changes job responsibilities.
+A proposed transfer requires separate authorization.
+Development intervention is delayed.
+Postconditions:
+Development needs are documented.
+Recommended interventions are available for management consideration.
+Approved development actions can be monitored.
+Dependencies:
+US-003 — Monthly Performance Monitoring.
+US-004 — Biannual Performance Evaluation.
+US-010 — Underperformance Management.
+Staff Training and Development processes.
+Employee Transfer Management processes.
+Related policies/attachments:
+CCRDA HRM Policy Manual, Sections 10.2(iv)(2), 11.1 and 11.2.
+Section 8.2, Transfer of Employees.
+Open decisions:
+OPEN-PM-008 — Transfers as developmental interventions shall follow an approved management decision.
+US-012 — Performance Complaint and Grievance Handling
+Priority: High
+Actor: Employee, Human Resource Management, Immediate Supervisor, Authorized Grievance Handling Authority
+User story: As an employee, I want to submit a complaint regarding my performance appraisal outcome through the approved HR grievance procedure so that my concerns can be handled fairly and transparently.
+Business value: Protects employee rights, strengthens trust in the performance appraisal process, and supports fair grievance handling.
+Preconditions:
+A performance appraisal outcome has been communicated to the employee.
+The employee has concerns about the appraisal outcome.
+The applicable HR complaint and grievance procedure is available.
+Trigger: An employee submits a complaint concerning the appraisal outcome.
+Business rules:
+BR-088: Employees dissatisfied with appraisal outcomes may submit complaints according to the CCRDA HR policy.
+BR-089: The appraisal process does not provide a separate appeal against the appraisal result under Section 10.3.3.
+BR-090: Employees may use the normal grievance procedures stipulated in the CCRDA Policies and Procedures Manual.
+BR-091: Complaint submission deadlines shall follow the approved HR complaint procedure.
+BR-092: Complaint escalation shall follow the approved HR complaint procedure.
+BR-093: Complaints shall be handled by authorized persons.
+BR-094: Complaint information shall remain confidential and accessible only to authorized participants.
+BR-095: Submission of a complaint shall not automatically change an approved appraisal result.
+Information required:
+Employee information.
+Appraisal period.
+Appraisal result.
+Complaint submission date.
+Complaint description.
+Supporting information.
+Applicable grievance procedure.
+Assigned responsible authority.
+Complaint status.
+Resolution and decision.
+Acceptance criteria:
+Happy path
+Given that an employee is dissatisfied with an appraisal outcome, when the employee submits a complaint under the approved grievance procedure, then the complaint shall be recorded and referred to the appropriate authority.
+Given that a complaint is received, when it is reviewed, then the applicable complaint handling and escalation procedure shall be followed.
+Given that a complaint is resolved, when the decision is recorded, then the employee shall be informed according to the approved procedure.
+Validation/failure
+Given that a complaint is submitted after the approved deadline, when it is reviewed, then the applicable grievance procedure shall determine the appropriate treatment.
+Given that complaint information is incomplete, when the complaint is submitted, then the missing required information shall be requested.
+Given that a complaint is submitted, when it is processed, then the appraisal result shall not automatically be changed.
+Permission
+Given that an unauthorized person attempts to access or resolve a complaint, when the action is requested, then access shall be restricted.
+Notification
+Given that a complaint is submitted, when it is registered, then the employee shall receive acknowledgement according to the approved procedure.
+Given that a complaint is referred or resolved, when the status changes, then relevant authorized participants shall be informed.
+Audit
+Given that a complaint is submitted, referred, escalated, or resolved, when the action is completed, then the complaint history and decision rationale shall be retained.
+Edge cases:
+Employee submits a complaint after the applicable deadline.
+Complaint involves the immediate supervisor.
+Complaint requires escalation.
+Employee provides additional evidence.
+Complaint is withdrawn.
+Complaint remains unresolved within the expected procedure.
+Postconditions:
+Complaint is registered and handled according to the approved grievance procedure.
+Complaint status and decision are documented.
+Relevant parties are informed according to the procedure.
+Dependencies:
+US-006 — Appraisal Discussion and Employee Acknowledgement.
+Approved HR complaint and grievance procedure.
+Authorized grievance handling authority.
+Related policies/attachments:
+CCRDA HRM Policy Manual, Sections 10.3.3 and 10.4.4.
+Section 18.7, Grievance Handling.
+Approved Policies and Procedures Manual.
+Open decisions:
+OPEN-PM-012 — Complaint submission deadline and escalation shall follow the approved HR complaint procedure.
+US-013 — Performance Records Management and Confidentiality
+Priority: Critical
+Actor: Human Resource Management, Immediate Supervisor, Employee, Executive Director, Authorized Management
+User story: As Human Resource Management, I want to maintain secure, accurate, and confidential employee performance records so that appraisal information is protected, accessible to authorized persons, and available for legitimate HR management purposes.
+Business value: Protects employee information, ensures accountability, supports organizational compliance, and maintains reliable performance records.
+Preconditions:
+Employee performance information has been created.
+The employee has an HR record.
+Authorized record access responsibilities are established.
+Trigger: Creation, submission, approval, modification, consultation, or retention of a performance record.
+Business rules:
+BR-096: Completed and approved appraisal forms shall be submitted to HRM.
+BR-097: Signed appraisal documents shall be maintained in the employee's personal file.
+BR-098: Performance appraisal information shall be strictly confidential.
+BR-099: Access to appraisal outcomes shall be limited to the Executive Director, Finance and Administration Core Team Director, next-level supervisor, and appraisee, in accordance with the policy.
+BR-100: A copy of performance reports and evaluation sheets shall be made available to the concerned employee.
+BR-101: Supervisors shall maintain written performance and behavior records for employees under their direct supervision.
+BR-102: Documentation shall include the occurrence date, employee name, and factual narrative description.
+BR-103: Personal and unrelated comments shall not be included in performance documentation.
+BR-104: Employees shall have the right to examine documentation when it is used as a basis for disciplinary action.
+BR-105: Appraisal records shall be retained according to the approved records retention policy.
+BR-106: The retention period shall be configurable according to the approved records retention policy.
+Information required:
+Employee information.
+Performance plans.
+Monitoring records.
+Biannual appraisal forms.
+Annual performance results.
+Employee acknowledgement and comments.
+Development recommendations.
+Complaint records, where applicable.
+Record approval status.
+Retention requirements.
+Authorized access information.
+Acceptance criteria:
+Happy path
+Given that an appraisal is completed and approved, when HRM receives the form, then the appraisal document shall be maintained in the employee's personal file.
+Given that an employee requests a copy of their appraisal report, when the request is validated, then the employee shall be provided with the applicable record.
+Given that performance records reach their approved retention period, when retention management is initiated, then the approved retention policy shall be applied.
+Validation/failure
+Given that a record contains unrelated personal comments, when it is reviewed, then the comments shall be excluded.
+Given that an unauthorized person requests confidential appraisal information, when the request is made, then access shall not be granted.
+Given that the retention period has not been approved or configured, when records disposal is requested, then automatic disposal shall not proceed based on an assumed period.
+Permission
+Given that an authorized employee or manager requests performance information within their policy-defined access rights, when access is validated, then access shall be provided according to the policy.
+Given that an unauthorized user requests the same information, when access is validated, then access shall be denied.
+Notification
+Given that an approved appraisal record is received by HRM, when it is filed, then the responsible participants shall be informed where applicable.
+Audit
+Given that a performance record is created, accessed, changed, or retained, when the action occurs, then the relevant record history and responsible person shall be traceable.
+Edge cases:
+An employee requests access to their performance documentation.
+A record is missing from the employee's personal file.
+A record contains inaccurate information.
+A record is required for a grievance or disciplinary procedure.
+The retention policy is amended.
+An employee leaves CCRDA.
+Postconditions:
+Performance records are maintained in the employee's personal file.
+Confidentiality and authorized access are preserved.
+Retention requirements are applied.
+Dependencies:
+Employee personal records.
+US-004 — Biannual Performance Evaluation.
+US-006 — Employee Acknowledgement.
+Approved records retention policy.
+Applicable information confidentiality requirements.
+Related policies/attachments:
+CCRDA HRM Policy Manual, Sections 10.1.10, 10.2(iii)(l–m), 10.3.2 and 10.5.
+Approved Records Retention Policy.
+Open decisions:
+OPEN-PM-013 — Appraisal record retention period shall be configurable according to the approved records retention policy.
+US-014 — Annual Performance Management Reporting
+Priority: High
+Actor: Human Resource Management, Executive Director, Authorized Management
+User story: As Human Resource Management, I want to prepare an annual performance evaluation report so that the Executive Director and authorized management can understand overall employee performance, recognize organizational achievements, and identify areas requiring improvement.
+Business value: Provides management with reliable performance information for organizational planning, workforce development, recognition, and decision-making.
+Preconditions:
+Applicable biannual appraisals have been completed.
+Sufficient approved annual performance information is available.
+HRM has coordinated the appraisal process.
+Trigger: Completion of the annual performance evaluation cycle.
+Business rules:
+BR-107: HRM shall coordinate the overall employee performance evaluation process.
+BR-108: HRM shall summarize employee performance ratings.
+BR-109: HRM shall prepare an annual overall performance evaluation report.
+BR-110: The annual overall report shall be submitted to the Executive Director.
+BR-111: Annual reporting shall use approved and sufficient performance information.
+BR-112: Performance reports shall respect employee confidentiality and authorized access requirements.
+BR-113: Reporting shall support the identification of organizational performance trends, development needs, and outstanding and underperforming employees.
+Information required:
+Reporting period.
+Number of employees evaluated.
+Approved biannual performance results.
+Approved annual performance results.
+Outstanding performer information.
+Underperformance information.
+Identified development needs.
+Human rights and organizational contribution information.
+Incomplete appraisal information.
+HRM observations and recommendations.
+Acceptance criteria:
+Happy path
+Given that annual performance evaluations have been completed, when HRM prepares the annual report, then the report shall summarize the approved performance evaluation outcomes.
+Given that the annual report is completed, when HRM submits it, then it shall be submitted to the Executive Director.
+Given that development needs and performance gaps are identified, when the report is prepared, then relevant findings and recommendations shall be included.
+Validation/failure
+Given that annual performance data is incomplete, when the report is prepared, then incomplete information shall be identified and shall not be presented as an approved final result.
+Given that the report includes information outside the authorized reporting scope, when it is reviewed, then the information shall be handled according to confidentiality requirements.
+Permission
+Given that an unauthorized person attempts to access the annual performance report, when access is requested, then access shall be restricted.
+Notification
+Given that the annual report is submitted, when submission is completed, then the Executive Director and relevant authorized participants shall be informed.
+Audit
+Given that an annual report is prepared, reviewed, or submitted, when the action is completed, then the report history and responsible persons shall be traceable.
+Edge cases:
+Some employee appraisals remain incomplete.
+Annual performance data is corrected after report preparation.
+The reporting period contains employee transfers or exits.
+The Executive Director requests clarification.
+The report contains confidential employee-level information.
+Postconditions:
+The annual performance report is prepared.
+The report is submitted to the Executive Director.
+Organizational performance findings and development needs are available for management consideration.
+Dependencies:
+US-004 — Biannual Performance Evaluation.
+US-005 — Performance Rating and Result Calculation.
+US-007 — Annual Performance Result Calculation.
+US-008 — Outstanding Performer Identification.
+US-010 — Underperformance Management.
+US-011 — Performance Development Planning.
+Related policies/attachments:
+CCRDA HRM Policy Manual, Sections 10.2(iii)(h–n) and 10.2(iv).
+Open decisions:
+OPEN-PM-004 — Treatment of incomplete biannual evaluations shall be configurable and final annual results shall require sufficient approved data.
+OPEN-PM-013 — Appraisal records shall be retained according to the approved records retention policy.

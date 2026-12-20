@@ -1,0 +1,382 @@
+US-001 — Add Employee Credit Information Record
+User story:
+As an authorized HR user, I want to add credit information to an employee's record, so that the organization can maintain accurate records of employee credit obligations and related financial arrangements.
+Business value:
+Maintains centralized employee credit information.
+Supports employee financial administration.
+Provides visibility into employee credit obligations.
+Supports accurate salary deduction management and reporting.
+Preconditions:
+The employee should have an existing employee record.
+The user should have permission to manage employee credit information.
+The relevant credit information should be available.
+Trigger:
+HR receives employee credit information or an approved credit arrangement that needs to be recorded.
+Business rules:
+BR-001: The system should allow authorized HR users to add credit information to an employee's record.
+BR-002: Each credit record should be associated with an existing employee.
+BR-003: The system should allow users to specify the credit type, such as employee loan, bank loan, salary advance, or other credit obligation.
+BR-004: The system should capture the original credit amount and outstanding balance.
+BR-005: The system should allow users to record the credit provider or lending institution.
+BR-006: The system should allow users to specify the credit approval date and repayment start date where applicable.
+BR-007: The system should allow users to record repayment terms, including installment amount and repayment frequency.
+BR-008: The system should allow users to attach supporting credit documents.
+BR-009: The system should prevent duplicate credit records for the same credit arrangement.
+Information required:
+Employee identification information.
+Credit reference number.
+Credit type.
+Credit provider or lending institution.
+Original credit amount.
+Outstanding balance.
+Credit approval date.
+Credit start date.
+Repayment start date.
+Repayment end date.
+Installment amount.
+Repayment frequency.
+Interest rate, where applicable.
+Credit status.
+Supporting documents.
+Remarks.
+Acceptance criteria:
+AC-001: Given an employee with an existing employee record, when an authorized HR user adds credit information, then the system should save the record and associate it with the employee.
+AC-002: Given a credit record, when the user enters the original credit amount and outstanding balance, then the system should save the financial information.
+AC-003: Given a credit arrangement with repayment information, when the user records the repayment terms, then the system should save the installment amount, frequency, and applicable repayment dates.
+AC-004: Given a credit record with missing mandatory information, when the user attempts to save it, then the system should identify the missing information and prevent saving an incomplete record.
+AC-005: Given an invalid credit amount or outstanding balance, when the user attempts to save the record, then the system should display an appropriate validation message.
+AC-006: Given an existing credit arrangement, when the user attempts to create a duplicate record, then the system should prevent duplication.
+AC-007: Given a user without the required permission, when the user attempts to add credit information, then the system should deny the action.
+AC-008: Given a credit record is created, when the operation is completed, then the system should maintain an audit record.
+Edge cases:
+The employee already has an existing credit record.
+The credit amount is missing or invalid.
+The outstanding balance exceeds the original credit amount.
+The repayment period is invalid.
+Supporting credit documents are unavailable.
+The credit provider information is incomplete.
+Postconditions:
+The employee's credit information should be saved and associated with the employee.
+The credit record should be available for future reference.
+The creation activity should be recorded in the audit history.
+Dependencies:
+Employee records.
+Employee employment information.
+Credit type master data.
+Document management.
+User access and permission management.
+Related policies / attachments:
+Employee credit management policy.
+Employee loan and salary advance policy.
+Supporting credit agreements and approval documents.
+Open decisions:
+OPEN-001: Should the system support only organizational employee loans or also external bank loans and other credit obligations? Proposed default: Support both organizational and external credit information.
+OPEN-002: Should employee credit information be restricted to HR and authorized Finance users? Proposed default: Yes, restrict access according to organizational permissions.
+US-002 — Update Employee Credit Information
+User story:
+As an authorized HR or Finance user, I want to update an employee's credit information, so that the employee's credit records remain accurate and reflect the latest financial arrangements.
+Business value:
+Maintains accurate credit information.
+Reflects changes in repayment arrangements and outstanding balances.
+Supports reliable financial reporting.
+Reduces inconsistencies in employee credit records.
+Preconditions:
+The employee should have an existing credit record.
+The user should have permission to update employee credit information.
+Trigger:
+An employee's credit arrangement, outstanding balance, or repayment terms change.
+Business rules:
+BR-001: The system should allow authorized users to update existing employee credit records.
+BR-002: The system should allow updates to credit amounts, outstanding balances, repayment terms, and supporting information.
+BR-003: The system should validate updated financial information before saving.
+BR-004: The system should maintain the history of changes made to credit records.
+BR-005: The system should record the user and date of each update.
+BR-006: The system should not allow unauthorized changes to approved financial information.
+BR-007: Changes to repayment terms should follow the applicable organizational approval process where required.
+Information required:
+Employee identification information.
+Credit reference number.
+Existing credit information.
+Updated credit amount, where applicable.
+Updated outstanding balance.
+Updated repayment terms.
+Amendment reason.
+Supporting documents.
+Updated by.
+Update date.
+Acceptance criteria:
+AC-001: Given an existing credit record, when an authorized user updates the credit information, then the system should save the changes.
+AC-002: Given an outstanding balance has changed, when the user updates the balance, then the system should display the latest saved balance.
+AC-003: Given a repayment arrangement changes, when the user updates the repayment terms, then the system should save the revised information.
+AC-004: Given invalid financial information, when the user attempts to save the update, then the system should identify the validation errors.
+AC-005: Given a user without the required permission, when the user attempts to update a credit record, then the system should deny the action.
+AC-006: Given a credit record is updated, when the operation is completed, then the system should preserve the previous information in the audit history.
+AC-007: Given an update requires approval, when the user submits the changes, then the system should route the request through the configured approval workflow.
+Edge cases:
+The credit record is unavailable during an update.
+The outstanding balance is entered incorrectly.
+The repayment period is changed after repayments have started.
+Multiple users attempt to update the same credit record.
+An update is submitted without a valid reason.
+Postconditions:
+The credit record should reflect the latest approved information.
+Previous credit information should remain traceable.
+Changes should be recorded in the audit history.
+Dependencies:
+Employee records.
+Employee credit records.
+Finance management.
+Approval workflow.
+Audit history.
+User access and permission management.
+Related policies / attachments:
+Employee credit management policy.
+Employee loan and salary advance policy.
+Open decisions:
+None.
+US-003 — Record Employee Credit Repayment Information
+User story:
+As an authorized HR or Finance user, I want to record employee credit repayment information, so that the organization can maintain accurate repayment records and monitor outstanding credit balances.
+Business value:
+Provides visibility into employee credit repayments.
+Supports accurate outstanding balance tracking.
+Improves financial record management.
+Supports reconciliation of employee credit obligations.
+Preconditions:
+An employee credit record should exist.
+The credit record should have an outstanding balance.
+The user should have permission to maintain repayment information.
+Trigger:
+A repayment is received, processed, or confirmed.
+Business rules:
+BR-001: The system should allow authorized users to record employee credit repayments.
+BR-002: Each repayment should be associated with the relevant employee credit record.
+BR-003: The system should capture the repayment amount and repayment date.
+BR-004: The system should update the outstanding balance based on the recorded repayment where applicable.
+BR-005: The system should prevent repayment amounts from exceeding the outstanding balance unless an approved adjustment is recorded.
+BR-006: The system should maintain the history of all recorded repayments.
+BR-007: The system should allow users to record repayment references and remarks.
+BR-008: The system should prevent unauthorized modification or deletion of confirmed repayment records.
+Information required:
+Employee identification information.
+Credit reference number.
+Repayment reference number.
+Repayment amount.
+Repayment date.
+Payment method.
+Outstanding balance before repayment.
+Outstanding balance after repayment.
+Transaction reference.
+Remarks.
+Acceptance criteria:
+AC-001: Given an employee credit record with an outstanding balance, when an authorized user records a repayment, then the system should save the repayment against the correct credit record.
+AC-002: Given a valid repayment amount, when the repayment is recorded, then the system should update the outstanding balance accordingly.
+AC-003: Given a repayment amount greater than the outstanding balance, when the user attempts to record it, then the system should prevent the transaction or require an approved adjustment.
+AC-004: Given a repayment with missing mandatory information, when the user attempts to save it, then the system should identify the missing information.
+AC-005: Given an existing repayment record, when an authorized user views the credit record, then the system should display the repayment history.
+AC-006: Given a user without repayment management permission, when the user attempts to record or modify repayment information, then the system should deny the action.
+AC-007: Given a repayment is recorded, when the operation is completed, then the system should maintain an audit record.
+Edge cases:
+The repayment amount exceeds the outstanding balance.
+The same repayment is entered more than once.
+The repayment date is invalid.
+A repayment is reversed or corrected.
+The employee has multiple credit arrangements.
+A repayment is recorded after the credit has been fully settled.
+Postconditions:
+The repayment information should be associated with the correct credit record.
+The outstanding balance should reflect the recorded repayment.
+Repayment history should be maintained.
+Dependencies:
+Employee records.
+Employee credit records.
+Finance and payment management.
+Payroll management, where applicable.
+Audit history.
+Related policies / attachments:
+Employee credit management policy.
+Financial transaction management policy.
+Employee loan repayment guidelines.
+Open decisions:
+OPEN-001: Should repayment information be recorded manually or integrated with Payroll and Finance? Proposed default: Support both manual recording by authorized users and integration with Payroll and Finance.
+OPEN-002: Should repayment reversals require approval? Proposed default: Yes, follow the organization's financial transaction approval policy.
+US-004 — View Employee Credit Information and Repayment History
+User story:
+As an authorized HR or Finance user, I want to view employee credit information and repayment history, so that I can monitor employee credit obligations and retrieve accurate financial information when required.
+Business value:
+Provides centralized access to employee credit information.
+Supports credit balance monitoring.
+Improves financial reporting and reconciliation.
+Supports HR and Finance decision-making.
+Preconditions:
+The employee should have an existing employee record.
+The employee should have credit information recorded.
+The user should have permission to access employee credit information.
+Trigger:
+An authorized user searches for or accesses an employee's credit information.
+Business rules:
+BR-001: The system should allow authorized users to view employee credit records.
+BR-002: The system should display the original credit amount and current outstanding balance.
+BR-003: The system should display the repayment terms and repayment history.
+BR-004: The system should allow users to view multiple credit records associated with an employee.
+BR-005: The system should allow users to search employee credit records using available search criteria.
+BR-006: The system should restrict access to employee credit information according to user permissions.
+BR-007: The system should display the latest saved and approved credit information.
+Information required:
+Employee identification information.
+Credit reference number.
+Credit type.
+Credit provider.
+Original credit amount.
+Outstanding balance.
+Repayment amount.
+Repayment frequency.
+Repayment history.
+Credit start and end dates.
+Credit status.
+Supporting documents.
+Acceptance criteria:
+AC-001: Given an employee with credit information, when an authorized user accesses the employee's credit record, then the system should display the available credit details.
+AC-002: Given an employee with multiple credit records, when the user accesses the credit information section, then the system should display all associated records.
+AC-003: Given a credit record with repayment history, when the user views the record, then the system should display the repayment transactions and outstanding balance.
+AC-004: Given an employee without credit information, when the user accesses the credit information section, then the system should indicate that no credit information has been recorded.
+AC-005: Given a user without the required permission, when the user attempts to access restricted credit information, then the system should deny access.
+AC-006: Given a credit record has been updated, when the user views the record, then the system should display the latest saved information.
+Edge cases:
+An employee has no credit records.
+An employee has multiple credit arrangements.
+A credit record contains incomplete information.
+A credit record has been fully settled.
+A user attempts to access restricted financial information.
+Postconditions:
+Employee credit information should be available to authorized users.
+Credit and repayment information should remain associated with the employee.
+The information should support future reference and reporting.
+Dependencies:
+Employee records.
+Employee credit records.
+Repayment records.
+User access and permission management.
+Related policies / attachments:
+Employee credit management policy.
+Employee data access policy.
+Financial information management policy.
+Open decisions:
+None.
+US-005 — Update Employee Credit Status
+User story:
+As an authorized HR or Finance user, I want to update an employee's credit status, so that the system accurately reflects the current state of the employee's credit obligations.
+Business value:
+Maintains accurate credit status information.
+Identifies active and settled credit arrangements.
+Supports financial monitoring and reporting.
+Prevents settled credit records from being treated as outstanding obligations.
+Preconditions:
+An employee credit record should exist.
+The user should have permission to update credit status information.
+Trigger:
+The employee's credit arrangement reaches a new status or an authorized user updates its status.
+Business rules:
+BR-001: The system should support credit statuses such as Pending, Active, Suspended, Settled, Cancelled, and Defaulted, as applicable to organizational policy.
+BR-002: The system should allow authorized users to update credit status information.
+BR-003: The system should update the credit status to Settled when the outstanding balance becomes zero following confirmed repayment or approved settlement.
+BR-004: The system should not automatically mark a credit record as Settled when an outstanding balance remains.
+BR-005: The system should require a reason when a credit record is suspended, cancelled, or marked as Defaulted.
+BR-006: The system should maintain the history of credit status changes.
+BR-007: The system should record the user and date of each manual status change.
+Information required:
+Employee identification information.
+Credit reference number.
+Current credit status.
+Updated credit status.
+Outstanding balance.
+Status change reason.
+Effective date.
+Updated by.
+Update date.
+Acceptance criteria:
+AC-001: Given an active credit record, when an authorized user changes its status, then the system should save the updated status.
+AC-002: Given a credit record with a zero outstanding balance following confirmed settlement, when the system processes the record, then it should update the status to Settled.
+AC-003: Given a credit record with an outstanding balance, when a user attempts to mark it as Settled without an approved settlement adjustment, then the system should prevent the operation.
+AC-004: Given a credit record is suspended or cancelled, when the user saves the status change, then the system should require a reason.
+AC-005: Given a user without the required permission, when the user attempts to change credit status, then the system should deny the action.
+AC-006: Given a credit status is changed, when the operation is completed, then the system should maintain the previous and updated status in the audit history.
+Edge cases:
+A credit record is marked as settled while an outstanding balance remains.
+A credit record is cancelled after repayments have started.
+A credit record is suspended and later reactivated.
+A credit status is updated incorrectly.
+Multiple users attempt to change the same credit status.
+Postconditions:
+The credit record should reflect the latest valid status.
+The status change history should be maintained.
+The updated status should be available for reporting.
+Dependencies:
+Employee credit records.
+Repayment management.
+Finance management.
+User access and permission management.
+Audit history.
+Related policies / attachments:
+Employee credit management policy.
+Financial management policy.
+Open decisions:
+OPEN-001: Should the credit statuses be standardized across all credit types? Proposed default: Use a common status list with configurable statuses where necessary.
+US-006 — Delete Employee Credit Information Record
+User story:
+As an authorized HR or Finance user, I want to delete an incorrect or duplicate employee credit record, so that employee credit information remains accurate and reliable.
+Business value:
+Removes incorrect or duplicate credit records.
+Improves the accuracy of employee financial information.
+Supports proper credit record management.
+Maintains traceability of deleted information.
+Preconditions:
+An existing employee credit record should be available.
+The user should have permission to delete credit records.
+Trigger:
+An authorized user identifies an incorrect or duplicate credit record.
+Business rules:
+BR-001: The system should allow authorized users to request deletion of employee credit records.
+BR-002: The system should require confirmation before deleting a credit record.
+BR-003: The system should prevent deletion of credit records with confirmed repayment transactions or financial postings unless the applicable financial correction process has been completed.
+BR-004: The system should maintain an audit record of deleted credit information.
+BR-005: The system should record the user, date, and reason for deletion.
+BR-006: The system should restrict deletion permissions to authorized users.
+BR-007: The system should preserve historical financial information according to the organization's records retention policy.
+Information required:
+Employee identification information.
+Credit reference number.
+Credit record details.
+Deletion reason.
+Deleted by.
+Deletion date.
+Acceptance criteria:
+AC-001: Given an existing credit record, when an authorized user requests deletion, then the system should ask for confirmation.
+AC-002: Given the user confirms deletion and the record has no financial transactions preventing deletion, when the operation is completed, then the system should remove the record from active credit information.
+AC-003: Given a credit record has confirmed repayment transactions or financial postings, when the user attempts to delete it, then the system should prevent deletion and explain the restriction.
+AC-004: Given the user cancels the deletion confirmation, when the operation is cancelled, then the system should retain the original credit record.
+AC-005: Given a user without deletion permission, when the user attempts to delete a credit record, then the system should deny the action.
+AC-006: Given a credit record is deleted, when the operation is completed, then the system should maintain the applicable deletion audit history.
+Edge cases:
+The credit record has existing repayment transactions.
+The credit record has financial postings.
+The selected credit record has already been deleted.
+The user cancels the deletion operation.
+Multiple users attempt to delete the same record.
+Postconditions:
+The eligible credit record should be removed from active employee credit information.
+The deletion activity should remain traceable.
+Historical financial information should be preserved according to organizational policy.
+Dependencies:
+Employee records.
+Employee credit records.
+Finance and repayment transactions.
+User access and permission management.
+Audit history.
+Records management.
+Related policies / attachments:
+Employee credit management policy.
+Financial transaction management policy.
+Records retention policy.
+Open decisions:
+None.

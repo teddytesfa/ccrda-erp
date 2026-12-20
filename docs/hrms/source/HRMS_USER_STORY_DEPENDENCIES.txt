@@ -1,0 +1,50 @@
+HRMS User Story Document Dependencies
+=====================================
+
+Purpose
+-------
+This file is the dependency guide for the HRMS user-story documents. Agents and
+Spec Kit specifications must respect these dependencies when defining feature
+scope, sequencing plans, and generating implementation tasks.
+
+Required sequential path
+------------------------
+1. 1. Organizational Structure Management User Stories.docx
+    must be completed before:
+
+2. 2. Recruitment and Employee Onboarding User Stories Final.docx
+    must be completed before:
+
+3. 6.Employee Training Management User Stories.docx
+
+Additional dependency
+---------------------
+6.Employee Training Management User Stories.docx
+    must be completed before:
+
+11. Employee Training Information User Stories.docx
+
+Parallel-development boundary
+-----------------------------
+After both of the following documents are completed:
+
+- 2. Recruitment and Employee Onboarding User Stories Final.docx
+- 6.Employee Training Management User Stories.docx
+
+all other independent HRMS user-story documents may be developed in parallel.
+
+Dependency summary
+------------------
+1. Organizational Structure Management User Stories.docx
+    -> 2. Recruitment and Employee Onboarding User Stories Final.docx
+    -> 6.Employee Training Management User Stories.docx
+    -> 11. Employee Training Information User Stories.docx
+
+Notes for Spec Kit
+------------------
+- Treat a listed predecessor as a dependency of the feature specification;
+  do not absorb the predecessor's requirements into the dependent feature.
+- Preserve each product-owner document as the authoritative source for its
+  own requirements.
+- A dependent feature may be specified before its predecessor is implemented,
+  but its plan and tasks must explicitly record and respect the dependency.

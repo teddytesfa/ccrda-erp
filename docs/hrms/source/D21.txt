@@ -1,0 +1,313 @@
+US-001 — Add Employee Company ID Record
+User story:
+As an authorized HR user, I want to register a physical company ID card for an employee, so that the organization can maintain accurate employee identification information.
+Business value:
+Maintains employee company identification records in a centralized location.
+Supports employee identification within the organization.
+Improves employee record management and accountability.
+Preconditions:
+The employee should have an existing employee record.
+The HR user should have permission to create employee company ID records.
+Trigger:
+An employee is issued a new physical company ID card.
+Business rules:
+BR-001: Each company ID card should be linked to an existing employee record.
+BR-002: A company ID number should be unique within the organization.
+BR-003: An employee should not have duplicate active company ID cards.
+BR-004: The company ID issue date should not be later than the current date.
+BR-005: The system should allow authorized HR users to record the ID status.
+BR-006: The system should maintain the date and user responsible for creating the record.
+BR-007: The company ID should represent a physical identification card issued by the organization.
+Information required:
+Employee
+Company ID number
+ID type or category, if applicable
+Issue date
+Expiry date, if applicable
+ID status
+Remarks
+Scanned copy or photograph of the physical ID card, if applicable
+Acceptance criteria:
+AC-001: Given an existing employee record, when an authorized HR user registers a company ID with valid information, then the system should save the company ID record against the employee.
+AC-002: Given a company ID number that already exists, when an HR user attempts to register the same number, then the system should prevent duplication and display a validation message.
+AC-003: Given an invalid issue date, when an HR user submits the record, then the system should display an appropriate validation message.
+AC-004: Given a valid company ID record, when the record is saved, then the system should make it available in the employee's identification records.
+AC-005: Given a user without the required permission, when the user attempts to create a company ID record, then the system should deny the action.
+Edge cases:
+The employee already has an active company ID.
+The company ID number is already assigned to another employee.
+The issue date is missing or invalid.
+The employee record is inactive or does not exist.
+Postconditions:
+The company ID record should be saved and linked to the employee.
+The employee's identification history should be updated.
+Dependencies:
+Employee Information Management
+User Roles and Permissions
+Related policies / attachments:
+Organization's employee identification policy
+Company ID issuance guidelines
+Open decisions:
+Confirm whether employees can have more than one active company ID for different purposes.
+US-002 — Update Employee Company ID Information
+User story:
+As an authorized HR user, I want to update an employee's company ID information, so that the employee's identification records remain accurate and up to date.
+Business value:
+Keeps employee identification information accurate.
+Supports correction of errors and updates to ID details.
+Maintains reliable employee records.
+Preconditions:
+The employee should have an existing company ID record.
+The HR user should have permission to update company ID information.
+Trigger:
+An employee's company ID information changes or an error is identified.
+Business rules:
+BR-001: Only authorized users should update company ID records.
+BR-002: The system should validate changes to the company ID number against existing records.
+BR-003: The system should maintain an audit history of changes.
+BR-004: Changes to the employee linked to a company ID should be restricted to authorized users.
+BR-005: The system should retain the previous information in the record history.
+BR-006: Changes to an issued physical ID card should be reflected accurately in the employee's company ID record.
+Information required:
+Employee
+Existing company ID record
+Updated company ID number, if applicable
+Updated ID type, if applicable
+Updated issue date, if applicable
+Updated expiry date, if applicable
+Updated status, if applicable
+Reason for change
+Supporting attachment, if applicable
+Acceptance criteria:
+AC-001: Given an existing company ID record, when an authorized HR user updates its information with valid details, then the system should save the changes.
+AC-002: Given an updated company ID number that is already assigned to another employee, when the HR user saves the changes, then the system should prevent duplication.
+AC-003: Given an updated company ID record, when the changes are saved, then the system should maintain the previous information in the audit history.
+AC-004: Given a user without update permission, when the user attempts to modify a company ID record, then the system should deny the action.
+Edge cases:
+The company ID record no longer exists.
+The updated ID number is already assigned to another employee.
+The user submits incomplete or invalid information.
+The employee record is inactive.
+Postconditions:
+The company ID record should reflect the updated information.
+The system should preserve the change history.
+Dependencies:
+Employee Information Management
+User Roles and Permissions
+Audit Trail
+Related policies / attachments:
+Organization's employee identification policy
+Open decisions:
+Confirm which company ID information can be updated after issuance and whether certain changes require additional approval.
+US-003 — Record Company ID Replacement
+User story:
+As an authorized HR user, I want to record the replacement of an employee's physical company ID card, so that the organization can track replaced IDs and maintain the employee's identification history.
+Business value:
+Maintains a clear history of company ID replacements.
+Prevents the continued use of replaced or invalid ID cards.
+Supports accountability for issued company ID cards.
+Preconditions:
+The employee should have an existing company ID record.
+The HR user should have permission to record ID replacements.
+Trigger:
+An employee requests a replacement due to loss, damage, expiry, or a change in identification details.
+Business rules:
+BR-001: A replacement company ID should be linked to the same employee as the previous ID unless an authorized correction is required.
+BR-002: The replacement ID number should be unique within the organization.
+BR-003: The previous company ID should be marked as replaced or inactive when the replacement is issued.
+BR-004: The system should maintain the relationship between the previous and replacement IDs.
+BR-005: The system should record the replacement date and reason.
+BR-006: A replaced ID should not be treated as an active company ID.
+BR-007: The replacement record should represent the newly issued physical company ID card.
+Information required:
+Employee
+Previous company ID number
+New company ID number
+Replacement date
+Reason for replacement
+Previous ID status
+New ID issue date
+Supporting document, if applicable
+Remarks
+Acceptance criteria:
+AC-001: Given an employee with an existing company ID, when an authorized HR user records a replacement with valid information, then the system should create a new company ID record linked to the employee.
+AC-002: Given a replacement ID number that already exists, when the HR user submits the replacement, then the system should prevent duplication.
+AC-003: Given a successfully recorded replacement, when the replacement is saved, then the system should update the previous ID status to replaced or inactive.
+AC-004: Given a replacement record, when the employee's company ID history is viewed, then the system should display both the previous and replacement ID records.
+AC-005: Given a user without the required permission, when the user attempts to record a replacement, then the system should deny the action.
+Edge cases:
+The previous company ID record cannot be found.
+The replacement ID number is already assigned.
+The replacement date is earlier than the original issue date.
+A replacement is initiated while another replacement request is pending.
+Postconditions:
+The replacement company ID should be recorded.
+The previous ID should no longer be active.
+The employee's company ID history should be updated.
+Dependencies:
+Employee Information Management
+User Roles and Permissions
+Audit Trail
+Related policies / attachments:
+Company ID replacement policy
+Company ID issuance guidelines
+Open decisions:
+Confirm whether employees should return the previous physical ID when receiving a replacement.
+US-004 — Update Employee Company ID Status
+User story:
+As an authorized HR user, I want to update an employee's company ID status, so that the organization can identify whether an ID is active, inactive, lost, damaged, expired, or replaced.
+Business value:
+Supports effective control of company ID usage.
+Helps prevent the use of invalid or unauthorized IDs.
+Maintains accurate identification records.
+Preconditions:
+The employee should have an existing company ID record.
+The HR user should have permission to update the ID status.
+Trigger:
+The company ID is lost, damaged, expired, replaced, or deactivated.
+Business rules:
+BR-001: The system should support the organization's approved company ID statuses.
+BR-002: Only authorized HR users should change the company ID status.
+BR-003: The system should record the date and reason for every status change.
+BR-004: A replaced or deactivated ID should not be treated as active.
+BR-005: The system should maintain the history of all status changes.
+BR-006: The physical ID card should be considered invalid for identification purposes when its status is lost, damaged, expired, replaced, or deactivated.
+Information required:
+Employee
+Company ID number
+Current status
+New status
+Effective date
+Reason for status change
+Remarks
+Supporting attachment, if applicable
+Acceptance criteria:
+AC-001: Given an existing company ID record, when an authorized HR user changes its status using an approved status, then the system should save the new status.
+AC-002: Given a status change, when the change is saved, then the system should record the effective date and reason.
+AC-003: Given a replaced or deactivated company ID, when the employee's identification record is viewed, then the system should clearly display its current status.
+AC-004: Given an unauthorized user, when the user attempts to change the ID status, then the system should deny the action.
+Edge cases:
+The user selects an unsupported status.
+The status change date is invalid.
+The ID is already marked as replaced or deactivated.
+The user attempts to reactivate an ID that should no longer be used.
+Postconditions:
+The company ID record should reflect the updated status.
+The status change history should be maintained.
+Dependencies:
+Employee Information Management
+User Roles and Permissions
+Audit Trail
+Related policies / attachments:
+Company ID management policy
+Open decisions:
+Confirm the final list of company ID statuses and whether reactivation of an inactive ID should be allowed.
+US-005 — View Employee Company ID Information and History
+User story:
+As an authorized HR user, I want to view an employee's company ID information and history, so that I can verify current identification details and review previous ID records.
+Business value:
+Provides quick access to employee identification information.
+Supports employee verification and HR administration.
+Improves transparency and record traceability.
+Preconditions:
+The employee should have an existing employee record.
+The user should have permission to view employee identification information.
+Trigger:
+An HR user needs to review or verify an employee's company ID information.
+Business rules:
+BR-001: The system should display company ID records linked to the selected employee.
+BR-002: The system should clearly distinguish active IDs from inactive, expired, lost, damaged, or replaced IDs.
+BR-003: The system should display the issue date, expiry date where applicable, and current status.
+BR-004: The system should provide access to the employee's company ID history.
+BR-005: Access to company ID information should be restricted according to user permissions.
+BR-006: The system should allow authorized users to view the available physical ID card attachment, if one has been recorded.
+Information required:
+Employee identification details
+Company ID number
+ID type or category
+Issue date
+Expiry date, if applicable
+Current status
+Physical ID card image or scanned copy, if available
+Replacement history
+Status change history
+Supporting attachments, if applicable
+Acceptance criteria:
+AC-001: Given an employee with a company ID record, when an authorized HR user opens the employee's identification information, then the system should display the available company ID details.
+AC-002: Given an employee with multiple historical IDs, when the user views the ID history, then the system should display the previous and current ID records.
+AC-003: Given an employee with no company ID record, when the user views the identification section, then the system should indicate that no company ID has been recorded.
+AC-004: Given a user without viewing permission, when the user attempts to access company ID information, then the system should deny access.
+AC-005: Given a physical ID card image or scanned copy has been attached, when an authorized HR user views the relevant record, then the system should allow the user to view the attachment.
+Edge cases:
+The employee has no company ID record.
+The employee has multiple previous company IDs.
+A company ID record has incomplete information.
+The user attempts to access another employee's record without permission.
+The physical ID card attachment is unavailable or cannot be opened.
+Postconditions:
+The requested company ID information should be displayed to authorized users.
+No employee identification information should be changed by viewing the record.
+Dependencies:
+Employee Information Management
+User Roles and Permissions
+Related policies / attachments:
+Employee information access policy
+Open decisions:
+Confirm whether employees should be allowed to view their own company ID information through an employee self-service portal.
+US-006 — Maintain Employee Company ID History
+User story:
+As an authorized HR user, I want the system to maintain the history of employee company IDs, so that the organization can preserve a reliable record of IDs issued, replaced, and deactivated.
+Business value:
+Supports audit and accountability.
+Preserves employee identification history.
+Prevents the loss of important historical information.
+Preconditions:
+The employee should have one or more company ID records.
+The HR user should have permission to access company ID history.
+Trigger:
+A company ID is issued, updated, replaced, or its status is changed.
+Business rules:
+BR-001: The system should maintain a historical record of company ID issuance and changes.
+BR-002: The system should preserve previous ID information when an ID is replaced or deactivated.
+BR-003: Historical company ID records should not be permanently deleted through ordinary record maintenance.
+BR-004: Access to historical company ID information should be restricted to authorized users.
+BR-005: The system should record the user and date associated with relevant changes.
+BR-006: Historical records should be retained according to the organization's approved records retention policy.
+BR-007: The system should preserve the history of physical company ID cards issued to each employee.
+Information required:
+Employee
+Company ID number
+ID type
+Issue date
+Expiry date, if applicable
+Previous and current status
+Replacement date, if applicable
+Reason for change
+Change date
+User responsible for the change
+Physical ID card attachment, if available
+Acceptance criteria:
+AC-001: Given a company ID is issued or updated, when the record is saved, then the system should maintain the relevant historical information.
+AC-002: Given a company ID is replaced, when the employee's history is viewed, then the system should preserve and display the previous ID record.
+AC-003: Given a company ID status is changed, when the history is viewed, then the system should display the previous status, new status, effective date, and reason.
+AC-004: Given an authorized HR user views the employee's company ID history, when the history is opened, then the system should display the available historical records.
+AC-005: Given a user without the required permission, when the user attempts to access historical company ID information, then the system should deny access.
+AC-006: Given an employee has been issued multiple physical company ID cards over time, when the history is viewed, then the system should preserve the details of each issued card.
+Edge cases:
+Historical records contain incomplete information.
+A company ID record was created incorrectly and requires correction.
+A user attempts to delete a historical record.
+An employee has multiple replacement records.
+Postconditions:
+Employee company ID history should be maintained.
+Historical information should remain available to authorized users according to the organization's records retention policy.
+Dependencies:
+Employee Information Management
+User Roles and Permissions
+Audit Trail
+Records Retention Policy
+Related policies / attachments:
+Company ID management policy
+Organization's records retention policy
+Open decisions:
+Confirm the exact retention period for historical company ID records and whether it starts from the ID issue date, expiry date, replacement date, or employee separation date.

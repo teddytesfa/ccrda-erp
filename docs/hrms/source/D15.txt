@@ -1,0 +1,485 @@
+Employee License Record – User Stories
+US-001 — Add Employee License Record
+User story:
+As an authorized HR user, I want to add license and certification information to an employee's record, so that the organization can maintain accurate records of employees' professional qualifications, licenses, and certifications.
+Business value:
+Maintains employee license and certification information in a centralized location.
+Supports verification of employees' professional qualifications.
+Helps the organization monitor license validity and compliance requirements.
+Supports employee assignment and workforce planning based on professional qualifications.
+Preconditions:
+The employee should have an existing Employee Record.
+The user should have permission to add Employee License Records.
+Trigger:
+The HR user opens an employee's profile, navigates to the License Information section, and selects Add License.
+Business rules:
+BR-001: Each license record should be linked to an existing Employee Record.
+BR-002: The system should automatically retrieve the employee's information from the Employee Record. The HR user should not need to re-enter employee information.
+BR-003: One employee should be allowed to have multiple license and certification records.
+BR-004: License records should be allowed for both active and inactive employees.
+BR-005: The license type should be selected from the available options, such as Professional License, Driving License, Technical Certification, Occupational License, and Other.
+BR-006: The system should allow the HR user to record the issuing authority.
+BR-007: The system should allow the HR user to record the license or certificate number.
+BR-008: The system should allow the HR user to record the issue date and expiry date, where applicable.
+BR-009: The system should support licenses and certifications that do not have an expiry date.
+BR-010: Supporting documents, such as scanned licenses or certificates, should be optional.
+BR-011: Only authorized users should be allowed to access and maintain employee license information.
+BR-012: The system should validate that the expiry date is not earlier than the issue date, where both dates are provided.
+Information required:
+Employee information retrieved from the existing Employee Record.
+License or certification name.
+License type.
+License or certificate number.
+Issuing authority or institution.
+Issue date.
+Expiry date, where applicable.
+License status, where applicable.
+Country or region of issuance, where applicable.
+License description or specialization, where applicable.
+Remarks.
+Supporting documents, where applicable.
+Acceptance criteria:
+AC-001 — Add license successfully
+Given an authorized HR user is viewing an existing Employee Record,
+When the user enters the required license information and saves the record,
+Then the system should save the license record under the selected employee.
+AC-002 — Retrieve employee information
+Given the HR user opens the Add License function from an employee's profile,
+When the form is opened,
+Then the system should automatically retrieve and display the employee's existing information.
+AC-003 — Allow multiple license records
+Given an employee already has one or more license records,
+When the HR user adds another license,
+Then the system should allow multiple license records under the same employee.
+AC-004 — Select license type
+Given the HR user is adding a license record,
+When the user selects the license type,
+Then the system should provide the available approved license types.
+AC-005 — Record issue authority
+Given the HR user is adding a license record,
+When the user enters the issuing authority,
+Then the system should save the issuing authority with the license record.
+AC-006 — Record issue and expiry dates
+Given the HR user is adding a license record,
+When the user enters the issue and expiry dates,
+Then the system should save the dates provided.
+AC-007 — Support licenses without expiry dates
+Given a license or certification does not have an expiry date,
+When the HR user saves the license record,
+Then the system should allow the expiry date to remain empty.
+AC-008 — Validate required information
+Given the HR user is adding a license record,
+When required information is missing,
+Then the system should display appropriate validation messages and should not save the incomplete record.
+AC-009 — Validate date information
+Given the HR user enters an issue date and expiry date,
+When the expiry date is earlier than the issue date,
+Then the system should display an appropriate validation message and should not save the invalid record.
+AC-010 — Support active and inactive employees
+Given an employee has an existing Employee Record,
+When an authorized HR user adds a license record,
+Then the system should allow the record to be added regardless of whether the employee is active or inactive.
+AC-011 — Restrict unauthorized access
+Given a user does not have permission to add license records,
+When the user attempts to add a license,
+Then the system should prevent the action.
+AC-012 — Record audit information
+Given an authorized HR user successfully adds a license record,
+When the record is saved,
+Then the system should maintain an audit record of the creation activity, including the responsible user and date of the action.
+Edge cases:
+The selected employee does not have an existing Employee Record.
+The license does not have an expiry date.
+The license or certificate number is unavailable.
+The user attempts to save without completing required information.
+The expiry date is earlier than the issue date.
+The employee is inactive.
+The user attempts to add potentially duplicate license information.
+A supporting document is unavailable.
+Postconditions:
+The license record should be saved and linked to the selected Employee Record.
+The newly added license should appear in the employee's License Information section.
+The creation activity should be available in the audit history.
+Dependencies:
+Employee Management.
+Employee Record.
+User Roles and Permissions.
+Document Management.
+Audit Trail.
+Related policies / attachments:
+Employee Information Management Policy, if available.
+Employee Qualification and Certification Policy, if available.
+Open decisions:
+OPEN-001: Should the system automatically notify HR or employees when a license is approaching its expiry date?
+Proposed default: Allow configurable expiry reminders based on organizational requirements.
+OPEN-002: Should the system maintain a predefined list of license types?
+Proposed default: Maintain configurable license types that authorized users can select when adding a record.
+US-002 — View Employee License Records
+User story:
+As an authorized HR user, I want to view an employee's license and certification records, so that I can access and verify the employee's professional license information when required.
+Business value:
+Provides quick access to employee license information.
+Supports verification of professional qualifications.
+Helps HR monitor license validity.
+Improves employee information management.
+Preconditions:
+The employee should have an existing Employee Record.
+License records should have been added.
+The user should have permission to view license information.
+Trigger:
+The HR user opens an employee's profile and navigates to the License Information section.
+Business rules:
+BR-001: The system should display all license records linked to the selected employee.
+BR-002: The system should display the employee's information together with the related license records.
+BR-003: The system should display the license name, type, license number, issuing authority, issue date, and expiry date, where available.
+BR-004: The system should clearly indicate the validity status of each license, where applicable.
+BR-005: The system should allow authorized users to view available supporting documents.
+BR-006: License information should only be accessible to authorized users.
+BR-007: The system should distinguish between valid, expired, and licenses without an expiry date, where applicable.
+Information required:
+Employee information retrieved from the existing Employee Record.
+License or certification name.
+License type.
+License or certificate number.
+Issuing authority or institution.
+Issue date.
+Expiry date, where applicable.
+License status.
+Country or region of issuance, where applicable.
+License description or specialization.
+Remarks.
+Supporting documents, where available.
+Acceptance criteria:
+AC-001 — View license records
+Given an employee has one or more license records,
+When an authorized HR user opens the License Information section,
+Then the system should display all license records linked to that employee.
+AC-002 — View license details
+Given license records are displayed,
+When the HR user selects a license record,
+Then the system should display the available details of the selected license.
+AC-003 — Display license validity
+Given a license has an expiry date,
+When the HR user views the license records,
+Then the system should indicate whether the license is valid or expired based on the expiry date.
+AC-004 — Identify licenses without expiry dates
+Given a license does not have an expiry date,
+When the HR user views the license record,
+Then the system should indicate that no expiry date is specified rather than classifying the license as expired.
+AC-005 — View supporting documents
+Given a license record has supporting documents,
+When the HR user opens the record,
+Then the system should allow the user to view the available documents.
+AC-006 — No license records available
+Given an employee does not have any license records,
+When the HR user opens the License Information section,
+Then the system should display an appropriate message indicating that no license records are available.
+AC-007 — Restrict unauthorized access
+Given a user does not have permission to view license information,
+When the user attempts to access the records,
+Then the system should prevent unauthorized access.
+AC-008 — Record access audit
+Given an authorized user accesses license information,
+When the access activity is subject to audit requirements,
+Then the system should maintain the relevant access audit information.
+Edge cases:
+The employee has no license records.
+A license record contains incomplete optional information.
+The license has expired.
+The license does not have an expiry date.
+A supporting document is unavailable.
+The user attempts to access information without the required permission.
+Postconditions:
+The authorized user should be able to view the available license information.
+Viewing the records should not change the saved information.
+Dependencies:
+Employee Management.
+Employee Record.
+User Roles and Permissions.
+Document Management.
+Audit Trail.
+Related policies / attachments:
+Employee Data Confidentiality Policy, if available.
+Employee Qualification and Certification Policy, if available.
+Open decisions:
+None.
+US-003 — Update Employee License Record
+User story:
+As an authorized HR user, I want to update an employee's license information, so that the system maintains accurate and up-to-date professional license and certification records.
+Business value:
+Keeps employee license information accurate.
+Allows HR to update renewed or corrected license information.
+Supports monitoring of license validity.
+Maintains reliable employee qualification records.
+Preconditions:
+The employee should have an existing Employee Record.
+The license record should already exist.
+The user should have permission to update license information.
+Trigger:
+The HR user opens an existing license record and selects Edit.
+Business rules:
+BR-001: Only authorized users should be allowed to update license records.
+BR-002: The license record should remain linked to its original Employee Record.
+BR-003: The system should automatically display the existing employee and license information.
+BR-004: The HR user should be allowed to update the available license information.
+BR-005: Updates should be allowed for both active and inactive employees.
+BR-006: The system should update the existing license record rather than create a duplicate record.
+BR-007: The system should validate the issue and expiry dates where applicable.
+BR-008: The system should maintain an audit history of changes.
+BR-009: The HR user should be able to update the supporting documents associated with the license record.
+Information required:
+Existing employee information.
+License or certification name.
+License type.
+License or certificate number.
+Issuing authority or institution.
+Issue date.
+Expiry date, where applicable.
+License status, where applicable.
+Country or region of issuance.
+License description or specialization.
+Remarks.
+Supporting documents.
+Acceptance criteria:
+AC-001 — Update license information
+Given an existing license record,
+When an authorized HR user edits and saves the information,
+Then the system should update the existing license record.
+AC-002 — Display existing information
+Given the HR user opens an existing license record for editing,
+When the record is opened,
+Then the system should display the previously saved information.
+AC-003 — Update license details
+Given an existing license record,
+When the HR user changes the license information,
+Then the system should save the updated information.
+AC-004 — Update license validity dates
+Given an existing license record,
+When the HR user updates the issue date or expiry date,
+Then the system should save the updated dates after validating them.
+AC-005 — Validate date information
+Given the HR user updates a license record,
+When the expiry date is earlier than the issue date,
+Then the system should display an appropriate validation message and should not save the invalid information.
+AC-006 — Preserve employee relationship
+Given the HR user updates a license record,
+When the changes are saved,
+Then the system should retain the link to the original Employee Record.
+AC-007 — Support active and inactive employees
+Given an employee has an existing license record,
+When an authorized HR user updates the record,
+Then the system should allow the update regardless of the employee's active or inactive status.
+AC-008 — Restrict unauthorized updates
+Given a user does not have permission to update license information,
+When the user attempts to edit a license record,
+Then the system should prevent the update.
+AC-009 — Maintain audit history
+Given an authorized HR user updates a license record,
+When the changes are saved,
+Then the system should maintain the update history, including the responsible user, date, and relevant changes.
+Edge cases:
+The selected license record no longer exists.
+The user attempts to save without completing required information.
+The expiry date is earlier than the issue date.
+The employee's status changes while the license record is being updated.
+The user attempts to update a record without permission.
+The license has been renewed and the previous expiry date needs to be replaced.
+Postconditions:
+The existing license record should be updated successfully.
+The updated information should be displayed in the employee's License Information section.
+The update activity should be available in the audit history.
+Dependencies:
+Employee Management.
+Employee Record.
+User Roles and Permissions.
+Document Management.
+Audit Trail.
+Related policies / attachments:
+Employee Data Confidentiality Policy, if available.
+Employee Qualification and Certification Policy, if available.
+Open decisions:
+OPEN-001: Should the system retain previous license details when a license is renewed?
+Proposed default: Maintain the previous license information in the audit history while updating the existing license record with the renewed information.
+US-004 — Delete Employee License Record
+User story:
+As an authorized HR user, I want to delete an employee's license record when it is no longer required or was added incorrectly, so that the system maintains accurate employee license information.
+Business value:
+Removes incorrect or unnecessary license records.
+Helps maintain accurate employee information.
+Prevents outdated or incorrect license information from being used.
+Preconditions:
+The employee should have an existing Employee Record.
+The license record should already exist.
+The user should have permission to delete license records.
+Trigger:
+The HR user opens an existing license record and selects Delete.
+Business rules:
+BR-001: Only authorized users should be allowed to delete license records.
+BR-002: The system should request confirmation before deleting a record.
+BR-003: The system should ensure that the selected license record belongs to the employee under whose profile it is being accessed.
+BR-004: Deleting a license record should not affect the employee's main Employee Record or other license records.
+BR-005: The system should maintain an audit record of the deletion activity.
+BR-006: The deletion should follow the organization's approved record-retention policy.
+Information required:
+Employee information.
+License or certification name.
+License or certificate number.
+License type.
+Reason for deletion, where required by the organization's policy.
+Acceptance criteria:
+AC-001 — Delete license record
+Given an existing license record,
+When an authorized HR user selects Delete and confirms the action,
+Then the system should delete the selected license record according to the approved deletion policy.
+AC-002 — Request deletion confirmation
+Given the HR user selects Delete,
+When the delete action is initiated,
+Then the system should request confirmation before proceeding.
+AC-003 — Cancel deletion
+Given the HR user selects Delete,
+When the user cancels the confirmation,
+Then the system should retain the license record without making changes.
+AC-004 — Verify record ownership
+Given the HR user attempts to delete a license record,
+When the selected record does not belong to the selected employee,
+Then the system should prevent the deletion.
+AC-005 — Restrict unauthorized deletion
+Given a user does not have permission to delete license records,
+When the user attempts to delete a record,
+Then the system should prevent the action.
+AC-006 — Maintain deletion audit
+Given the HR user confirms deletion,
+When the deletion is completed,
+Then the system should maintain the deletion activity, including the responsible user and date.
+AC-007 — Protect other employee records
+Given an employee has multiple license records,
+When the HR user deletes one license record,
+Then the system should not affect the employee's other license records or the main Employee Record.
+Edge cases:
+The license record has already been deleted.
+The user cancels the deletion.
+The user attempts to delete a record belonging to another employee.
+The user does not have deletion permission.
+The record is subject to a retention requirement.
+Postconditions:
+The selected license record should be deleted or otherwise handled according to the approved deletion policy.
+Other license records and the employee's main record should remain unchanged.
+The deletion activity should be available in the audit history.
+Dependencies:
+Employee Management.
+Employee Record.
+User Roles and Permissions.
+Audit Trail.
+Records Retention Policy.
+Related policies / attachments:
+Employee Data Retention Policy, if available.
+Employee Data Confidentiality Policy, if available.
+Open decisions:
+OPEN-001: Should deleted license records be permanently removed or retained for audit purposes?
+Proposed default: Retain deleted records in accordance with the organization's records-retention policy, with access restricted to authorized users.
+US-005 — Search, Filter, and Export Employee License Records
+User story:
+As an authorized HR user, I want to search, filter, and export employee license records, so that I can easily find and generate reports on the required license and certification information.
+Business value:
+Improves access to employee license information.
+Reduces time spent searching for records.
+Supports HR reporting and compliance monitoring.
+Allows authorized users to identify valid and expired licenses.
+Allows authorized users to export filtered records for further review.
+Preconditions:
+Employee License Records should exist.
+The user should have permission to view and search license information.
+The user should have permission to export records where applicable.
+Trigger:
+The HR user opens the Employee License Records list and enters search criteria or applies filters.
+Business rules:
+BR-001: The system should allow users to search license records using available search criteria.
+BR-002: The system should allow filtering by relevant employee and license information.
+BR-003: The system should display records matching the applied search criteria and filters.
+BR-004: The system should allow users to clear applied search criteria and filters.
+BR-005: Authorized users should be able to export filtered Employee License Records to Excel or PDF.
+BR-006: Exported information should respect user access permissions and the applied search and filter criteria.
+BR-007: The export should contain only records included in the filtered search results.
+BR-008: The system should support filtering by license validity status, including valid, expired, and no expiry date, where applicable.
+Information required:
+Employee ID.
+Employee name.
+Department.
+Position.
+License or certification name.
+License type.
+License or certificate number.
+Issuing authority.
+Issue date.
+Expiry date.
+License validity status.
+Available license information required for the export.
+Acceptance criteria:
+AC-001 — Search license records
+Given Employee License Records exist,
+When an authorized HR user enters a search value,
+Then the system should display records matching the search criteria.
+AC-002 — Filter license records
+Given license records are available,
+When the HR user applies one or more filters,
+Then the system should display records matching the selected filters.
+AC-003 — Combined search and filter
+Given the HR user enters search criteria and applies filters,
+When the search is performed,
+Then the system should display records matching both the search criteria and the applied filters.
+AC-004 — Filter by license validity
+Given employee license records have different validity statuses,
+When the HR user filters by validity status,
+Then the system should display records matching the selected status.
+AC-005 — Clear search and filters
+Given the HR user has applied search criteria or filters,
+When the user selects Clear or Reset,
+Then the system should remove the applied criteria and display the available records.
+AC-006 — No matching records
+Given the HR user enters search criteria that do not match any records,
+When the search is performed,
+Then the system should display an appropriate message indicating that no matching records were found.
+AC-007 — Export to Excel
+Given the HR user has searched or filtered Employee License Records,
+When an authorized user selects Export to Excel,
+Then the system should generate an Excel file containing records matching the applied search and filter criteria.
+AC-008 — Export to PDF
+Given the HR user has searched or filtered Employee License Records,
+When an authorized user selects Export to PDF,
+Then the system should generate a PDF file containing records matching the applied search and filter criteria.
+AC-009 — Validate export permission
+Given a user does not have permission to export Employee License Records,
+When the user attempts to export the records,
+Then the system should prevent the export action.
+AC-010 — Export data consistency
+Given the HR user exports filtered records,
+When the Excel or PDF file is generated,
+Then the exported information should correspond to the filtered search results and respect the user's access permissions.
+AC-011 — Maintain export audit
+Given an authorized user exports Employee License Records,
+When the export is completed,
+Then the system should maintain the relevant export activity, including the responsible user and date.
+Edge cases:
+No license records are available.
+Search criteria return no matching records.
+Multiple filters return no results.
+The user attempts to export without the required permission.
+The export contains a large number of records.
+The export request fails.
+Some license records do not have expiry dates.
+Postconditions:
+The system should display records matching the search and filter criteria.
+The system should generate an Excel or PDF file when an authorized user requests an export.
+Export activity should be available in the audit history.
+Dependencies:
+Employee Management.
+Employee Record.
+User Roles and Permissions.
+Reporting and Export Management.
+Audit Trail.
+Related policies / attachments:
+Employee Data Confidentiality Policy, if available.
+Employee Qualification and Certification Policy, if available.
+HR Reporting Policy, if available.
+Open decisions:
+None.

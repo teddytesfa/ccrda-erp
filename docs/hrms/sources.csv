@@ -1,0 +1,24 @@
+iteration,doc,path,stories,lines,original,modified,drive_url,sha256
+0,D00,source/HRMS_USER_STORY_DEPENDENCIES.txt,0,51,HRMS_USER_STORY_DEPENDENCIES.txt,2026-12-17T13:40:58.588Z,,e1e6372101f57c49c9a99d7a893963bd519185364e477a9ced00cefdab984849
+1,D01,source/D01.txt,32,1934,1. Organizational Structure Management User Stories.docx,2026-12-14T16:41:03.055Z,,7f981695b6c659712c5d3a6ba84bf2f6bc2056e61130a977efe6ad8136cd0c2d
+1,D02,source/D02.txt,17,1094,2. Recruitment and Employee Onboarding User Stories Final.docx,2026-12-14T13:23:01.694Z,,357b7d5afa8795551ebc7de2377dd29e1f9ee9ea50ec71d99f7ac58aeacae6c9
+2,D06,source/D06.txt,12,714,6.Employee Training Management User Stories.docx,2026-12-14T13:23:01.610Z,,7f7d219c4e26dc89713c78196592422a4d8225c174bb8977325df5ede6f90378
+2,D11,source/D11.txt,6,320,11. Employee Training Information User Stories.docx,2026-12-14T13:22:56.580Z,,086612f22cba20d88ff971d8c9c3572b1d59b2668d34ddce81b0d51d20a5b790
+2,D12,source/D12.txt,1,86,12.Employee Education Record.docx,2026-12-14T13:22:56.414Z,,fc0e484ac18d66194aa248c886bafabe13a667b906afcfbd357d87a5afdd6d6a
+2,D13,source/D13.txt,0,5,13.Employee Experience user stories.docx,2026-12-14T13:22:56.362Z,,bdb0c1fbf37fd1a4e5eb72ce6d5a973089df5dc719309e6c06b2af262f2f9465
+2,D14,source/D14.txt,5,437,14. Employee Relative RecordUser Stories.docx,2026-12-14T13:22:56.363Z,,3acb32aec0fea5723ee3c61b57c595f41793554fc232d7c889b25af6d2c105f3
+2,D15,source/D15.txt,5,485,15.Employee License User Stories.docx,2026-12-14T13:22:56.387Z,,a34b34247627b69090560a30b582b1c0910649e0afe79b8d60e041568c8d0391
+2,D16,source/D16.txt,5,178,16.Employee Emergency Contact User Stories.docx,2026-12-14T13:22:56.490Z,,4557bda57cbc750769f79c93ceb220a817a2f0f88e421c8605dcfdbac2817164
+2,D19,source/D19.txt,5,274,19.Employee Language User Stories.docx,2026-12-14T13:22:56.214Z,,e4ebec6d44b6fce22ce027bc75e60b65e9d9594cf873f68a44a9142017c73924
+2,D21,source/D21.txt,6,313,21.Employee Company ID User Stories.docx,2026-12-14T13:22:56.401Z,,cfea81cdeeb2a21eb3b68021db5241a90ff07019ed1a4b220663f303b5798068
+3,D04,source/D04.txt,12,645,4.Employee Transfer Management User Stories.docx,2026-12-14T13:23:01.666Z,,833ea3e32c620bc04ee3ef7c1825b01126001434c5e626d00fb7353ad6858043
+3,D05,source/D05.txt,5,293,5.Employee Promotion Management User Stories.docx,2026-12-14T13:23:01.610Z,,5582d976ac7f81944de9e348af49581f6fdde229eb0ef4cf88c4241603bac025
+3,D09,source/D09.txt,14,1020,9. Employee Leave Management User Stories.docx,2026-12-14T13:23:01.820Z,,86c728b9d6b9ef2fdd5960f2e2f7a1e6170ac90dd570977a18b3fcb97c7f135f
+3,D18,source/D18.txt,7,440,18.Delegation User Stories.docx,2026-12-14T13:22:56.492Z,,6f7ff6c915deaf218b8a56a76368f5b279b49213693781ef3ecf048e2770f985
+4,D07,source/D07.txt,14,915,7.Employee Perfomrace Management User Stories.docx,2026-12-14T13:23:01.634Z,,c0cb0a86f6e53eb1173521c1efdb82c18fa80454c6f0a0c914957d6d0ea05be5
+4,D08,source/D08.txt,9,583,8.Emloyee Guarantee Managment User Stories.docx,2026-12-14T13:23:01.615Z,,b1755a93c9afc0429041e1f02e970d152fee798159d97758150b1a95a1375edf
+4,D17,source/D17.txt,8,216,17.Disciplinary Action User Stories.docx,2026-12-14T13:22:56.217Z,,cc8eb061aa8a8365346dd7c4e18a410116fd1afcde5aab899780c35da0b7e19c
+4,D23,source/D23.txt,9,516,23.Employee Contract Renewal User Stories.docx,2026-12-14T13:22:56.356Z,,167943e86216619739eb6022e4f34fc5b22bb92367086d6257c6e50ecd6474ab
+5,D10,source/D10.txt,10,530,10.Emloyee Provident Fund Managment User Stories.docx,2026-12-14T13:22:56.334Z,,ad11e73d4d6d15335310bae322cf2f46f8997355093b78084c14abf171b70b13
+5,D20,source/D20.txt,6,382,20.Employee Credit User Stories.docx,2026-12-14T13:22:56.450Z,,1fccfc649b88f7f8d21847e8ad9e339eff9f66522490c79130ef2f6a4ebb7ffb
+5,D24,source/D24.txt,8,467,24. Employee Resignation User Stories.docx,2026-12-14T13:23:01.634Z,,966d67dcb842521b7ceedfbe68175acf2799169beb0b9186524c0ab9d0e63e59

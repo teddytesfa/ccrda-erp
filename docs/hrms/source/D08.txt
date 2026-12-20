@@ -1,0 +1,583 @@
+US-001 — Identify Positions Requiring Employee Guarantees
+Priority: Critical
+Actor: HR Officer / HR Manager
+User story:
+As an HR Officer, I want to identify positions that require employee guarantees, so that employees appointed to those positions fulfill CCRDA's guarantee requirements.
+Business value:
+Ensures compliance with HR policy.
+Prevents employment finalization without required guarantees.
+Improves accountability for organizational property and financial responsibilities.
+Preconditions:
+Position information is registered in the HR system.
+Organizational positions and their responsibilities are identified.
+Trigger:
+A new position is created, or an employee is recruited, transferred, or assigned to a position.
+Business rules:
+BR-001: Positions related to property, including Storekeeper and Driver, should require an employee guarantee.
+BR-002: Positions related to finance, including Cashier, should require an employee guarantee.
+BR-003: Guarantee requirements should follow the CCRDA HRM Policy Manual.
+BR-004: Additional positions requiring guarantees should only be included following authorized organizational approval.
+Information required:
+Position title and category.
+Position responsibilities.
+Employee assignment information.
+Guarantee requirement status.
+Applicable guarantee requirement.
+Acceptance criteria:
+AC-001: Given a position related to property, when the position is registered or reviewed, then the system should identify it as requiring a guarantee.
+AC-002: Given a Cashier position, when the position is registered or reviewed, then the system should identify it as requiring a guarantee.
+AC-003: Given a position that does not require a guarantee, when the position is reviewed, then the system should not automatically classify it as requiring a guarantee.
+AC-004: Given an authorized change to position guarantee requirements, when the change is approved, then the system should apply the revised requirement.
+AC-005: Given an authorized change, when the guarantee requirement is updated, then the system should retain the responsible officer and decision history.
+Edge cases:
+A position has multiple responsibilities.
+An employee is temporarily assigned to a guarantee-required position.
+A position's responsibilities change.
+A newly established position has no confirmed guarantee requirement.
+Postconditions:
+Positions requiring guarantees are identified.
+Guarantee requirements are available for recruitment and employee assignment processes.
+Dependencies:
+Position Management.
+Organizational Structure Management.
+Recruitment Management.
+Employee Management.
+Authorization Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 7.4.8(ix), page 14.
+Open decisions:
+OPEN-GM-001: Should temporary and acting assignments to guarantee-required positions also require guarantees?
+Product-owner decision: Adopt the proposed default. Require an assessment and authorized decision before the temporary or acting assignment becomes effective. The decision should consider the responsibilities and risks associated with the assignment.
+US-002 — Determine Employee Guarantee Requirements
+Priority: Critical
+Actor: HR Officer
+User story:
+As an HR Officer, I want to determine the guarantee requirement applicable to an employee, so that the employee submits the correct guarantee alternative before employment is finalized.
+Business value:
+Ensures consistent application of guarantee requirements.
+Prevents incorrect or incomplete guarantee submissions.
+Supports recruitment and employee assignment processes.
+Preconditions:
+An employee record exists in the HR system.
+The employee has been selected or assigned to a position.
+The position's guarantee requirement has been identified.
+Trigger:
+An employee is selected, recruited, transferred, or assigned to a guarantee-required position.
+Business rules:
+BR-005: An employee must have an existing employee record in the HR system before a guarantee requirement can be registered or processed.
+BR-006: Employees assigned to positions requiring guarantees should fulfill the applicable guarantee requirement.
+BR-007: The employee should provide one of the two guarantee alternatives specified in the HRM Policy Manual.
+BR-008: The fixed-asset guarantee should have a minimum value of Birr 50,000.00.
+BR-009: The alternative guarantee letter should be from a formal employer organization with a monthly salary of Birr 10,000.00 and above.
+BR-010: Additional guarantee thresholds should not be introduced without authorized policy approval.
+BR-011: The system should retrieve available employee identification and employment information from the existing employee record rather than requiring HR to register the employee again.
+BR-012: An employee record may be created during recruitment or onboarding to support guarantee processing before employment is finalized.
+Information required:
+Employee identification and employment information.
+Employee position and work unit.
+Position guarantee requirement.
+Applicable guarantee alternatives.
+Required guarantee value or salary threshold.
+Existing guarantee information, where applicable.
+Acceptance criteria:
+AC-006: Given an employee with an existing HR record who is assigned to a guarantee-required position, when HR determines the guarantee requirement, then the system should display the applicable guarantee alternatives.
+AC-007: Given the fixed-asset guarantee alternative, when the requirement is presented, then the system should indicate the minimum value of Birr 50,000.00.
+AC-008: Given the employer guarantee letter alternative, when the requirement is presented, then the system should indicate the formal employer organization and monthly salary requirement of Birr 10,000.00 and above.
+AC-009: Given an employee assigned to a position that does not require a guarantee, when HR reviews the employee's requirements, then the system should not impose a guarantee requirement without authorization.
+AC-010: Given an employee changing positions, when HR reviews the new assignment, then the system should reassess the applicable guarantee requirement.
+AC-011: Given a person without an existing employee record, when HR attempts to register a guarantee requirement, then the system should prevent the guarantee record from being created and indicate that an employee record is required.
+AC-012: Given an employee record that has been created during recruitment or onboarding, when HR determines the guarantee requirement, then the system should allow guarantee processing without requiring the employee to have an Active employment status.
+AC-013: Given an existing employee record, when HR determines the guarantee requirement, then the system should retrieve the relevant employee information from that record.
+Edge cases:
+The employee changes from one position to another.
+The employee is assigned multiple responsibilities.
+The applicable guarantee requirement is unclear.
+The employee has an existing guarantee from a previous position.
+The person selected for recruitment does not yet have an employee record.
+Postconditions:
+The employee's guarantee requirement is established.
+The required guarantee alternatives are communicated.
+Existing guarantees are identified for possible verification.
+The guarantee requirement is linked to the employee's HR record.
+Dependencies:
+Employee Management.
+Position Management.
+Recruitment and Selection Management.
+Authorization Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 7.4.8(ix), page 14.
+Open decisions:
+OPEN-GM-002: Can an existing guarantee be transferred from one position to another?
+Product-owner decision: Adopt the proposed default. An existing guarantee may be considered for a new assignment only after HR verification and authorization confirm that it remains valid and satisfies the requirements of the new position.
+US-003 — Submit Employee Guarantee Documents
+Priority: Critical
+Actor: Employee / HR Officer
+User story:
+As an employee, I want to submit my required guarantee documents, so that CCRDA can verify and register my guarantee before employment is finalized.
+Business value:
+Simplifies guarantee document submission.
+Reduces incomplete employee documentation.
+Improves recruitment and onboarding processes.
+Preconditions:
+An employee record exists in the HR system.
+The employee has been identified as requiring a guarantee.
+The applicable guarantee alternatives have been communicated.
+Trigger:
+The employee receives a guarantee submission requirement.
+Business rules:
+BR-013: Employees requiring guarantees should submit one of the guarantee alternatives specified in the HRM Policy Manual.
+BR-014: Fixed-asset guarantee documents should demonstrate a minimum guarantee value of Birr 50,000.00.
+BR-015: Employer guarantee letters should originate from formal employer organizations.
+BR-016: Employer guarantee letters should meet the monthly salary threshold of Birr 10,000.00 and above.
+BR-017: Submitted guarantee documents should be associated with the relevant employee's existing personal record.
+BR-018: Incomplete guarantee submissions should be identified and returned for correction.
+BR-019: The system should prevent guarantee submissions that are not linked to an existing employee record.
+BR-020: The system should retrieve the employee's relevant information from the existing employee record.
+Information required:
+Employee identification.
+Employee record reference.
+Position title and work unit.
+Guarantee alternative.
+Fixed-asset guarantee documentation, where applicable.
+Employer guarantee letter, where applicable.
+Supporting evidence.
+Submission date.
+Submission status.
+Acceptance criteria:
+AC-014: Given an employee with an existing employee record who requires a guarantee, when the employee submits a fixed-asset guarantee, then the system should allow the submission for verification.
+AC-015: Given an employee with an existing employee record who requires a guarantee, when the employee submits an employer guarantee letter, then the system should allow the submission for verification.
+AC-016: Given a fixed-asset guarantee below Birr 50,000.00, when the employee submits it, then the system should identify it as below the policy minimum.
+AC-017: Given an employer guarantee letter that does not meet the stated salary requirement, when it is submitted, then the system should flag it for review.
+AC-018: Given an incomplete submission, when the employee submits the documents, then the system should identify the missing required information.
+AC-019: Given a completed submission, when the documents are received, then the system should associate them with the relevant employee's existing guarantee record.
+AC-020: Given a submitted guarantee, when the submission is received, then the system should make its submission status available to authorized HR personnel.
+AC-021: Given a person without an existing employee record, when a guarantee submission is attempted, then the system should prevent the submission and indicate that an employee record is required.
+AC-022: Given an employee with an existing employee record, when guarantee documents are submitted, then the system should link the documents to that employee record without creating a duplicate employee record.
+Edge cases:
+The employee submits an unreadable document.
+The employee submits an expired or outdated document.
+The guarantee document does not identify the employee.
+Multiple guarantee documents are submitted.
+The employee submits documents under the wrong guarantee category.
+The employee's record cannot be found in the HR system.
+Postconditions:
+Guarantee documents are submitted and available for verification.
+Incomplete submissions are identified.
+The employee's guarantee submission history is maintained.
+Submitted documents are linked to the employee's existing HR record.
+Dependencies:
+Employee Management.
+Document Management.
+Recruitment Management.
+Notification Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 7.4.8(ix), page 14.
+CCRDA HRM Policy Manual, Section 7.4.14, page 17.
+Open decisions:
+OPEN-GM-003: What supporting documents are required to establish the ownership and valuation of fixed assets?
+Product-owner decision: Adopt the proposed default. CCRDA should approve a supporting evidence checklist covering asset ownership, asset identification, valuation, and authenticity. The checklist should be validated by the relevant Property and Logistics and Finance functions before implementation.
+US-004 — Verify Employee Guarantee Documents
+Priority: Critical
+Actor: HR Officer / Authorized Verifying Officer
+User story:
+As an HR Officer, I want to verify submitted employee guarantee documents, so that only valid and policy-compliant guarantees are accepted.
+Business value:
+Reduces the risk of fraudulent documents.
+Ensures compliance with guarantee requirements.
+Strengthens organizational accountability.
+Preconditions:
+An employee record exists in the HR system.
+The employee has submitted guarantee documents.
+The documents are available for review.
+The verifying officer has the required authorization.
+Trigger:
+HR receives a guarantee submission for verification.
+Business rules:
+BR-021: All submitted guarantees should be reviewed before acceptance.
+BR-022: Fixed-asset guarantees should meet the minimum value of Birr 50,000.00.
+BR-023: Employer guarantee letters should originate from formal employer organizations.
+BR-024: Employer guarantee letters should satisfy the monthly salary requirement of Birr 10,000.00 and above.
+BR-025: Suspected fraudulent, inconsistent, or unverifiable documents should not be accepted until the issues are resolved.
+BR-026: Guarantee verification should be performed by authorized personnel.
+BR-027: Verification decisions and responsible officers should be traceable.
+BR-028: Guarantee verification should be performed against the relevant employee's existing HR record.
+BR-029: The system should prevent verification of guarantee documents that are not associated with a valid employee record.
+Information required:
+Employee identification and employee record reference.
+Guarantee category.
+Submitted guarantee documents.
+Guarantee value, where applicable.
+Asset ownership and valuation evidence, where applicable.
+Employer organization information, where applicable.
+Monthly salary confirmation, where applicable.
+Verification outcome.
+Verification remarks and responsible officer.
+Acceptance criteria:
+AC-023: Given a submitted fixed-asset guarantee linked to an employee record, when HR verifies its value, then the system should confirm whether it meets the minimum Birr 50,000.00 requirement.
+AC-024: Given a submitted employer guarantee letter, when HR verifies the document, then the system should support confirmation of the issuing organization and applicable salary requirement.
+AC-025: Given an incomplete or inconsistent guarantee document, when HR performs verification, then the system should allow the document to be returned for correction.
+AC-026: Given a guarantee document suspected of being fraudulent, when HR identifies the issue, then the system should prevent its acceptance until the issue is resolved.
+AC-027: Given completed verification, when HR records the result, then the system should retain the verification decision and responsible officer.
+AC-028: Given an unauthorized user, when the user attempts to verify a guarantee, then the system should prevent the unauthorized action.
+AC-029: Given a guarantee returned for correction, when the employee resubmits the documents, then the system should allow the documents to undergo verification again.
+AC-030: Given guarantee documents that are not linked to an existing employee record, when verification is attempted, then the system should prevent verification and identify the missing employee record association.
+Edge cases:
+The guarantee value cannot be established.
+The issuing organization cannot be verified.
+The document contains conflicting information.
+The employee disputes a verification result.
+Verification requires additional evidence.
+The employee record contains incomplete or inconsistent information.
+Postconditions:
+The guarantee document has a recorded verification outcome.
+Invalid or incomplete documents remain unresolved.
+Verification history is retained.
+Verified guarantees become available for approval.
+Dependencies:
+Employee Management.
+Document Management.
+Position Management.
+HR Authorization Management.
+Property and Logistics Management.
+Financial Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 7.4.8(ix), page 14.
+Open decisions:
+OPEN-GM-004: Which organizational unit should independently verify fixed-asset ownership, valuation, and employer guarantee letters?
+Product-owner decision: Adopt the proposed default. HR should coordinate verification with the relevant Property and Logistics and Finance functions according to the guarantee type. The responsible functions should confirm the authenticity, ownership, valuation, and employer information within their respective responsibilities.
+US-005 — Approve and Register Employee Guarantees
+Priority: Critical
+Actor: HR Manager / Authorized Approving Officer
+User story:
+As an authorized approving officer, I want to approve verified employee guarantees, so that accepted guarantees are formally registered and linked to employee records.
+Business value:
+Establishes formal accountability.
+Prevents unauthorized guarantee acceptance.
+Ensures reliable employee guarantee records.
+Preconditions:
+An employee record exists in the HR system.
+The employee has submitted guarantee documents.
+The guarantee documents have been verified.
+The applicable approval authority has been identified.
+Trigger:
+A verified guarantee is submitted for approval.
+Business rules:
+BR-030: Only verified guarantees should be submitted for final approval.
+BR-031: Guarantee approval should follow CCRDA's authorized delegation of authority.
+BR-032: Approval should not be performed by unauthorized personnel.
+BR-033: Approved guarantee information should be registered against the relevant employee's existing record.
+BR-034: Rejected guarantees should include documented reasons.
+BR-035: Approval and rejection decisions should be retained for audit purposes.
+BR-036: The system should prevent guarantee approval and registration without an existing employee record.
+Information required:
+Employee identification and employee record reference.
+Position title and work unit.
+Guarantee type.
+Verified guarantee documents.
+Verification outcome.
+Approval or rejection decision.
+Approval remarks.
+Approving officer.
+Approval date.
+Acceptance criteria:
+AC-031: Given a successfully verified guarantee linked to an employee record, when it is submitted for approval, then the system should make the verified documents available to the authorized approving officer.
+AC-032: Given an authorized approving officer, when the officer approves the guarantee, then the system should register the guarantee against the employee's existing record.
+AC-033: Given an unauthorized user, when the user attempts to approve a guarantee, then the system should prevent the action.
+AC-034: Given a guarantee that does not meet policy requirements, when approval is attempted, then the system should identify the outstanding compliance issue.
+AC-035: Given a rejected guarantee, when the rejection is recorded, then the system should retain the rejection reason.
+AC-036: Given an approved guarantee, when approval is completed, then the system should retain the approval date and responsible officer.
+AC-037: Given an approved guarantee, when registration is completed, then the system should make the approved status available to authorized HR personnel.
+AC-038: Given a guarantee without an associated employee record, when approval or registration is attempted, then the system should prevent the action.
+Edge cases:
+Approval authority is unavailable.
+A guarantee is rejected after verification.
+Additional documents are requested.
+The employee's position changes during approval.
+Duplicate guarantee records are submitted.
+The employee record is updated during the approval process.
+Postconditions:
+The guarantee is approved and registered, or rejected with documented reasons.
+The employee's guarantee status is updated.
+Approval history is retained.
+The approved guarantee remains linked to the employee's HR record.
+Dependencies:
+Employee Management.
+Guarantee Verification.
+Document Management.
+Authorization and Approval Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 7.4.8(ix), page 14.
+Open decisions:
+OPEN-GM-005: Who has final authority to approve employee guarantees?
+Product-owner decision: Adopt the proposed default. CCRDA should formally identify the approving authority through its delegation of authority before implementation. The system should restrict final approval to the formally authorized officer or organizational body.
+US-006 — Maintain Employee Guarantee Records
+Priority: High
+Actor: HR Officer / HR Records Officer
+User story:
+As an HR Records Officer, I want to maintain employee guarantee records, so that guarantee documents remain securely available throughout the employee's employment period.
+Business value:
+Improves employee records management.
+Ensures reliable documentation.
+Supports internal and external audits.
+Reduces the risk of lost guarantee documents.
+Preconditions:
+An employee record exists in the HR system.
+The employee guarantee has been submitted and registered.
+The employee has an established personal file.
+Trigger:
+A guarantee is approved or an existing guarantee record is updated.
+Business rules:
+BR-037: Approved guarantee documents should be maintained as part of the relevant employee's personal records.
+BR-038: Employee personal files should remain confidential.
+BR-039: Access to guarantee documents should be restricted to authorized personnel.
+BR-040: Changes to guarantee records should be traceable.
+BR-041: Previous guarantee documents and decisions should remain available for historical reference.
+BR-042: Guarantee documents should be retained in accordance with CCRDA's approved records retention requirements.
+BR-043: Guarantee records should remain linked to the same employee record throughout the employee's employment and after separation.
+Information required:
+Employee identification and employee record reference.
+Guarantee type.
+Approved guarantee documents.
+Approval information.
+Verification information.
+Guarantee status.
+Document submission and approval history.
+Record update history.
+Acceptance criteria:
+AC-039: Given an approved guarantee, when HR completes registration, then the system should maintain the guarantee document in the employee's personal record.
+AC-040: Given an unauthorized user, when the user attempts to access guarantee documents, then the system should deny access.
+AC-041: Given an authorized HR officer, when the officer accesses an employee's guarantee record, then the system should display the available guarantee information.
+AC-042: Given an authorized update to a guarantee record, when the update is completed, then the system should retain the previous record and update history.
+AC-043: Given an audit requirement, when an authorized auditor requests guarantee information, then the system should make relevant records available according to access permissions.
+AC-044: Given an authorized change to employee guarantee information, when the change is completed, then the system should retain the responsible person's details and change history.
+AC-045: Given an employee with an existing HR record, when an approved guarantee is registered, then the system should link the guarantee to that employee record rather than creating a separate employee record.
+AC-046: Given an employee who has separated, when an authorized user accesses the employee's historical record, then the system should retain and display the associated guarantee history according to access permissions.
+Edge cases:
+A guarantee document is missing.
+Duplicate documents exist.
+An employee's personal file is incomplete.
+An unauthorized person attempts to access confidential records.
+Historical guarantee information is required.
+An employee record is archived or marked as separated.
+Postconditions:
+Employee guarantee records are maintained.
+Guarantee documents are securely accessible to authorized personnel.
+Historical changes are traceable.
+Guarantee information remains associated with the employee's HR record.
+Dependencies:
+Employee Management.
+Document Management.
+Records Management.
+User Access Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 7.4.14, page 17.
+Open decisions:
+OPEN-GM-006: What is the approved retention period for guarantee documents after employee separation?
+Product-owner decision: Adopt the proposed default. Guarantee documents should be retained according to CCRDA's approved records retention schedule and applicable legal requirements. The retention period should be formally confirmed by the responsible records management authority before implementation.
+US-007 — Monitor Employee Guarantee Status
+Priority: High
+Actor: HR Officer / HR Manager
+User story:
+As an HR Officer, I want to monitor employee guarantee status, so that I can identify outstanding, incomplete, rejected, or otherwise unresolved guarantee requirements.
+Business value:
+Improves compliance monitoring.
+Supports timely follow-up.
+Reduces the risk of employees working in guarantee-required positions without accepted guarantees.
+Preconditions:
+Employee records and their position information are registered.
+Guarantee requirements have been identified.
+Trigger:
+HR reviews employee guarantee compliance or an employee's guarantee status changes.
+Business rules:
+BR-044: Each employee requiring a guarantee should have a traceable guarantee compliance status.
+BR-045: The system should distinguish between pending, submitted, under verification, rejected, approved, and released guarantee records.
+BR-046: Employees with outstanding guarantee requirements should be identifiable.
+BR-047: The system should not classify an unapproved guarantee as approved.
+BR-048: Changes in employee position or employment status should trigger a review of applicable guarantee requirements.
+BR-049: Notifications and reminders should follow CCRDA-approved procedures.
+BR-050: Guarantee compliance information should be linked to the relevant employee record.
+Information required:
+Employee identification and name.
+Employee record reference.
+Position title and work unit.
+Guarantee requirement.
+Guarantee type.
+Submission status.
+Verification status.
+Approval status.
+Outstanding actions.
+Relevant guarantee history.
+Acceptance criteria:
+AC-047: Given employees with guarantee requirements, when HR reviews guarantee compliance, then the system should display their respective guarantee statuses.
+AC-048: Given an employee who has not submitted a required guarantee, when HR reviews compliance, then the system should identify the guarantee as outstanding.
+AC-049: Given a rejected guarantee, when HR reviews the employee record, then the system should display the rejection status and reason.
+AC-050: Given an approved guarantee, when HR reviews the employee record, then the system should display the approved status.
+AC-051: Given an employee whose position changes, when the new position is assigned, then the system should trigger a review of the employee's guarantee requirement.
+AC-052: Given an outstanding guarantee requirement, when an authorized officer reviews compliance, then the system should provide the relevant outstanding information.
+AC-053: Given an outstanding guarantee requirement, when the approved reminder conditions are met, then the system should notify the responsible employee and HR officer according to the approved notification procedure.
+AC-054: Given an employee with a guarantee record, when HR reviews the guarantee status, then the system should display the status against the employee's existing HR record.
+AC-055: Given an employee without an existing HR record, when guarantee compliance is reviewed, then the system should identify the missing employee record association.
+Edge cases:
+An employee has multiple guarantee records.
+An employee changes positions.
+A guarantee is rejected after initially being submitted.
+An employee separates while the guarantee is outstanding.
+A guarantee status is inconsistent with its approval record.
+An employee record is unavailable or incomplete.
+Postconditions:
+Guarantee compliance status is available.
+Outstanding requirements are identifiable.
+HR can follow up on unresolved cases.
+Relevant notifications are recorded.
+Dependencies:
+Employee Management.
+Position Management.
+Guarantee Management.
+Notification Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 7.4.8(ix), page 14.
+Open decisions:
+OPEN-GM-007: Should the system send automatic reminders for outstanding guarantees?
+Product-owner decision: Adopt the proposed default. The system should provide reminders to employees and responsible HR officers according to an approved notification schedule. CCRDA should validate reminder frequency, notification recipients, and escalation procedures before implementation.
+US-008 — Update or Replace Employee Guarantees
+Priority: High
+Actor: Employee / HR Officer / HR Manager
+User story:
+As an HR Officer, I want to update or replace an employee's existing guarantee, so that employee guarantee records remain accurate and compliant when circumstances change.
+Business value:
+Maintains accurate guarantee records.
+Supports changes in guarantee arrangements.
+Prevents reliance on outdated or invalid documentation.
+Preconditions:
+An employee record exists in the HR system.
+The employee has an existing guarantee record.
+A valid reason for an update or replacement exists.
+Trigger:
+An employee requests a guarantee update or HR identifies the need for replacement.
+Business rules:
+BR-051: Guarantee updates should be supported by appropriate documentation.
+BR-052: Replacement guarantees should meet the applicable HR policy requirements.
+BR-053: A replacement guarantee should undergo verification and approval before acceptance.
+BR-054: Previous guarantee records should remain available for historical reference.
+BR-055: Unauthorized changes to approved guarantee records should be prevented.
+BR-056: Updated or replacement guarantees should remain linked to the employee's existing HR record.
+Information required:
+Employee identification and employee record reference.
+Existing guarantee information.
+Reason for update or replacement.
+New guarantee documents.
+Verification outcome.
+Approval decision.
+Update date and responsible officer.
+Previous guarantee history.
+Acceptance criteria:
+AC-056: Given an employee with an existing guarantee, when an authorized user initiates an update, then the system should allow the existing guarantee record to be reviewed.
+AC-057: Given a replacement guarantee, when the employee submits new documents, then the system should allow them to be submitted for verification.
+AC-058: Given a replacement guarantee that does not meet policy requirements, when HR verifies it, then the system should flag it as non-compliant.
+AC-059: Given a successfully verified and approved replacement guarantee, when the replacement is completed, then the system should update the active guarantee record.
+AC-060: Given an approved guarantee replacement, when the record is updated, then the system should retain the previous guarantee in the employee's history.
+AC-061: Given an unauthorized user, when the user attempts to modify an approved guarantee, then the system should prevent the action.
+AC-062: Given a replacement request, when the request is rejected, then the system should retain the rejection reason and previous active guarantee status.
+AC-063: Given an employee with an existing HR record, when a guarantee is updated or replaced, then the system should maintain the guarantee under the same employee record.
+Edge cases:
+The replacement guarantee is rejected.
+The employee requests a change before the original guarantee is verified.
+The previous guarantee is no longer valid.
+The replacement document has conflicting information.
+The employee changes to a position with a different guarantee requirement.
+The employee's HR record has been updated or archived.
+Postconditions:
+The employee's guarantee record is updated or remains unchanged.
+Previous guarantee records are preserved.
+All replacement decisions are traceable.
+The updated guarantee remains linked to the employee's HR record.
+Dependencies:
+Employee Management.
+Guarantee Verification.
+Approval Management.
+Document Management.
+Position Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 7.4.8(ix), page 14.
+CCRDA HRM Policy Manual, Section 7.4.14, page 17.
+Open decisions:
+OPEN-GM-008: Under which circumstances may an employee replace an existing guarantee?
+Product-owner decision: Adopt the proposed default. Replacement should be permitted when the existing guarantee is no longer valid, the employee's circumstances change, or an authorized organizational decision requires replacement. Every replacement should undergo the established verification and approval process.
+US-009 — Process Employee Guarantee During Separation
+Priority: Critical
+Actor: HR Officer / HR Manager / Property and Logistics Officer / Finance Officer
+User story:
+As an HR Officer, I want to verify and process an employee's guarantee during separation, so that guarantee documents and outstanding responsibilities are properly addressed before employee clearance is completed.
+Business value:
+Strengthens accountability during employee separation.
+Prevents premature release of guarantee documents.
+Supports proper handover and organizational asset accountability.
+Ensures compliance with the employee clearance process.
+Preconditions:
+The employee has an existing employee record in the HR system.
+The employee has initiated or been notified of separation.
+The employee has an existing guarantee record, where applicable.
+The employee separation and clearance process has started.
+Trigger:
+HR initiates employee separation and clearance.
+Business rules:
+BR-057: Employees with guarantee records should be included in the applicable separation clearance process.
+BR-058: The employee's guarantee status should be reviewed during separation.
+BR-059: Relevant work units should verify outstanding responsibilities according to their authorized roles.
+BR-060: The guarantee document should not be released without the required authorization.
+BR-061: Guarantee-related clearance decisions should be documented.
+BR-062: The system should retain the employee's guarantee history after separation.
+BR-063: Guarantee release and any financial or legal claim should follow separately approved organizational procedures.
+BR-064: Guarantee clearance information should remain linked to the employee's existing HR record after separation.
+Information required:
+Employee identification and employee record reference.
+Employee position.
+Work unit.
+Separation date.
+Guarantee type and documents.
+Guarantee status.
+Property and asset clearance status.
+Finance clearance status, where applicable.
+Outstanding responsibilities.
+Release or pending decision.
+Authorized clearance confirmation.
+Guarantee release decision and responsible authority.
+Acceptance criteria:
+AC-064: Given an employee with an existing guarantee, when separation clearance is initiated, then the system should identify the employee's guarantee record.
+AC-065: Given an employee undergoing separation, when HR reviews the clearance process, then the system should make the guarantee information available to authorized clearance officers.
+AC-066: Given outstanding property or financial responsibilities, when clearance is reviewed, then the system should identify the outstanding requirements.
+AC-067: Given an employee whose guarantee is still under review, when HR attempts to complete guarantee clearance, then the system should identify the unresolved status.
+AC-068: Given all applicable guarantee clearance requirements have been fulfilled and authorized, when HR records the decision, then the system should record the guarantee clearance status.
+AC-069: Given an authorized guarantee release, when the release is recorded, then the system should retain the release decision, date, and responsible officer.
+AC-070: Given an employee who has separated, when the employee's record is accessed by an authorized user, then the system should retain the historical guarantee information.
+AC-071: Given an employee with an outstanding property or financial claim, when separation clearance is reviewed, then the system should keep the guarantee under the appropriate review status until the matter is resolved through approved procedures.
+AC-072: Given an unauthorized user, when the user attempts to authorize guarantee release, then the system should prevent the unauthorized action.
+AC-073: Given an employee with an existing guarantee record, when separation clearance is processed, then the system should maintain the guarantee history under the same employee record without creating a duplicate employee record.
+Edge cases:
+An employee separates with an outstanding guarantee.
+The employee has not completed property handover.
+A financial or property-related claim is pending.
+The guarantee document is missing.
+The employee's separation date is changed.
+Clearance is completed by some work units but remains pending with others.
+The employee's record is archived after separation.
+Postconditions:
+Guarantee clearance status is recorded.
+Outstanding responsibilities are identified.
+Guarantee release or pending status is documented.
+The employee's guarantee history remains available in the employee's HR record.
+Separation-related guarantee decisions are traceable.
+Dependencies:
+Employee Management.
+Employee Separation and Clearance Management.
+Guarantee Management.
+Property and Logistics Management.
+Financial Management.
+Document Management.
+Authorization and Approval Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 7.4.8(ix), page 14.
+CCRDA HRM Policy Manual, Section 7.4.14, page 17.
+Open decisions:
+OPEN-GM-009: What specific organizational conditions must be fulfilled before an employee's guarantee can be released?
+Product-owner decision: Guarantee release should follow the approved employee clearance process and the relevant Property and Logistics, Finance, and HR confirmations. The responsible organizational authority should formally approve the release before the guarantee status is updated to Released.

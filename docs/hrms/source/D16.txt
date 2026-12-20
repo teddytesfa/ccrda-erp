@@ -1,0 +1,178 @@
+US-001 — Add Employee Emergency Contact
+User story:
+As an authorized HR user, I want to add emergency contact information to an employee's record, so that the organization can contact the employee's designated person in case of an emergency.
+Business value:
+Maintains emergency contact information in a centralized location.
+Supports timely communication during emergencies.
+Improves employee safety and emergency preparedness.
+Preconditions:
+The employee should have an existing employee record.
+The user should have permission to manage employee emergency contact information.
+Trigger:
+The HR user selects the option to add an emergency contact to an employee's record.
+Business rules:
+BR-001: Each emergency contact should be linked to an existing employee record.
+BR-002: An employee should be allowed to register multiple emergency contacts.
+BR-003: The emergency contact's full name, relationship, and primary phone number should be mandatory.
+BR-004: The system should allow the HR user to identify the primary emergency contact.
+BR-005: The system should validate the required information before saving the record.
+BR-006: The system should not allow duplicate emergency contact records for the same employee with identical contact details.
+Information required:
+Employee ID
+Employee Name
+Emergency Contact Full Name
+Relationship to Employee
+Primary Phone Number
+Alternative Phone Number
+Email Address
+Address
+Primary Emergency Contact (Yes/No)
+Remarks
+Acceptance criteria:
+Given an authorized HR user is adding an emergency contact, when all mandatory information is provided, then the system should save the emergency contact successfully.
+Given mandatory information is missing, when the user attempts to save the record, then the system should display appropriate validation messages.
+Given the employee already has an emergency contact, when the user adds another contact, then the system should allow multiple emergency contacts.
+Given an emergency contact is saved, when the user views the employee's record, then the system should display the saved contact information.
+Edge cases:
+The system should prevent saving an emergency contact without an associated employee.
+The system should prevent duplicate emergency contact records for the same employee.
+The system should validate the phone number format.
+Postconditions:
+The emergency contact information should be saved and linked to the employee's record.
+US-002 — View Employee Emergency Contact
+User story:
+As an authorized HR user, I want to view an employee's emergency contact information, so that I can access the designated contact details whenever required.
+Business value:
+Provides quick access to emergency contact information.
+Supports effective emergency communication.
+Improves accessibility of employee records.
+Preconditions:
+The employee should have an existing record.
+Emergency contact information should have been registered.
+The user should have permission to view employee emergency contact information.
+Trigger:
+The HR user opens the emergency contact section of an employee's record.
+Business rules:
+BR-001: The system should display all emergency contacts associated with the selected employee.
+BR-002: The system should clearly identify the primary emergency contact.
+BR-003: Only authorized users should be allowed to view emergency contact information.
+Information required:
+Employee ID
+Employee Name
+Emergency Contact Full Name
+Relationship to Employee
+Primary Phone Number
+Alternative Phone Number
+Email Address
+Address
+Primary Emergency Contact (Yes/No)
+Remarks
+Acceptance criteria:
+Given an authorized HR user opens an employee's emergency contact section, when contact records exist, then the system should display all associated emergency contacts.
+Given an employee has a designated primary emergency contact, when the contact list is displayed, then the system should clearly identify the primary contact.
+Given an employee has no emergency contact information, when the user opens the section, then the system should display an appropriate empty-state message.
+Edge cases:
+The system should display an appropriate message when no emergency contact information is available.
+The system should prevent unauthorized users from accessing restricted contact information.
+Postconditions:
+The authorized user should be able to view the employee's emergency contact information.
+US-003 — Update Employee Emergency Contact
+User story:
+As an authorized HR user, I want to update an employee's emergency contact information, so that the organization maintains accurate and up-to-date contact details.
+Business value:
+Keeps emergency contact information accurate.
+Supports reliable communication during emergencies.
+Reduces the risk of using outdated contact details.
+Preconditions:
+The employee should have an existing record.
+The emergency contact record should already exist.
+The user should have permission to update emergency contact information.
+Trigger:
+The HR user selects an existing emergency contact record for editing.
+Business rules:
+BR-001: The system should allow authorized users to update emergency contact information.
+BR-002: Mandatory fields should remain required during updates.
+BR-003: The system should validate updated phone numbers and email addresses.
+BR-004: The system should maintain the association between the emergency contact and the employee.
+BR-005: The system should prevent duplicate contact records for the same employee.
+Information required:
+Emergency Contact Full Name
+Relationship to Employee
+Primary Phone Number
+Alternative Phone Number
+Email Address
+Address
+Primary Emergency Contact (Yes/No)
+Remarks
+Acceptance criteria:
+Given an authorized HR user edits an emergency contact, when valid updated information is submitted, then the system should save the changes successfully.
+Given the user submits invalid or incomplete information, when the user attempts to save, then the system should display appropriate validation messages.
+Given the contact information is updated, when the user views the employee's emergency contact section, then the system should display the updated information.
+Edge cases:
+The system should prevent updating a non-existing emergency contact record.
+The system should not allow an update that results in duplicate contact information for the same employee.
+Postconditions:
+The emergency contact record should reflect the latest updated information.
+US-004 — Delete Employee Emergency Contact
+User story:
+As an authorized HR user, I want to delete an employee's emergency contact information, so that outdated or incorrect contact records can be removed.
+Business value:
+Maintains accurate employee records.
+Removes outdated or incorrect contact information.
+Improves the reliability of emergency contact records.
+Preconditions:
+The emergency contact record should already exist.
+The user should have permission to delete emergency contact information.
+Trigger:
+The HR user selects the delete option for an existing emergency contact record.
+Business rules:
+BR-001: The system should request confirmation before deleting an emergency contact record.
+BR-002: Only authorized users should be allowed to delete emergency contact information.
+BR-003: The system should not allow deletion without user confirmation.
+BR-004: The system should maintain the employee's main record when an emergency contact is deleted.
+Information required:
+Employee ID
+Employee Name
+Emergency Contact Full Name
+Relationship to Employee
+Acceptance criteria:
+Given an authorized HR user selects an emergency contact for deletion, when the user confirms the action, then the system should delete the selected record.
+Given the user cancels the deletion confirmation, when the action is cancelled, then the system should retain the emergency contact record.
+Given an emergency contact is deleted, when the user views the employee's contact list, then the deleted record should no longer appear as an active contact.
+Edge cases:
+The system should prevent deletion of a non-existing emergency contact record.
+The system should display an appropriate message when the deletion is unsuccessful.
+Postconditions:
+The selected emergency contact should no longer be available as an active record associated with the employee.
+US-005 — Set Primary Emergency Contact
+User story:
+As an authorized HR user, I want to designate one emergency contact as the primary contact for an employee, so that the organization knows whom to contact first during an emergency.
+Business value:
+Establishes a clear communication priority.
+Reduces delays when contacting an employee's designated representative.
+Improves emergency response coordination.
+Preconditions:
+The employee should have at least one registered emergency contact.
+The user should have permission to manage emergency contact information.
+Trigger:
+The HR user selects an emergency contact and marks it as the primary contact.
+Business rules:
+BR-001: An employee should have only one primary emergency contact at a time.
+BR-002: When a new primary emergency contact is designated, the previously designated primary contact should automatically lose its primary status.
+BR-003: The system should allow the primary emergency contact designation to be changed.
+BR-004: The system should clearly identify the currently designated primary emergency contact.
+Information required:
+Employee ID
+Employee Name
+Emergency Contact Full Name
+Relationship to Employee
+Primary Emergency Contact (Yes/No)
+Acceptance criteria:
+Given an employee has multiple emergency contacts, when an authorized HR user designates one contact as primary, then the system should save the designation successfully.
+Given an employee already has a primary emergency contact, when another contact is designated as primary, then the system should automatically remove the primary designation from the previous contact.
+Given the primary contact designation is changed, when the user views the employee's emergency contact list, then the system should display the newly designated primary contact.
+Edge cases:
+The system should not allow more than one primary emergency contact for an employee.
+The system should prevent designating a non-existing contact as primary.
+Postconditions:
+The employee should have one clearly designated primary emergency contact.

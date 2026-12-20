@@ -1,0 +1,86 @@
+US-001 – Add Employee Education Record
+Priority: High
+Actor: HR Officer / Authorized HR User
+User Story:
+As an HR Officer, I want to add educational qualifications to an existing Employee Record so that the organization can maintain complete educational histories for each employee.
+Business Value:
+Maintain employee education history.
+Keep education information linked to the correct employee.
+Support HR decisions, career development, and workforce planning.
+Preconditions:
+The employee should have an existing Employee Record.
+The user should have permission to manage employee education records.
+Trigger:
+The HR Officer opens the Education section from an existing Employee Record and selects Add Education Record.
+Business Rules:
+The education record should be linked to an existing Employee Record.
+The system should allow the HR Officer to select an employee using Employee ID or Employee Name when creating a record from the general education records menu.
+When an employee is selected, the system should automatically retrieve the employee's information from the Employee Record.
+The employee's information should not be manually re-entered.
+One employee should be allowed to have multiple education records.
+The system should not allow an education record without an associated Employee Record.
+The system should support different education levels, including Certificate, Diploma, Bachelor's Degree, Master's Degree, Doctoral Degree, and Other.
+The system should allow supporting educational certificates to be attached.
+The system should allow authorized HR users to add and update education records for both active and inactive employees.
+Information Required:
+Employee Information (Retrieved from Employee Record):
+Employee ID
+Employee Name
+Department
+Position
+Education Information:
+Education Level
+Qualification / Degree
+Field of Study / Specialization
+Institution / University Name
+Country
+Start Date
+Graduation / Completion Date
+Grade / CGPA / Result (where applicable)
+Education Status (Completed / Ongoing)
+Supporting Documents
+Remarks
+Acceptance Criteria:
+AC-01: Select Existing Employee
+Given an Employee Record already exists,
+When the HR Officer selects an employee,
+Then the system should retrieve and display the employee's information.
+AC-02: Add Education Record
+Given an existing employee has been selected,
+When the HR Officer enters valid education information and saves the record,
+Then the system should save the education record under the selected Employee Record.
+AC-03: Multiple Education Records
+Given an employee already has an education record,
+When the HR Officer adds another qualification,
+Then the system should allow the additional education record to be saved under the same employee.
+AC-04: Employee Record Validation
+Given the HR Officer is adding an education record,
+When no existing employee is selected,
+Then the system should prevent saving the education record and display an appropriate validation message.
+AC-05: Employee Information Retrieval
+Given an employee is selected,
+When the education form is opened,
+Then the system should automatically retrieve the employee's information without requiring manual entry.
+AC-06: Audit Trail
+Given an education record is successfully created,
+When the system saves the record,
+Then the system should maintain the user and creation date in the audit history.
+AC-07: Active and Inactive Employees
+Given an employee has an existing Employee Record,
+When the employee is either active or inactive,
+Then the system should allow an authorized HR user to add an education record under that employee's profile.
+Edge Cases:
+The employee has no previous education records.
+The employee has multiple educational qualifications.
+The selected employee record is inactive.
+The employee is still pursuing a qualification.
+Postconditions:
+The education record should be saved under the selected Employee Record.
+The education information should be accessible from the employee's profile.
+The creation activity should be recorded in the audit history.
+Dependencies:
+Employee Record Management
+Document Management
+User Access Management
+Open Decisions:
+None.

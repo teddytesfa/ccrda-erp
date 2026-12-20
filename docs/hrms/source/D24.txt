@@ -1,0 +1,467 @@
+US-001 — Submit Employee Resignation Request
+User story:
+As an employee, I want to submit my resignation request directly to HR, so that I can formally notify the organization of my intention to leave employment.
+Business value:
+Establishes a formal resignation process.
+Ensures HR receives resignation requests directly.
+Maintains accurate employee separation records.
+Supports proper planning for employee replacement and work transition.
+Preconditions:
+The employee should have an existing active employment record.
+The employee should have permission to submit a resignation request.
+Trigger:
+An employee decides to resign from the organization.
+Business rules:
+BR-001: An employee should be able to submit a resignation request through the approved process.
+BR-002: The resignation request should be linked to the employee's employment record.
+BR-003: The employee should provide the intended resignation date and proposed last working date.
+BR-004: The employee should provide a reason for resignation.
+BR-005: The system should record the submission date and the employee who submitted the request.
+BR-006: An employee should not submit multiple pending resignation requests at the same time.
+BR-007: The system should allow the employee to attach a signed resignation letter or other supporting document.
+BR-008: Upon submission, the system should automatically forward the resignation request directly to HR for review and processing.
+BR-009: Submitting a resignation request should not automatically terminate the employee's employment.
+Information required:
+Employee
+Resignation submission date
+Resignation reason
+Intended resignation date
+Proposed last working date
+Notice period
+Resignation letter or supporting attachment
+Additional remarks
+Acceptance criteria:
+AC-001: Given an active employee, when the employee submits a resignation request with valid information, then the system should save the request and link it to the employee's record.
+AC-002: Given an employee submits a resignation request, when the request is saved, then the system should record the submission date and request status.
+AC-003: Given a resignation request is submitted, when the request is saved, then the system should automatically forward it directly to HR.
+AC-004: Given an employee has an existing pending resignation request, when the employee attempts to submit another request, then the system should prevent duplicate pending requests.
+AC-005: Given required information is missing, when the employee submits the request, then the system should display appropriate validation messages.
+AC-006: Given a resignation request is submitted, when the employee's employment record is viewed, then the employment status should remain unchanged.
+AC-007: Given a user without the required permission, when the user attempts to submit a resignation request on behalf of an employee, then the system should deny the action.
+Edge cases:
+The employee already has a pending resignation request.
+The proposed last working date is earlier than the submission date.
+The employee has an inactive or terminated employment record.
+The employee submits a request without a resignation letter where one is required.
+Postconditions:
+The resignation request should be recorded.
+The request should be forwarded directly to HR.
+The request should be available in HR's pending resignation requests list.
+The employee's employment status should remain unchanged.
+Dependencies:
+Employee Information Management
+User Roles and Permissions
+Document Management
+HR Workflow
+Related policies / attachments:
+Organization's resignation policy
+Employment contract
+Resignation letter template
+US-002 — Review Employee Resignation Request by HR
+User story:
+As an authorized HR user, I want to review an employee's resignation request, so that I can verify the request details and initiate the required resignation processing activities.
+Business value:
+Ensures resignation requests are properly reviewed by HR.
+Supports accurate notice period and separation planning.
+Helps identify work handover and clearance requirements.
+Centralizes resignation management within HR.
+Preconditions:
+An employee should have submitted a resignation request.
+The resignation request should have been automatically forwarded to HR.
+The HR user should have permission to review resignation requests.
+Trigger:
+A resignation request is received by HR.
+Business rules:
+BR-001: The system should make submitted resignation requests available to authorized HR users.
+BR-002: HR should be able to review the employee's resignation details and employment information.
+BR-003: HR should be able to accept the request for processing or return it to the employee for correction.
+BR-004: HR should provide comments when returning a request for correction.
+BR-005: The system should record the HR reviewer, review date, and action taken.
+BR-006: HR should verify the proposed last working date against the applicable employment contract and resignation policy.
+BR-007: HR should be able to update or confirm the proposed last working date according to applicable organizational rules.
+BR-008: HR's review should not automatically change the employee's employment status.
+BR-009: The system should maintain the complete review history.
+Information required:
+Employee
+Department
+Position
+Resignation submission date
+Resignation reason
+Proposed last working date
+Applicable notice period
+Resignation letter
+HR comments
+Review decision
+Review date
+Acceptance criteria:
+AC-001: Given a submitted resignation request, when an authorized HR user opens the request, then the system should display the employee's resignation details.
+AC-002: Given a resignation request under HR review, when HR accepts it for processing, then the system should update the request status accordingly and make it available for subsequent resignation activities.
+AC-003: Given a resignation request contains incomplete or incorrect information, when HR returns it for correction, then the system should record the reason and notify the employee.
+AC-004: Given HR takes action, when the action is saved, then the system should record the HR reviewer and review date.
+AC-005: Given a user without HR review permission, when the user attempts to review a resignation request, then the system should deny the action.
+AC-006: Given HR reviews a resignation request, when the review is completed, then the employee's employment status should remain unchanged until the effective separation date.
+Edge cases:
+The resignation request contains incomplete information.
+The proposed last working date conflicts with the applicable notice period.
+The employee submits an incorrect resignation letter.
+The resignation request has already been processed by another HR user.
+Postconditions:
+The resignation request should reflect the HR review outcome.
+Accepted requests should proceed to resignation processing.
+Returned requests should remain available for employee correction.
+The review history should be maintained.
+Dependencies:
+Employee Information Management
+User Roles and Permissions
+Document Management
+HR Workflow
+Related policies / attachments:
+Organization's resignation policy
+Employment contract
+US-003 — Manage Employee Notice Period
+User story:
+As an authorized HR user, I want to manage an employee's resignation notice period, so that the organization can ensure the employee fulfills the required notice period or receives an approved waiver.
+Business value:
+Supports compliance with employment contracts and organizational policies.
+Helps departments plan work transition and replacement.
+Provides clarity on the employee's final working date.
+Preconditions:
+The resignation request should have been reviewed and accepted for processing by HR.
+The employee's employment contract and applicable notice period rules should be available.
+Trigger:
+HR accepts the resignation request for processing.
+Business rules:
+BR-001: The system should determine the applicable notice period based on the organization's policy and employment contract.
+BR-002: The system should allow authorized HR users to record the notice period.
+BR-003: The system should calculate the expected last working date based on the applicable notice period.
+BR-004: Any change to the notice period should require an authorized user and a recorded reason.
+BR-005: The system should support an approved notice period waiver or reduction.
+BR-006: The system should maintain the original and revised last working dates.
+BR-007: The system should record the approval or authorization of any notice period waiver or reduction.
+Information required:
+Employee
+Resignation date
+Applicable notice period
+Notice period start date
+Expected last working date
+Revised last working date, if applicable
+Notice period waiver or reduction
+Reason for waiver or reduction
+Authorization details
+Acceptance criteria:
+AC-001: Given an accepted resignation request, when HR records the applicable notice period, then the system should calculate the expected last working date.
+AC-002: Given a notice period is waived or reduced, when an authorized user records the change with the required authorization, then the system should update the last working date.
+AC-003: Given the last working date is changed, when the change is saved, then the system should preserve the original date and record the reason for the change.
+AC-004: Given an unauthorized user, when the user attempts to change the notice period, then the system should deny the action.
+AC-005: Given a notice period waiver is requested but not authorized, when the request is reviewed, then the system should retain the original notice period until authorization is granted.
+Edge cases:
+The employment contract does not specify a notice period.
+The proposed last working date is inconsistent with the required notice period.
+A notice period waiver is requested but not authorized.
+The last working date falls on a non-working day or public holiday.
+Postconditions:
+The employee's applicable notice period should be recorded.
+The expected or authorized last working date should be maintained.
+Dependencies:
+Employee Information Management
+Employment Contract Management
+Organization Calendar
+User Roles and Permissions
+Related policies / attachments:
+Employment contract
+Organization's resignation policy
+Notice period policy
+US-004 — Manage Employee Work Handover
+User story:
+As an authorized supervisor, I want to manage an employee's work handover before resignation, so that outstanding responsibilities, assignments, and organizational information are properly transferred.
+Business value:
+Supports business continuity.
+Reduces disruption caused by employee separation.
+Ensures accountability for outstanding work and assigned responsibilities.
+Preconditions:
+The resignation request should have been accepted for processing by HR.
+The employee should have assigned duties, responsibilities, or organizational assets where applicable.
+Trigger:
+An employee enters the resignation notice period.
+Business rules:
+BR-001: The system should allow the responsible supervisor to define the employee's handover requirements.
+BR-002: Handover activities should be assigned to responsible employees or departments.
+BR-003: The system should allow each handover activity to be tracked by status.
+BR-004: The supervisor should be able to review and confirm completion of handover activities.
+BR-005: The system should maintain the handover details and completion history.
+BR-006: Outstanding tasks should be identified before the employee's final working date.
+Information required:
+Employee
+Department
+Position
+Handover activity or responsibility
+Assigned receiving employee
+Handover description
+Handover due date
+Handover status
+Supervisor comments
+Completion date
+Supporting documents, if applicable
+Acceptance criteria:
+AC-001: Given a resignation request accepted for processing, when a supervisor creates handover activities, then the system should record the activities against the employee's resignation process.
+AC-002: Given assigned handover activities, when the responsible person updates their progress, then the system should update the handover status.
+AC-003: Given all required handover activities are completed, when the supervisor reviews the handover, then the system should allow the supervisor to confirm completion.
+AC-004: Given incomplete handover activities, when the supervisor reviews the handover, then the system should identify the outstanding activities.
+AC-005: Given a handover activity is completed, when the record is saved, then the system should maintain the responsible user and completion date.
+Edge cases:
+The employee has no assigned receiving employee.
+Handover activities remain incomplete on the proposed last working date.
+The assigned receiving employee becomes unavailable.
+The employee's resignation date changes after handover activities have been created.
+Postconditions:
+Handover activities should be recorded and tracked.
+The handover completion status should be available for the clearance process.
+Dependencies:
+Employee Information Management
+User Roles and Permissions
+Department and Position Management
+Related policies / attachments:
+Organization's handover policy
+Employee separation checklist
+US-005 — Manage Employee Clearance
+User story:
+As an authorized HR user, I want to manage the employee clearance process, so that the organization can verify the return of organizational property and settlement of outstanding responsibilities before separation.
+Business value:
+Ensures organizational assets are properly returned.
+Supports settlement of outstanding obligations.
+Provides evidence that required separation procedures have been completed.
+Preconditions:
+The resignation request should have been accepted for processing by HR.
+The employee should have an established clearance process.
+Trigger:
+The employee approaches the approved last working date.
+Business rules:
+BR-001: The system should support clearance activities assigned to relevant departments.
+BR-002: Each responsible department should be able to update its clearance status.
+BR-003: The system should record outstanding organizational property or obligations.
+BR-004: The system should allow authorized HR users to confirm clearance completion.
+BR-005: The system should maintain clearance history and supporting documents.
+BR-006: Incomplete clearance activities should be clearly identified.
+BR-007: Clearance should cover applicable organizational assets, financial obligations, documents, access items, and other assigned responsibilities.
+BR-008: The system should not automatically assume that all clearance activities are applicable to every employee.
+Information required:
+Employee
+Department responsible for clearance
+Clearance activity
+Assigned responsible person
+Organizational property assigned to the employee
+Outstanding obligations
+Clearance status
+Remarks
+Supporting attachment, if applicable
+Clearance completion date
+Responsible user's confirmation
+Acceptance criteria:
+AC-001: Given a resignation request accepted for processing, when HR initiates the clearance process, then the system should create the required clearance activities.
+AC-002: Given a clearance activity assigned to a department, when the responsible user updates its status, then the system should save the clearance progress.
+AC-003: Given an employee has outstanding organizational property or obligations, when the clearance record is reviewed, then the system should display the outstanding items.
+AC-004: Given all applicable clearance activities are completed, when an authorized HR user confirms clearance, then the system should update the overall clearance status to completed.
+AC-005: Given incomplete clearance activities, when HR reviews the clearance record, then the system should identify the outstanding items.
+AC-006: Given an unauthorized user, when the user attempts to confirm clearance, then the system should deny the action.
+Edge cases:
+The employee has no organizational property assigned.
+A department does not complete its clearance activity on time.
+The employee has outstanding financial obligations.
+The employee disputes an outstanding clearance item.
+The employee's last working date changes while clearance is in progress.
+Postconditions:
+Clearance activities should be recorded and tracked.
+The overall clearance status should reflect the completion of applicable activities.
+Outstanding clearance items should remain visible until resolved.
+Dependencies:
+Employee Information Management
+Fixed Asset Management
+Finance and Payroll
+Inventory Management
+User Roles and Permissions
+Related policies / attachments:
+Employee clearance policy
+Asset return guidelines
+Employee separation checklist
+US-006 — Record Employee Final Settlement
+User story:
+As an authorized HR or Finance user, I want to record an employee's final settlement information, so that the organization can properly account for outstanding salary, benefits, deductions, and other applicable payments or obligations.
+Business value:
+Supports accurate employee final settlement.
+Improves coordination between HR, Payroll, and Finance.
+Maintains a record of financial obligations arising from employee separation.
+Preconditions:
+The resignation request should have been accepted for processing by HR.
+The employee's employment and payroll information should be available.
+The responsible HR or Finance user should have the required permission.
+Trigger:
+The employee approaches the final working date or becomes eligible for final settlement processing.
+Business rules:
+BR-001: The system should support recording the employee's final settlement information.
+BR-002: Final settlement should consider applicable outstanding salary, benefits, allowances, leave balances, deductions, and other approved entitlements or obligations.
+BR-003: Settlement calculations should follow the organization's approved policies and applicable employment rules.
+BR-004: The system should distinguish between amounts payable to the employee and amounts recoverable from the employee.
+BR-005: The system should maintain settlement approval and payment status.
+BR-006: The system should maintain the final settlement history.
+BR-007: Only authorized users should approve or confirm final settlement.
+BR-008: Recording final settlement information should not by itself create an accounting posting unless the relevant Finance process is completed.
+Information required:
+Employee
+Last working date
+Outstanding salary
+Leave balance and applicable leave payment
+Applicable benefits and allowances
+Outstanding deductions
+Outstanding loans or advances
+Other payable or recoverable amounts
+Total settlement amount
+Settlement approval details
+Payment date
+Payment reference, if applicable
+Remarks and supporting documents
+Acceptance criteria:
+AC-001: Given an employee with a resignation request accepted for processing, when an authorized user records final settlement information, then the system should save the settlement record against the employee.
+AC-002: Given applicable salary, benefits, deductions, and obligations, when the settlement is prepared, then the system should present the relevant amounts for review.
+AC-003: Given a settlement record, when an authorized approver reviews it, then the system should allow the approver to approve or reject the settlement with comments.
+AC-004: Given an approved settlement, when payment is confirmed by an authorized user, then the system should update the settlement payment status.
+AC-005: Given a settlement record is rejected, when the record is reviewed, then the system should display the rejection reason and allow correction according to the approved workflow.
+AC-006: Given an unauthorized user, when the user attempts to approve or confirm final settlement, then the system should deny the action.
+Edge cases:
+The employee has outstanding loans or salary advances.
+The employee has unused leave balances.
+The employee disputes the settlement calculation.
+The employee has outstanding deductions or recoverable amounts.
+The settlement is approved but payment has not been completed.
+Postconditions:
+The final settlement record should be maintained.
+The settlement approval and payment status should be available for review.
+The employee's outstanding financial obligations should remain identifiable until resolved.
+Dependencies:
+Employee Information Management
+Payroll Management
+Leave Management
+Finance and Accounting
+Employee Loan and Advance Management
+User Roles and Permissions
+Related policies / attachments:
+Employee final settlement policy
+Payroll policy
+Leave policy
+Employee loan and advance policy
+US-007 — Complete Employee Resignation and Update Employment Status
+User story:
+As an authorized HR user, I want to complete the employee resignation process and update the employment status, so that the employee's employment record accurately reflects the separation.
+Business value:
+Maintains accurate employee employment status.
+Ensures employee separation is properly recorded.
+Supports accurate HR reporting and workforce records.
+Preconditions:
+The resignation request should have been reviewed and accepted for processing by HR.
+The employee's final working date should be confirmed.
+Required separation activities should be completed or formally resolved according to organizational policy.
+Trigger:
+The employee reaches the approved last working date and the resignation process is ready for completion.
+Business rules:
+BR-001: The system should update the employee's employment status to resigned when the approved resignation becomes effective.
+BR-002: The system should use the approved last working date as the effective separation date.
+BR-003: The system should preserve the employee's employment history and previous employment information.
+BR-004: The system should record the resignation reason and final separation details.
+BR-005: The system should prevent unauthorized changes to the employee's separation status.
+BR-006: The system should retain the employee's historical records according to the organization's approved records retention policy.
+BR-007: The system should make the employee's resignation information available for authorized HR reporting.
+BR-008: Any outstanding clearance or settlement items should remain recorded and accessible after separation.
+BR-009: The system should not permanently delete the employee's record as a result of resignation.
+Information required:
+Employee
+Resignation request
+Resignation reason
+Approved last working date
+Actual separation date
+Final employment status
+Clearance status
+Final settlement status
+HR confirmation
+Supporting documents
+Acceptance criteria:
+AC-001: Given a resignation request accepted for processing and a confirmed last working date, when the resignation becomes effective, then the system should update the employee's employment status to resigned.
+AC-002: Given an employee's resignation is completed, when the employee record is viewed, then the system should display the resignation date and final employment status.
+AC-003: Given an employee's resignation is completed, when the employee's employment history is viewed, then the system should preserve the employee's previous employment information and resignation details.
+AC-004: Given outstanding clearance or settlement items remain, when the employee's record is viewed after separation, then the system should continue to display those outstanding items.
+AC-005: Given an unauthorized user, when the user attempts to change the employee's employment status, then the system should deny the action.
+AC-006: Given an employee has resigned, when authorized HR users access historical employee information, then the system should make the retained records available according to their permissions.
+Edge cases:
+The employee's actual last working date differs from the approved date.
+The employee has outstanding clearance activities.
+Final settlement has not been completed.
+The resignation is cancelled before its effective date.
+The employee has another pending employment transaction.
+Postconditions:
+The employee's employment status should be updated to resigned.
+The approved separation date and resignation details should be recorded.
+The employee's historical records should remain available to authorized users.
+Outstanding separation activities should remain traceable.
+Dependencies:
+Employee Information Management
+Employee Clearance
+Payroll Management
+Finance and Accounting
+User Roles and Permissions
+Related policies / attachments:
+Organization's resignation policy
+Employee separation policy
+Records retention policy
+US-008 — Cancel or Withdraw Employee Resignation
+User story:
+As an authorized HR user, I want to record the cancellation or withdrawal of an employee's resignation request, so that the organization can maintain accurate resignation records when an employee decides not to proceed with resignation.
+Business value:
+Supports changes in employee resignation decisions.
+Prevents incorrect employee separation.
+Maintains a complete history of resignation requests and decisions.
+Preconditions:
+The employee should have an existing resignation request.
+The user should have permission to process resignation cancellation or withdrawal.
+Trigger:
+An employee requests to withdraw a resignation or HR receives authorization to cancel it.
+Business rules:
+BR-001: The system should allow a resignation request to be withdrawn or cancelled according to the organization's approved policy.
+BR-002: A request still under HR review should be withdrawable by the employee or an authorized HR user.
+BR-003: A resignation accepted for processing by HR should only be cancelled with the required authorization.
+BR-004: The system should record the cancellation reason, date, and responsible user.
+BR-005: A cancelled or withdrawn resignation request should remain in the employee's resignation history.
+BR-006: If the resignation is cancelled before its effective date, the employee's employment status should remain active.
+BR-007: The system should not automatically reverse completed financial or employment transactions without the required authorized process.
+Information required:
+Employee
+Resignation request
+Cancellation or withdrawal date
+Reason for cancellation or withdrawal
+Requested by
+Authorized by, if applicable
+Comments
+Supporting document, if applicable
+Acceptance criteria:
+AC-001: Given a resignation request under HR review, when the employee or authorized HR user withdraws it according to policy, then the system should update the request status to withdrawn.
+AC-002: Given a resignation request accepted for processing, when an authorized user cancels it with the required authorization, then the system should update the request status to cancelled.
+AC-003: Given a resignation request is cancelled or withdrawn, when the employee's resignation history is viewed, then the system should display the cancellation or withdrawal details.
+AC-004: Given a resignation is cancelled before its effective date, when the employee's employment record is viewed, then the employment status should remain active.
+AC-005: Given a user without the required permission, when the user attempts to cancel a resignation, then the system should deny the action.
+AC-006: Given a resignation has already become effective, when a user attempts to cancel it, then the system should prevent cancellation through the ordinary resignation workflow.
+Edge cases:
+The resignation request has already been withdrawn.
+The resignation has already become effective.
+The employee requests withdrawal after clearance activities have started.
+Final settlement processing has already started.
+The cancellation request is submitted by an unauthorized user.
+Postconditions:
+The resignation request should reflect its cancellation or withdrawal status.
+The reason and responsible user should be recorded.
+The employee's employment status should remain accurate.
+The resignation history should be preserved.
+Dependencies:
+Employee Information Management
+User Roles and Permissions
+Payroll Management
+Finance and Accounting
+Related policies / attachments:
+Organization's resignation policy
+Employee separation policy

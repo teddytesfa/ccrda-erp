@@ -1,0 +1,714 @@
+US-TRN-001 — Conduct Annual Employee Training Needs Assessment
+Priority: Critical
+Actor: Human Resource Manager / HR Officer
+User story:
+As an HR Manager, I want to conduct an annual training needs assessment, so that CCRDA can identify employee skill gaps and determine appropriate training and development requirements.
+Business value:
+Identifies organizational and individual competency gaps.
+Supports effective employee development.
+Aligns training activities with CCRDA's institutional objectives.
+Preconditions:
+Employee records are available.
+Relevant organizational objectives and work plans are available.
+Previous performance evaluation information is available where applicable.
+Trigger:
+The annual training needs assessment period begins.
+Business rules:
+Business Rule Statement: CCRDA shall conduct training needs assessments annually to identify employee skill gaps and training requirements based on institutional needs.
+BR-001: HRM shall conduct a training needs assessment on a yearly basis.
+BR-002: Performance evaluation results shall be used to identify employee training and development needs.
+BR-003: Other relevant sources of information shall also be considered when identifying training needs.
+BR-004: Training needs shall support CCRDA's institutional objectives and strategic direction.
+Information required:
+Employee information.
+Department and position information.
+Current competencies and required competencies.
+Performance evaluation results.
+Identified skill gaps.
+Training needs and recommendations.
+Institutional priorities.
+Acceptance criteria:
+AC-001 Given the annual assessment period, when HRM initiates the assessment, then the system shall allow HRM to conduct the annual training needs assessment.
+AC-002 Given available employee performance evaluation results, when HRM conducts the assessment, then the system shall make the relevant information available for identifying training needs.
+AC-003 Given identified competency gaps, when HRM records the assessment, then the system shall allow the corresponding training needs to be documented.
+AC-004 Given different departments, when HRM conducts the assessment, then the system shall allow training needs to be identified for each department.
+AC-005 Given a completed assessment, when HRM submits it, then the system shall retain the assessment results and responsible officer.
+AC-006 Given an incomplete assessment, when HRM attempts to finalize it, then the system shall identify missing required information.
+Edge cases:
+Employee performance evaluation information is unavailable.
+Departments submit incomplete training needs.
+Multiple employees have similar training requirements.
+Organizational priorities change during the assessment.
+Postconditions:
+Annual training needs are documented.
+Identified competency gaps are available for training planning.
+Dependencies:
+Employee Management.
+Performance Management.
+Organizational Structure.
+HR Planning.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 11.2.2, page 26.
+CCRDA HRM Policy Manual, Section 11.2.6, page 26.
+Open decisions:
+OPEN-TRN-001: What is the official annual schedule and deadline for completing training needs assessments?
+Proposed default: HRM shall establish an annual assessment schedule aligned with CCRDA's planning cycle, subject to management confirmation.
+US-TRN-002 — Identify and Consolidate Employee Training Requirements
+Priority: High
+Actor: HR Officer / HR Manager
+User story:
+As an HR Officer, I want to consolidate identified employee training needs, so that CCRDA can prioritize training requirements according to institutional needs.
+Business value:
+Avoids duplication of training activities.
+Supports coordinated training planning.
+Helps identify common and department-specific competency gaps.
+Preconditions:
+Training needs assessments have been conducted.
+Employee and departmental information is available.
+Trigger:
+HRM completes the collection of departmental training needs.
+Business rules:
+Business Rule Statement: Training topics shall be identified based on the annual training needs assessment and the institutional requirements of CCRDA.
+BR-005: Training topics shall be derived from identified training needs.
+BR-006: Institutional needs shall guide the identification of training priorities.
+BR-007: Individual employee aspirations may be considered, but training and development programmes shall primarily fulfill CCRDA's institutional needs.
+Information required:
+Departmental training needs.
+Employee competency gaps.
+Proposed training topics.
+Institutional priorities.
+Identified target employees.
+Training objectives.
+Acceptance criteria:
+AC-007 Given completed departmental training assessments, when HRM consolidates the results, then the system shall allow HRM to group related training needs.
+AC-008 Given identified training needs, when HRM proposes training topics, then the system shall allow the proposed topics to be linked to institutional requirements.
+AC-009 Given similar training requirements across departments, when HRM consolidates the requirements, then the system shall allow common training topics to be identified.
+AC-010 Given an employee's individual training aspiration, when HRM evaluates the request, then the system shall allow consideration of the request in relation to CCRDA's institutional needs.
+AC-011 Given consolidated training requirements, when HRM completes the consolidation, then the system shall retain the identified topics and their supporting justifications.
+Edge cases:
+Different departments submit conflicting training priorities.
+Training requirements are duplicated.
+Proposed training topics do not support institutional needs.
+Individual aspirations cannot be accommodated within available resources.
+Postconditions:
+Consolidated training requirements are documented.
+Proposed training topics are available for management consideration.
+Dependencies:
+Training Needs Assessment.
+Employee Management.
+Organizational Structure.
+HR Planning.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Sections 11.1.6 and 11.2.3, pages 25–26.
+Open decisions:
+OPEN-TRN-002: What formal criteria should HRM use to prioritize competing training needs?
+Proposed default: Prioritize institutional relevance, identified competency gaps and available resources, subject to management approval.
+US-TRN-003 — Prepare and Submit Annual Training Plan for Approval
+Priority: Critical
+Actor: HR Manager
+User story:
+As an HR Manager, I want to prepare and submit a training plan for management approval, so that employee training activities are properly planned and aligned with organizational priorities and available funds.
+Business value:
+Supports organized training implementation.
+Promotes responsible utilization of training resources.
+Ensures training activities receive the required management consideration.
+Preconditions:
+Training needs assessment has been completed.
+Proposed training topics have been identified.
+Available funding information is accessible.
+Trigger:
+HRM completes the consolidation of training requirements.
+Business rules:
+Business Rule Statement: Training topics identified through the training needs assessment shall be proposed for management approval before implementation.
+BR-008: HRM shall prepare training proposals based on identified training needs.
+BR-009: Training opportunities shall depend on institutional needs and availability of funds.
+BR-010: Training proposals shall be submitted for management approval.
+BR-011: Training activities shall not be treated as automatically approved merely because they appear in a proposed training plan.
+Information required:
+Proposed training topics.
+Training objectives.
+Target employees.
+Proposed training methods.
+Estimated costs.
+Proposed training periods.
+Available funding information.
+Institutional justification.
+Acceptance criteria:
+AC-012 Given consolidated training needs, when HRM prepares the annual training plan, then the system shall allow proposed training activities to be recorded.
+AC-013 Given a proposed training activity, when HRM submits the plan, then the system shall make the proposal available for management approval.
+AC-014 Given a training proposal, when management approves it, then the system shall record the approval decision.
+AC-015 Given a training proposal, when management rejects or returns it, then the system shall record the decision and comments.
+AC-016 Given a training proposal without required funding information, when HRM submits it, then the system shall identify the missing information.
+AC-017 Given an unapproved training plan, when HRM attempts to implement the proposed activity as an approved activity, then the system shall identify its pending approval status.
+Edge cases:
+Management rejects the proposed training plan.
+Funding is insufficient.
+Training priorities change after submission.
+Management requests modification of the proposed plan.
+Postconditions:
+The proposed training plan is documented.
+Management approval decisions are retained.
+Approved training activities are available for implementation planning.
+Dependencies:
+Training Needs Assessment.
+Training Requirements Management.
+Budget Management.
+Management Approval.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Sections 11.2.1 and 11.2.3, page 26.
+Open decisions:
+OPEN-TRN-003: Which management authority or committee provides approval of the annual training plan?
+Proposed default: Follow CCRDA's existing management approval and delegation arrangements.
+US-TRN-004 — Manage Local Training Programs and Exposure Visits
+Priority: High
+Actor: HR Officer / HR Manager
+User story:
+As an HR Officer, I want to organize local training programs and exposure visits, so that employees can improve their technical expertise, leadership skills and professional competencies.
+Business value:
+Enhances employee knowledge and skills.
+Supports professional development.
+Improves organizational performance.
+Preconditions:
+The proposed training activity has been identified.
+Required management approval has been obtained.
+Required financial resources are available.
+Trigger:
+An approved local training program or exposure visit is scheduled for implementation.
+Business rules:
+Business Rule Statement: HRM shall organize in-country training programs and exposure visits based on institutional needs and available resources.
+BR-012: Local training shall address identified employee or organizational development needs.
+BR-013: Training implementation shall depend on available resources.
+BR-014: Training programs shall aim to enhance technical expertise and leadership skills.
+Information required:
+Training topic.
+Training provider.
+Training location.
+Training objectives.
+Target participants.
+Training dates and duration.
+Approved budget.
+Training arrangements.
+Acceptance criteria:
+AC-018 Given an approved local training activity, when HRM organizes the activity, then the system shall allow the training details to be recorded.
+AC-019 Given an approved exposure visit, when HRM schedules the activity, then the system shall allow its objectives, participants and schedule to be documented.
+AC-020 Given an approved training activity, when HRM confirms the training arrangements, then the system shall retain the confirmed information.
+AC-021 Given insufficient financial resources, when HRM reviews the proposed activity, then the system shall allow the activity to be deferred or recorded as pending resource availability.
+AC-022 Given a completed training activity, when HRM closes the activity, then the system shall retain its implementation information.
+Edge cases:
+Training provider cancels the activity.
+Training dates change.
+Required funding becomes unavailable.
+An employee cannot attend the scheduled training.
+Postconditions:
+Local training activities and exposure visits are documented.
+Training implementation information is available to HRM.
+Dependencies:
+Training Plan Management.
+Budget Management.
+Employee Management.
+Training Provider Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Sections 11.2.1 and 11.2.4, page 26.
+Open decisions:
+OPEN-TRN-004: What additional approval and documentation are required for local training and exposure visits?
+Proposed default: Follow the approved training plan and applicable CCRDA financial and administrative procedures.
+US-TRN-005 — Manage Overseas Training Opportunities
+Priority: Critical
+Actor: HR Manager / HR Officer
+User story:
+As an HR Manager, I want to manage overseas training opportunities, so that CCRDA employees can access relevant international training and professional development opportunities in accordance with institutional needs and available resources.
+Business value:
+Strengthens technical and professional competencies.
+Supports international knowledge sharing.
+Promotes employee development and institutional capacity.
+Preconditions:
+An overseas training opportunity has been identified.
+The opportunity is relevant to CCRDA's institutional needs.
+Available resources have been considered.
+Trigger:
+HRM receives or identifies an overseas training opportunity.
+Business rules:
+Business Rule Statement: Overseas training opportunities shall be awarded on a transparent and competitive basis, with candidate evaluation and recommendations undertaken by OHRDC for Executive Director approval.
+BR-015: Overseas training opportunities shall be based on institutional needs and available resources.
+BR-016: Selection shall be transparent and competitive.
+BR-017: OHRDC shall evaluate and propose candidates.
+BR-018: Final candidate approval shall be obtained from the Executive Director.
+Information required:
+Training opportunity details.
+Training provider and country.
+Training objectives.
+Eligibility requirements.
+Application requirements.
+Available training places.
+Estimated costs.
+Proposed training dates.
+Acceptance criteria:
+AC-023 Given an overseas training opportunity, when HRM registers the opportunity, then the system shall allow its details and requirements to be recorded.
+AC-024 Given a registered opportunity, when HRM announces the opportunity, then the system shall make the opportunity available to eligible employees through the approved communication process.
+AC-025 Given an overseas training opportunity, when employees apply, then the system shall allow their applications to be registered.
+AC-026 Given multiple applicants, when OHRDC evaluates them, then the system shall support transparent and competitive candidate evaluation.
+AC-027 Given evaluated candidates, when OHRDC completes its assessment, then the system shall allow recommended candidates to be submitted to the Executive Director.
+AC-028 Given a recommended candidate, when the Executive Director makes a decision, then the system shall record the approval or rejection.
+AC-029 Given an overseas training opportunity without available funding, when HRM processes the opportunity, then the system shall allow it to be recorded as pending resource availability.
+Edge cases:
+No employees apply.
+Only one employee applies.
+Applicants have equal evaluation scores.
+The training opportunity is cancelled.
+The Executive Director rejects the recommended candidate.
+Postconditions:
+Overseas training opportunities are documented.
+Candidate evaluations and recommendations are retained.
+The Executive Director's decision is recorded.
+Dependencies:
+Employee Management.
+Training Opportunity Management.
+OHRDC Evaluation.
+Executive Director Approval.
+Budget Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Sections 11.2.4 and 11.2.5, page 26.
+Open decisions:
+OPEN-TRN-005: What additional eligibility requirements apply to overseas training applicants beyond the selection requirements established by the applicable opportunity?
+Proposed default: Apply the published opportunity requirements and the approved CCRDA selection criteria without introducing unsupported eligibility restrictions.
+US-TRN-006 — Apply for Employee Training Opportunities
+Priority: High
+Actor: Employee
+User story:
+As an employee, I want to apply for available training opportunities, so that I can improve my professional competencies and contribute more effectively to CCRDA's objectives.
+Business value:
+Encourages employee development.
+Provides a formal application process.
+Supports transparent access to training opportunities.
+Preconditions:
+A training opportunity has been announced.
+The employee has an active employment record.
+The employee can access the training application process.
+Trigger:
+An employee decides to apply for an announced training opportunity.
+Business rules:
+Business Rule Statement: Employee training opportunities shall be considered according to institutional needs, applicable selection requirements and available resources.
+BR-019: Employees may submit applications for announced training opportunities.
+BR-020: Applications shall contain the information required for the relevant opportunity.
+BR-021: Overseas training and scholarship applications shall be subject to transparent and competitive evaluation.
+BR-022: Individual employee aspirations may be considered in relation to institutional needs.
+Information required:
+Employee information.
+Current position and department.
+Educational background.
+Professional experience.
+Relevant work experience.
+Performance evaluation information, where applicable.
+Proposed training opportunity.
+Application justification.
+Supporting documents.
+Acceptance criteria:
+AC-030 Given an announced training opportunity, when an employee accesses the opportunity, then the system shall display its relevant information and application requirements.
+AC-031 Given an eligible employee, when the employee completes the required application information, then the system shall allow the application to be submitted.
+AC-032 Given incomplete mandatory application information, when the employee attempts to submit the application, then the system shall identify the missing information.
+AC-033 Given a successfully submitted application, when the submission is completed, then the system shall generate a unique application reference.
+AC-034 Given a submitted application, when the employee accesses the application history, then the system shall display its current status.
+AC-035 Given an employee attempting to submit an application on behalf of another employee without authorization, when the submission is attempted, then the system shall prevent the unauthorized action.
+Edge cases:
+Employee submits duplicate applications.
+Application deadline has passed.
+Supporting documents are missing.
+Employee submits an application for an opportunity for which they do not meet the published requirements.
+Postconditions:
+Employee applications are registered.
+Applications are available for the applicable review and selection process.
+Dependencies:
+Employee Management.
+Training Opportunity Management.
+User Access Management.
+Document Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Sections 11.2.5 and 11.4, pages 26–27.
+Open decisions:
+OPEN-TRN-006: What are the official application submission and closing procedures?
+Proposed default: Use an officially announced application period and the requirements approved for each training opportunity.
+US-TRN-007 — Evaluate and Select Overseas Training Candidates
+Priority: Critical
+Actor: OHRDC
+User story:
+As OHRDC, I want to evaluate and rank overseas training applicants using the approved selection criteria, so that candidates are selected transparently, competitively and fairly.
+Business value:
+Promotes objective candidate selection.
+Supports fairness and transparency.
+Ensures selection follows the HRM Policy.
+Preconditions:
+Overseas training applications have been received.
+Applicant information and supporting documents are available.
+The applicable selection criteria are established.
+Trigger:
+The overseas training application period closes and candidate evaluation begins.
+Business rules:
+Business Rule Statement: OHRDC shall evaluate overseas training candidates using the selection criteria and associated weights prescribed in Section 11.4 of the CCRDA HRM Policy and propose candidates for Executive Director approval.
+BR-023: Educational background relevance shall carry a weight of 40%.
+BR-024: Service years in CCRDA shall carry a weight of 20%.
+BR-025: Performance evaluation of the preceding year shall carry a weight of 20%.
+BR-026: Total work experience shall carry a weight of 10%.
+BR-027: Relevance of the applicant's work experience in CCRDA to the intended program shall carry a weight of 10%.
+BR-028: The total selection score shall be 100%.
+BR-029: Educational background relevance shall be rated as directly related (40), partially related (30) or not related (20).
+BR-030: For service years, preceding-year performance evaluation and total work experience, the highest applicant shall receive the full criterion score and other applicants shall receive scores proportional to the highest.
+BR-031: Work experience relevance shall be rated as directly related (10), partially related (5) or not related (0).
+BR-032: OHRDC shall propose evaluated candidates for Executive Director approval.
+Information required:
+Applicant information.
+Educational background.
+Service years in CCRDA.
+Preceding-year performance evaluation.
+Total work experience.
+Relevant work experience in CCRDA.
+Intended training program.
+Evaluation scores.
+Candidate ranking.
+OHRDC recommendation.
+Acceptance criteria:
+AC-036 Given overseas training applicants, when OHRDC begins evaluation, then the system shall make the prescribed selection criteria available.
+AC-037 Given an applicant's educational background, when OHRDC evaluates relevance, then the system shall support the policy ratings of 40, 30 or 20.
+AC-038 Given applicants with different service years, when OHRDC evaluates service years, then the system shall calculate proportional scores using the highest applicant's service years as the reference for the full criterion score.
+AC-039 Given preceding-year performance evaluation information, when OHRDC evaluates applicants, then the system shall calculate the proportional scores using the prescribed 20% weight.
+AC-040 Given total work experience information, when OHRDC evaluates applicants, then the system shall calculate the proportional scores using the prescribed 10% weight.
+AC-041 Given relevant work experience in CCRDA, when OHRDC evaluates its relevance, then the system shall support the policy ratings of 10, 5 or 0.
+AC-042 Given completed applicant evaluations, when the evaluation is finalized, then the system shall calculate the total score out of 100%.
+AC-043 Given evaluated applicants, when OHRDC completes the selection process, then the system shall allow candidates to be ranked according to their total scores.
+AC-044 Given completed evaluation results, when OHRDC submits its recommendation, then the system shall retain the evaluation results and proposed candidates for Executive Director approval.
+Edge cases:
+An applicant's preceding-year performance evaluation is unavailable.
+Educational background information is incomplete.
+Two or more candidates obtain equal total scores.
+The highest applicant has zero service years or zero work experience for a proportional criterion.
+Supporting documents contain inconsistent information.
+Postconditions:
+Candidate evaluations are documented.
+Selection scores and rankings are retained.
+OHRDC recommendations are available for Executive Director approval.
+Dependencies:
+Employee Management.
+Training Application Management.
+Performance Management.
+OHRDC Evaluation.
+Executive Director Approval.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Sections 11.2.5 and 11.4, pages 26–27.
+Open decisions:
+OPEN-TRN-007: How should ties between applicants with equal final scores be resolved?
+Proposed default: OHRDC shall document the tie and submit a justified recommendation for the applicable approval authority's decision.
+OPEN-TRN-008: How should missing preceding-year performance evaluation information be handled?
+Proposed default: Flag the missing information for HRM verification and obtain an authorized decision rather than automatically assigning a zero score.
+OPEN-TRN-009: How should proportional scoring be handled when the highest value for a criterion is zero?
+Proposed default: Refer the case to OHRDC for a documented decision before finalizing the ranking.
+US-TRN-008 — Approve Overseas Training Candidates
+Priority: Critical
+Actor: Executive Director
+User story:
+As the Executive Director, I want to review and approve candidates recommended by OHRDC for overseas training, so that overseas training opportunities are awarded in accordance with CCRDA's HRM Policy.
+Business value:
+Ensures management accountability.
+Supports transparent selection decisions.
+Prevents unauthorized candidate approval.
+Preconditions:
+OHRDC has completed the candidate evaluation.
+Recommended candidates have been submitted.
+Evaluation results and supporting documents are available.
+Trigger:
+OHRDC submits its candidate recommendations for approval.
+Business rules:
+Business Rule Statement: Overseas training candidates evaluated and proposed by OHRDC shall be submitted to the Executive Director for approval.
+BR-033: OHRDC shall evaluate and propose candidates.
+BR-034: The Executive Director shall approve the proposed candidates.
+BR-035: Candidate approval decisions shall be documented.
+BR-036: Training arrangements shall not be finalized as approved candidate arrangements before the required approval is obtained.
+Information required:
+Training opportunity details.
+Applicant information.
+Candidate evaluation results.
+Selection scores and rankings.
+OHRDC recommendation.
+Supporting documents.
+Acceptance criteria:
+AC-045 Given an OHRDC recommendation, when the Executive Director opens the submission, then the system shall display the candidate information and evaluation results.
+AC-046 Given a recommended candidate, when the Executive Director approves the candidate, then the system shall record the approval decision.
+AC-047 Given a recommended candidate, when the Executive Director rejects the recommendation, then the system shall record the rejection and comments.
+AC-048 Given an incomplete recommendation, when the Executive Director reviews it, then the system shall allow the recommendation to be returned for clarification.
+AC-049 Given a pending approval, when an unauthorized user attempts to approve the candidate, then the system shall prevent the unauthorized action.
+AC-050 Given a recorded approval decision, when the decision is saved, then the system shall retain the responsible authority and decision history.
+Edge cases:
+Executive Director requests additional clarification.
+Recommended candidate becomes unavailable.
+Training opportunity is cancelled before approval.
+Candidate approval is rejected.
+Postconditions:
+Candidate approval or rejection is recorded.
+Approved candidates are available for training arrangements.
+Dependencies:
+OHRDC Evaluation.
+Training Application Management.
+User Access Management.
+Notification Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Section 11.2.5, page 26.
+Open decisions:
+OPEN-TRN-010: What formal delegation arrangement applies when the Executive Director is unavailable?
+Proposed default: Only a formally authorized delegate may act, subject to CCRDA's approved delegation arrangements.
+US-TRN-009 — Manage Education Support and Scholarship Applications
+Priority: Critical
+Actor: Employee / HR Manager / OHRDC
+User story:
+As an HR Manager, I want to manage employee education support and scholarship applications, so that employees can access further education opportunities that are compatible with CCRDA's strategic direction and professional requirements.
+Business value:
+Supports continuous professional development.
+Strengthens employee competencies.
+Helps retain skilled and committed employees.
+Preconditions:
+An education support or scholarship opportunity has been identified.
+Relevant financial resources have been considered.
+The employee's employment and service information is available.
+Trigger:
+An employee applies for education support or HRM identifies an available scholarship opportunity.
+Business rules:
+Business Rule Statement: Education support and scholarship opportunities shall be considered according to CCRDA's strategic direction, available financial resources, applicable eligibility requirements and transparent competitive selection procedures.
+BR-037: CCRDA shall make efforts to provide further education opportunities where financial resources permit.
+BR-038: Education support shall be compatible with CCRDA's strategic direction.
+BR-039: HRM shall identify and establish contact with partners and other training support providers to secure scholarship opportunities.
+BR-040: Scholarship opportunities shall be awarded on a transparent and competitive basis.
+BR-041: OHRDC shall evaluate and propose scholarship candidates for Executive Director approval.
+BR-042: Employees must have served CCRDA for at least one year to be considered for scholarship opportunities.
+BR-043: Continuing education support may be provided subject to available funds and relevance to the employee's occupational and professional responsibilities.
+Information required:
+Employee information.
+Employment commencement date.
+Service duration.
+Educational background.
+Proposed educational program.
+Institution information.
+Program duration.
+Relevance to CCRDA's strategic direction.
+Relevance to occupational and professional responsibilities.
+Estimated education costs.
+Available financial support.
+Supporting documents.
+Acceptance criteria:
+AC-051 Given an education support opportunity, when HRM registers it, then the system shall allow its details and requirements to be documented.
+AC-052 Given an employee scholarship application, when HRM reviews eligibility, then the system shall identify whether the employee has completed at least one year of service with CCRDA.
+AC-053 Given an employee with less than one year of service, when the employee applies for a scholarship, then the system shall identify that the policy's minimum service requirement has not been met.
+AC-054 Given a scholarship application, when OHRDC evaluates the candidate, then the system shall support the applicable transparent and competitive selection process.
+AC-055 Given a recommended scholarship candidate, when OHRDC submits the recommendation, then the system shall make it available for Executive Director approval.
+AC-056 Given an employee enrolled in continuing education, when HRM evaluates the support request, then the system shall allow the relevance of the study to CCRDA's strategic direction and the employee's professional responsibilities to be documented.
+AC-057 Given unavailable financial resources, when HRM evaluates an education support request, then the system shall allow the request to be recorded as pending resource availability.
+Edge cases:
+Employee has not completed one year of service.
+Education program is not relevant to CCRDA's strategic direction.
+Scholarship funding is unavailable.
+Educational institution changes the program duration.
+Supporting academic documents are incomplete.
+Postconditions:
+Education support applications are documented.
+Eligibility assessments and selection decisions are retained.
+Approved applications are available for further processing.
+Dependencies:
+Employee Management.
+Training and Scholarship Management.
+OHRDC Evaluation.
+Executive Director Approval.
+Budget Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Sections 11.3.1–11.3.4 and 11.3.8, page 26.
+CCRDA HRM Policy Manual, Section 11.4, page 27.
+Open decisions:
+OPEN-TRN-011: What additional eligibility and documentation requirements apply to continuing education support?
+Proposed default: Assess relevance to CCRDA's strategic direction and the employee's occupational and professional responsibilities, subject to available funds and management approval.
+US-TRN-010 — Manage Study Leave and Scholarship Financial Support
+Priority: Critical
+Actor: HR Manager / Finance Officer
+User story:
+As an HR Manager, I want to manage study leave and applicable financial support for employees receiving CCRDA-facilitated scholarships, so that approved education arrangements are properly administered in accordance with the HRM Policy.
+Business value:
+Ensures consistent administration of scholarship benefits.
+Supports employee education and development.
+Promotes accountability in the use of organizational funds.
+Preconditions:
+The employee has received scholarship approval.
+The scholarship has been facilitated by CCRDA.
+Relevant study information is available.
+Trigger:
+An approved scholarship requires study leave and financial support arrangements.
+Business rules:
+Business Rule Statement: CCRDA shall grant study leave to employees it has facilitated for scholarships and shall pay half salary for nine months depending on the availability of funds.
+BR-044: Study leave shall be granted for employees covered by the applicable scholarship provision.
+BR-045: Half salary for nine months shall be subject to availability of funds.
+BR-046: The applicable study leaves and financial support arrangements shall be documented.
+BR-047: Financial support shall not be treated as automatically available where the required funds are unavailable.
+Information required:
+Employee information.
+Approved scholarship information.
+Educational institution.
+Study program.
+Study duration.
+Study leave period.
+Approved financial support.
+Funding availability.
+Relevant authorization.
+Acceptance criteria:
+AC-058 Given an approved CCRDA-facilitated scholarship, when HRM processes study leave, then the system shall allow the study leave arrangement to be recorded.
+AC-059 Given an approved scholarship, when financial support is assessed, then the system shall identify the policy provision for half salary for nine months.
+AC-060 Given sufficient financial resources, when the applicable financial support is approved, then the system shall allow the approved support arrangement to be recorded.
+AC-061 Given unavailable funds, when HRM reviews the financial support, then the system shall allow the funding limitation to be documented.
+AC-062 Given an approved study leave arrangement, when HRM finalizes the arrangement, then the system shall retain the approval and study period.
+AC-063 Given a change in study duration, when HRM receives the updated information, then the system shall allow the study leave record to be reviewed and updated through the authorized process.
+Edge cases:
+Scholarship is cancelled after study leave approval.
+Funding becomes unavailable.
+Study duration changes.
+Employee does not commence the approved study.
+Employee requests an extension of study leave.
+Postconditions:
+Study leave arrangements are documented.
+Approved scholarship financial support is recorded.
+Relevant financial decisions are available to authorized personnel.
+Dependencies:
+Scholarship Management.
+Employee Management.
+Leave Management.
+Payroll Management.
+Budget Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Sections 11.3.5 and 11.3.8, page 26.
+Open decisions:
+OPEN-TRN-012: What approval procedure and supporting documentation are required for study leave extensions?
+Proposed default: Refer extensions for HRM assessment and the applicable management approval.
+OPEN-TRN-013: How should half-salary payments be administered when funding availability changes during the nine-month period?
+Proposed default: Refer to the matter to HRM and Finance for a documented decision under the approved financial procedures.
+US-TRN-011 — Manage Scholarship Service Commitment and Agreement
+Priority: Critical
+Actor: HR Manager / Employee
+User story:
+As an HR Manager, I want to manage scholarship service commitment agreements, so that employees receiving scholarships commit to serving CCRDA after completing their studies in accordance with the HRM Policy.
+Business value:
+Protects CCRDA's investment in employee development.
+Promotes employee accountability.
+Supports retention of developed employee competencies.
+Preconditions:
+The employee has received scholarship approval.
+The scholarship study duration is known.
+The applicable scholarship support arrangement is documented.
+Trigger:
+An employee is approved for a scholarship.
+Business rules:
+Business Rule Statement: Employees granted scholarships shall sign an agreement committing to serve CCRDA after completing their studies for a period double the time spent on their studies.
+BR-048: Scholarship recipients shall sign a service commitment agreement.
+BR-049: The post-study service commitment period shall be double the time spent on the study.
+BR-050: Education support recipients shall commit to serving CCRDA relative to the amount and duration of educational time and support.
+BR-051: Where an employee fails to fulfill the applicable service commitment, CCRDA shall apply the refund or recovery provisions established by the HRM Policy.
+Information required:
+Employee information.
+Scholarship information.
+Study start date.
+Study completion date.
+Total study duration.
+Required service commitment period.
+Education support amount.
+Signed scholarship agreement.
+Applicable recovery information.
+Acceptance criteria:
+AC-064 Given an approved scholarship, when HRM prepares the scholarship agreement, then the system shall allow the applicable service commitment terms to be recorded.
+AC-065 Given a scholarship study duration, when HRM determines the service commitment period, then the system shall support calculation of a period double the time spent on the study.
+AC-066 Given an employee receiving a scholarship, when the agreement is finalized, then the system shall retain the signed agreement.
+AC-067 Given an employee who completes the study, when HRM records the completion date, then the system shall allow the required post-study service commitment period to be monitored.
+AC-068 Given an employee who fails to fulfill the applicable commitment, when HRM reviews the case, then the system shall allow the applicable refund or recovery process to be documented.
+AC-069 Given an education support recipient, when HRM processes the support, then the system shall allow the corresponding service commitment to be recorded relative to the amount and duration of support.
+Edge cases:
+Employee does not complete the study.
+Employee completes the study later than planned.
+Employee resigns before completing the service commitment.
+Study duration is extended.
+Signed agreement is missing.
+Postconditions:
+Scholarship agreements are maintained.
+Service commitment periods are recorded.
+Commitment fulfillment can be monitored.
+Dependencies:
+Scholarship Management.
+Employee Management.
+Document Management.
+Separation Management.
+Finance Management.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Sections 11.3.6, 11.3.7 and 11.3.9, page 26.
+Open decisions:
+OPEN-TRN-014: How should service commitment periods be calculated where study periods include interruptions or extensions?
+Proposed default: Use the documented actual study duration and obtain HRM confirmation.
+OPEN-TRN-015: What detailed calculation and recovery procedure applies when an employee fails to complete the service commitment?
+Proposed default: Follow the applicable signed agreement and approved financial and HR procedures.
+US-TRN-012 — Record Training Completion, Evaluate Outcomes and Maintain Training History
+Priority: High
+Actor: HR Officer / Employee / HR Manager
+User story:
+As an HR Manager, I want to record completed training activities, evaluate employee development outcomes and maintain training reports and materials, so that CCRDA can monitor training effectiveness and retain institutional knowledge.
+Business value:
+Supports accountability for training activities.
+Helps assess the contribution of training to employee development.
+Preserves training materials and institutional knowledge.
+Provides reliable information for future training needs assessments.
+Preconditions:
+A training activity has been approved and conducted.
+Employee participation information is available.
+Relevant training reports and materials have been submitted or are pending submission.
+Trigger:
+An employee completes a local or international training activity.
+Business rules:
+Business Rule Statement: All employees who participate in local or international training shall prepare and submit training or workshop reports and copies of training materials to HRM and the CCRDA Resource Centre.
+BR-052: Employees participating in local or international training shall prepare training or workshop reports.
+BR-053: Employees shall submit copies of training materials to HRM and the CCRDA Resource Centre.
+BR-054: Training completion and participation information shall be documented.
+BR-055: Training outcomes may be used as information for subsequent training needs assessments and employee development.
+Information required:
+Employee information.
+Training activity reference.
+Training title and provider.
+Training location.
+Training dates and duration.
+Attendance and participation information.
+Training completion status.
+Training report.
+Copies of training materials.
+Training outcomes and recommendations.
+Acceptance criteria:
+AC-070 Given a completed training activity, when HRM records the completion, then the system shall allow employee participation and training details to be documented.
+AC-071 Given an employee who participated in local or international training, when the employee submits a training report, then the system shall allow the report to be recorded.
+AC-072 Given submitted training materials, when HRM receives the materials, then the system shall allow copies to be recorded and made available to the CCRDA Resource Centre.
+AC-073 Given an employee who has not submitted a required training report, when HRM reviews training completion records, then the system shall identify the outstanding submission.
+AC-074 Given completed training information, when HRM reviews the training activity, then the system shall allow training outcomes and recommendations to be documented.
+AC-075 Given an employee with multiple training activities, when HRM accesses the employee's training history, then the system shall display the recorded training activities.
+AC-076 Given an authorized HR user, when the user accesses training records, then the system shall provide access according to the user's authorization.
+AC-077 Given a completed training activity, when HRM conducts a subsequent training needs assessment, then the system shall make available the relevant training history and recorded outcomes.
+Edge cases:
+Employee completes training but does not submit a report.
+Training provider does not issue formal training materials.
+Employee attends only part of the training.
+Training completion certificate is unavailable.
+Submitted report or materials are incomplete.
+Employee has duplicate training records.
+Postconditions:
+Training completion records are maintained.
+Training reports and materials are recorded.
+Training history is available for authorized HR users.
+Training outcomes can inform future development planning.
+Dependencies:
+Employee Management.
+Training Management.
+Document Management.
+CCRDA Resource Centre.
+Performance Management.
+Reporting.
+Related policies / attachments:
+CCRDA HRM Policy Manual, Sections 11.1.7 and 11.2.6, pages 25–26.
+Open decisions:
+OPEN-TRN-016: What is the official deadline for submitting training reports and materials after completing training?
+Proposed default: Establish a standard submission deadline through management-approved procedures.
+OPEN-TRN-017: What is the official procedure for evaluating the effectiveness of completed training?
+Proposed default: HRM shall document training outcomes and use relevant findings in subsequent training needs assessments.
+OPEN-TRN-018: What is the official retention period for training reports, certificates and training materials?
+Proposed default: Follow CCRDA's approved employee records and document retention policy.

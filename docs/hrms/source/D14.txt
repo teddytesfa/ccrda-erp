@@ -1,0 +1,437 @@
+Employee Relative Record – User Stories
+US-001 — Add Employee Relative Record
+User story:
+As an authorized HR user, I want to add relative information to an employee's record, so that the organization can maintain accurate employee family and emergency contact information.
+Business value:
+Maintains employee relative information in a centralized location.
+Supports emergency communication when required.
+Improves the accuracy and completeness of employee records.
+Preconditions:
+The employee should have an existing Employee Record.
+The user should have permission to add Employee Relative Records.
+Trigger:
+The HR user opens an employee's profile, navigates to the Relative Information section, and selects Add Relative.
+Business rules:
+BR-001: Each relative record should be linked to an existing Employee Record.
+BR-002: The system should automatically retrieve the employee's information from the Employee Record. The HR user should not need to re-enter employee information.
+BR-003: One employee should be allowed to have multiple relative records.
+BR-004: Relative records should be allowed for both active and inactive employees.
+BR-005: The relationship should be selected from the available options: Father, Mother, Spouse, Son, Daughter, Brother, Sister, Grandfather, Grandmother, Uncle, Aunt, and Other.
+BR-006: The HR user should be able to identify whether a relative is an emergency contact.
+BR-007: Only authorized users should be allowed to access and maintain relative information.
+BR-008: Supporting documents should be optional.
+Information required:
+Employee information retrieved from the existing Employee Record.
+Relative's full name.
+Relationship to the employee.
+Gender.
+Date of birth, where available.
+Phone number.
+Alternative phone number, where available.
+Email address, where available.
+Occupation, where available.
+Address.
+Emergency contact designation.
+Remarks, where applicable.
+Supporting documents, where applicable.
+Acceptance criteria:
+AC-001 — Add relative successfully
+Given an authorized HR user is viewing an existing Employee Record,
+When the user enters the required relative information and saves the record,
+Then the system should save the relative record under the selected employee.
+AC-002 — Retrieve employee information
+Given the HR user opens the Add Relative function from an employee's profile,
+When the form is opened,
+Then the system should automatically retrieve and display the employee's existing information.
+AC-003 — Allow multiple relatives
+Given an employee already has one or more relative records,
+When the HR user adds another relative,
+Then the system should allow multiple relative records under the same employee.
+AC-004 — Select relationship
+Given the HR user is adding a relative,
+When the user selects the relationship,
+Then the system should provide the approved relationship options.
+AC-005 — Identify emergency contact
+Given the HR user is adding a relative,
+When the user identifies the relative as an emergency contact,
+Then the system should save the emergency contact designation with the relative record.
+AC-006 — Support active and inactive employees
+Given an employee has an existing Employee Record,
+When an authorized HR user adds a relative record,
+Then the system should allow the record to be added regardless of whether the employee is active or inactive.
+AC-007 — Validate required information
+Given the HR user is adding a relative,
+When required information is missing,
+Then the system should display appropriate validation messages and should not save the incomplete record.
+AC-008 — Restrict unauthorized access
+Given a user does not have permission to add relative records,
+When the user attempts to add a relative,
+Then the system should prevent the action.
+AC-009 — Record audit information
+Given an authorized HR user successfully adds a relative record,
+When the record is saved,
+Then the system should maintain an audit record of the creation activity, including the responsible user and date of the action.
+Edge cases:
+The selected employee does not have an existing Employee Record.
+The relative's phone number or email address is unavailable.
+The user attempts to save without completing required information.
+The employee is inactive.
+The user attempts to add potentially duplicate relative information.
+Postconditions:
+The relative record should be saved and linked to the selected Employee Record.
+The newly added relative should appear in the employee's Relative Information section.
+The creation activity should be available in the audit history.
+Dependencies:
+Employee Management.
+Employee Record.
+User Roles and Permissions.
+Document Management.
+Audit Trail.
+Related policies / attachments:
+Employee Information Management Policy, if available.
+Employee Data Confidentiality Policy, if available.
+Open decisions:
+OPEN-001: Should the system allow more than one emergency contact per employee?
+Proposed default: Allow multiple emergency contacts, since an employee may need to identify more than one person for emergency communication.
+OPEN-002: Should the system identify dependents separately for employee benefits administration?
+Proposed default: Keep dependents as a separate business classification if benefits administration requires it.
+US-002 — View Employee Relative Records
+User story:
+As an authorized HR user, I want to view an employee's relative records, so that I can access family and emergency contact information when required.
+Business value:
+Provides quick access to employee relative information.
+Supports emergency communication.
+Improves HR information management.
+Preconditions:
+The employee should have an existing Employee Record.
+Relative records should have been added.
+The user should have permission to view relative information.
+Trigger:
+The HR user opens an employee's profile and navigates to the Relative Information section.
+Business rules:
+BR-001: The system should display all relative records linked to the selected employee.
+BR-002: The system should display the employee's information together with the related relative records.
+BR-003: The system should clearly identify relatives designated as emergency contacts.
+BR-004: Relative information should only be accessible to authorized users.
+BR-005: The system should allow authorized users to view available supporting documents.
+Information required:
+Employee information retrieved from the existing Employee Record.
+Relative's full name.
+Relationship.
+Gender.
+Date of birth, where available.
+Phone number.
+Alternative phone number, where available.
+Email address, where available.
+Occupation, where available.
+Address.
+Emergency contact designation.
+Remarks.
+Supporting documents, where available.
+Acceptance criteria:
+AC-001 — View relative records
+Given an employee has one or more relative records,
+When an authorized HR user opens the Relative Information section,
+Then the system should display all relative records linked to that employee.
+AC-002 — View relative details
+Given relative records are displayed,
+When the HR user selects a relative record,
+Then the system should display the available details of the selected relative.
+AC-003 — Identify emergency contacts
+Given a relative is identified as an emergency contact,
+When the HR user views the relative records,
+Then the system should clearly indicate the emergency contact designation.
+AC-004 — View supporting documents
+Given a relative record has supporting documents,
+When the HR user opens the record,
+Then the system should allow the user to view the available documents.
+AC-005 — No relative records available
+Given an employee does not have any relative records,
+When the HR user opens the Relative Information section,
+Then the system should display an appropriate message indicating that no relative records are available.
+AC-006 — Restrict unauthorized access
+Given a user does not have permission to view relative information,
+When the user attempts to access the records,
+Then the system should prevent unauthorized access.
+AC-007 — Record access audit
+Given an authorized user accesses relative information,
+When the access activity is subject to audit requirements,
+Then the system should maintain the relevant access audit information.
+Edge cases:
+The employee has no relative records.
+A relative record contains incomplete optional information.
+A supporting document is unavailable.
+The user attempts to access information without the required permission.
+Postconditions:
+The authorized user should be able to view the available relative information.
+Viewing the records should not change the saved information.
+Dependencies:
+Employee Management.
+Employee Record.
+User Roles and Permissions.
+Document Management.
+Audit Trail.
+Related policies / attachments:
+Employee Data Confidentiality Policy, if available.
+Open decisions:
+OPEN-001: Should employees be allowed to view their own relative information through Employee Self-Service?
+Proposed default: Allow employees to view their own records, subject to the organization's confidentiality and access policies.
+US-003 — Update Employee Relative Record
+User story:
+As an authorized HR user, I want to update an employee's relative information, so that the system maintains accurate and up-to-date records.
+Business value:
+Keeps employee relative information accurate.
+Allows HR to update changes in contact and family information.
+Supports reliable emergency communication.
+Preconditions:
+The employee should have an existing Employee Record.
+The relative record should already exist.
+The user should have permission to update relative information.
+Trigger:
+The HR user opens an existing relative record and selects Edit.
+Business rules:
+BR-001: Only authorized users should be allowed to update relative records.
+BR-002: The relative record should remain linked to its original Employee Record.
+BR-003: The system should automatically display the existing employee and relative information.
+BR-004: The HR user should be allowed to update the available relative information.
+BR-005: Updates should be allowed for both active and inactive employees.
+BR-006: The system should update the existing relative record rather than create a duplicate record.
+BR-007: The emergency contact designation should be updateable.
+BR-008: The system should maintain an audit history of changes.
+Information required:
+Existing employee information.
+Relative's full name.
+Relationship.
+Gender.
+Date of birth, where available.
+Phone number.
+Alternative phone number, where available.
+Email address, where available.
+Occupation, where available.
+Address.
+Emergency contact designation.
+Remarks.
+Supporting documents, where applicable.
+Acceptance criteria:
+AC-001 — Update relative information
+Given an existing relative record,
+When an authorized HR user edits and saves the information,
+Then the system should update the existing relative record.
+AC-002 — Display existing information
+Given the HR user opens an existing relative record for editing,
+When the record is opened,
+Then the system should display the previously saved information.
+AC-003 — Update emergency contact status
+Given an existing relative record,
+When the HR user changes the emergency contact designation,
+Then the system should save the updated designation.
+AC-004 — Preserve employee relationship
+Given the HR user updates a relative record,
+When the changes are saved,
+Then the system should retain the link to the original Employee Record.
+AC-005 — Support active and inactive employees
+Given an employee has an existing relative record,
+When an authorized HR user updates the record,
+Then the system should allow the update regardless of the employee's active or inactive status.
+AC-006 — Validate required information
+Given the HR user is updating a relative record,
+When required information is missing,
+Then the system should display appropriate validation messages and should not save incomplete information.
+AC-007 — Restrict unauthorized updates
+Given a user does not have permission to update relative information,
+When the user attempts to edit a relative record,
+Then the system should prevent the update.
+AC-008 — Maintain audit history
+Given an authorized HR user updates a relative record,
+When the changes are saved,
+Then the system should maintain the update history, including the responsible user, date, and relevant changes.
+Edge cases:
+The selected relative record no longer exists.
+The user attempts to save without completing required information.
+The employee's status changes while the relative record is being updated.
+The user attempts to update a record without permission.
+Postconditions:
+The existing relative record should be updated successfully.
+The updated information should be displayed in the employee's Relative Information section.
+The update activity should be available in the audit history.
+Dependencies:
+Employee Management.
+Employee Record.
+User Roles and Permissions.
+Document Management.
+Audit Trail.
+Related policies / attachments:
+Employee Data Confidentiality Policy, if available.
+Open decisions:
+None.
+US-004 — Delete Employee Relative Record
+User story:
+As an authorized HR user, I want to delete an employee's relative record when it is no longer required or was added incorrectly, so that the system maintains accurate information.
+Business value:
+Removes incorrect or unnecessary relative records.
+Helps maintain accurate employee information.
+Prevents outdated information from being used.
+Preconditions:
+The employee should have an existing Employee Record.
+The relative record should already exist.
+The user should have permission to delete relative records.
+Trigger:
+The HR user opens an existing relative record and selects Delete.
+Business rules:
+BR-001: Only authorized users should be allowed to delete relative records.
+BR-002: The system should request confirmation before deleting a record.
+BR-003: The system should ensure that the selected record belongs to the employee under whose profile it is being accessed.
+BR-004: Deleting a relative record should not affect the employee's main Employee Record or other relative records.
+BR-005: The system should maintain an audit record of the deletion activity.
+BR-006: The deletion should follow the organization's approved record-retention policy.
+Information required:
+Employee information.
+Relative's full name.
+Relationship.
+Reason for deletion, where required by the organization's policy.
+Acceptance criteria:
+AC-001 — Delete relative record
+Given an existing relative record,
+When an authorized HR user selects Delete and confirms the action,
+Then the system should delete the selected relative record according to the approved deletion policy.
+AC-002 — Request deletion confirmation
+Given the HR user selects Delete,
+When the delete action is initiated,
+Then the system should request confirmation before proceeding.
+AC-003 — Cancel deletion
+Given the HR user selects Delete,
+When the user cancels the confirmation,
+Then the system should retain the relative record without making changes.
+AC-004 — Verify record ownership
+Given the HR user attempts to delete a relative record,
+When the selected record does not belong to the selected employee,
+Then the system should prevent the deletion.
+AC-005 — Restrict unauthorized deletion
+Given a user does not have permission to delete relative records,
+When the user attempts to delete a record,
+Then the system should prevent the action.
+AC-006 — Maintain deletion audit
+Given the HR user confirms deletion,
+When the deletion is completed,
+Then the system should maintain the deletion activity, including the responsible user and date.
+AC-007 — Protect other employee records
+Given an employee has multiple relative records,
+When the HR user deletes one relative record,
+Then the system should not affect the employee's other relative records or the main Employee Record.
+Edge cases:
+The relative record has already been deleted.
+The user cancels the deletion.
+The user attempts to delete a record belonging to another employee.
+The user does not have deletion permission.
+The record is subject to a retention requirement.
+Postconditions:
+The selected relative record should be deleted or otherwise handled according to the approved deletion policy.
+Other relative records and the employee's main record should remain unchanged.
+The deletion activity should be available in the audit history.
+Dependencies:
+Employee Management.
+Employee Record.
+User Roles and Permissions.
+Audit Trail.
+Records Retention Policy.
+Related policies / attachments:
+Employee Data Retention Policy, if available.
+Employee Data Confidentiality Policy, if available.
+Open decisions:
+OPEN-001: Should deleted relative records be permanently removed or retained for audit purposes?
+Proposed default: Retain deleted records in accordance with the organization's records-retention policy, with access restricted to authorized users.
+US-005 — Search, Filter, and Export Employee Relative Records
+User story:
+As an authorized HR user, I want to search, filter, and export employee relative records, so that I can easily find and generate reports on the required information.
+Business value:
+Improves access to employee relative information.
+Reduces time spent searching for records.
+Supports HR reporting and information management.
+Allows authorized users to export filtered records for further review.
+Preconditions:
+Employee Relative Records should exist.
+The user should have permission to view and search relative information.
+The user should have permission to export records where applicable.
+Trigger:
+The HR user opens the Employee Relative Records list and enters search criteria or applies filters.
+Business rules:
+BR-001: The system should allow users to search relative records using available search criteria.
+BR-002: The system should allow filtering by relevant employee and relative information.
+BR-003: The system should display records matching the applied search criteria and filters.
+BR-004: The system should allow users to clear applied search criteria and filters.
+BR-005: Authorized users should be able to export filtered Employee Relative Records to Excel or PDF.
+BR-006: Exported information should respect user access permissions and the applied search and filter criteria.
+BR-007: The export should contain only records included in the filtered search results.
+Information required:
+Employee ID.
+Employee name.
+Department.
+Position.
+Relative's full name.
+Relationship.
+Phone number.
+Emergency contact designation.
+Available relative information required for the export.
+Acceptance criteria:
+AC-001 — Search relative records
+Given Employee Relative Records exist,
+When an authorized HR user enters a search value,
+Then the system should display records matching the search criteria.
+AC-002 — Filter relative records
+Given relative records are available,
+When the HR user applies one or more filters,
+Then the system should display records matching the selected filters.
+AC-003 — Combined search and filter
+Given the HR user enters search criteria and applies filters,
+When the search is performed,
+Then the system should display records matching both the search criteria and the applied filters.
+AC-004 — Clear search and filters
+Given the HR user has applied search criteria or filters,
+When the user selects Clear or Reset,
+Then the system should remove the applied criteria and display the available records.
+AC-005 — No matching records
+Given the HR user enters search criteria that do not match any records,
+When the search is performed,
+Then the system should display an appropriate message indicating that no matching records were found.
+AC-006 — Export to Excel
+Given the HR user has searched or filtered Employee Relative Records,
+When an authorized user selects Export to Excel,
+Then the system should generate an Excel file containing records matching the applied search and filter criteria.
+AC-007 — Export to PDF
+Given the HR user has searched or filtered Employee Relative Records,
+When an authorized user selects Export to PDF,
+Then the system should generate a PDF file containing records matching the applied search and filter criteria.
+AC-008 — Validate export permission
+Given a user does not have permission to export Employee Relative Records,
+When the user attempts to export the records,
+Then the system should prevent the export action.
+AC-009 — Export data consistency
+Given the HR user exports filtered records,
+When the Excel or PDF file is generated,
+Then the exported information should correspond to the filtered search results and respect the user's access permissions.
+AC-010 — Maintain export audit
+Given an authorized user exports Employee Relative Records,
+When the export is completed,
+Then the system should maintain the relevant export activity, including the responsible user and date.
+Edge cases:
+No relative records are available.
+Search criteria return no matching records.
+Multiple filters return no results.
+The user attempts to export without the required permission.
+The export contains a large number of records.
+The export request fails.
+Postconditions:
+The system should display records matching the search and filter criteria.
+The system should generate an Excel or PDF file when an authorized user requests an export.
+Export activity should be available in the audit history.
+Dependencies:
+Employee Management.
+Employee Record.
+User Roles and Permissions.
+Reporting and Export Management.
+Audit Trail.
+Related policies / attachments:
+Employee Data Confidentiality Policy, if available.
+HR Reporting Policy, if available.
+Open decisions:
+None.

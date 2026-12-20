@@ -1,0 +1,197 @@
+iteration,story,title,path,first_line,last_line,checks
+1,D01/US-001,Create Organization Structure,source/D01.txt,52,100,4
+1,D01/US-002,Edit Organization Structure,source/D01.txt,101,149,5
+1,D01/US-003,Search and View Organization Structure,source/D01.txt,150,197,5
+1,D01/US-004,Delete Organization Structure,source/D01.txt,198,242,5
+1,D01/US-005,Create Department,source/D01.txt,243,310,9
+1,D01/US-006,Edit Department,source/D01.txt,311,375,8
+1,D01/US-007,Search and View Department,source/D01.txt,376,430,6
+1,D01/US-008,Delete Department,source/D01.txt,431,480,6
+1,D01/US-009,Create Division,source/D01.txt,481,540,7
+1,D01/US-010,Edit Division,source/D01.txt,541,599,7
+1,D01/US-011,Search and View Division,source/D01.txt,600,650,5
+1,D01/US-012,Delete Division,source/D01.txt,651,698,6
+1,D01/US-013,Create Section,source/D01.txt,699,761,8
+1,D01/US-014,Edit Section,source/D01.txt,762,819,7
+1,D01/US-015,Search and View Section,source/D01.txt,820,872,5
+1,D01/US-016,Delete Section,source/D01.txt,873,917,5
+1,D01/US-017,Create Job Position,source/D01.txt,918,979,7
+1,D01/US-018,Edit Job Position,source/D01.txt,980,1039,7
+1,D01/US-019,Search and View Job Position,source/D01.txt,1040,1098,7
+1,D01/US-020,Delete Job Position,source/D01.txt,1099,1148,6
+1,D01/US-021,Create Job Grade,source/D01.txt,1149,1200,6
+1,D01/US-022,Edit Job Grade,source/D01.txt,1201,1257,7
+1,D01/US-023,Search and View Job Grade,source/D01.txt,1258,1308,5
+1,D01/US-024,Delete Job Grade,source/D01.txt,1309,1356,6
+1,D01/US-025,Create Job Position Organizational Assignment,source/D01.txt,1357,1434,11
+1,D01/US-026,Edit Job Position Organizational Assignment,source/D01.txt,1435,1496,9
+1,D01/US-027,Search and View Job Position Organizational Assignment,source/D01.txt,1497,1552,7
+1,D01/US-028,Delete Job Position Organizational Assignment,source/D01.txt,1553,1600,6
+1,D01/US-029,Create Job Grade and Job Position Association,source/D01.txt,1601,1664,8
+1,D01/US-030,Edit Job Grade and Job Position Association,source/D01.txt,1665,1723,8
+1,D01/US-031,Search and View Job Grade and Job Position Association,source/D01.txt,1724,1777,7
+1,D01/US-032,Delete Job Grade and Job Position Association,source/D01.txt,1778,1934,8
+1,D02/US-001,Create and Manage Employee Requirement Requests,source/D02.txt,1,75,12
+1,D02/US-002,Review and Approve Employee Requirement Requests by Department Head,source/D02.txt,76,124,7
+1,D02/US-003,Authorize Employee Requirement Requests by Executive Director,source/D02.txt,125,176,7
+1,D02/US-004,Manage Recruitment Committee,source/D02.txt,177,227,7
+1,D02/US-005,Manage Vacancy Advertisement,source/D02.txt,228,282,8
+1,D02/US-006,Register Candidate Applications,source/D02.txt,283,334,8
+1,D02/US-007,Screen and Shortlist Candidates,source/D02.txt,335,387,8
+1,D02/US-008,Manage Written and Practical Examinations,source/D02.txt,388,442,9
+1,D02/US-009,Schedule and Evaluate Candidate Interviews,source/D02.txt,443,495,9
+1,D02/US-010,Assess Educational Qualification and Professional Experience,source/D02.txt,496,546,7
+1,D02/US-011,"Calculate Final Recruitment Scores, Rank, and Select Candidates",source/D02.txt,547,613,11
+1,D02/US-012,Verify Candidate Professional References,source/D02.txt,614,661,7
+1,D02/US-013,Prepare and Manage Employment Offers,source/D02.txt,662,718,10
+1,D02/US-014,Prepare and Sign Employment Contracts,source/D02.txt,719,770,7
+1,D02/US-015,Register Employees and Manage Onboarding,source/D02.txt,771,822,8
+1,D02/US-016,Configure and Monitor Employee Probation,source/D02.txt,823,874,9
+1,D02/US-017,Evaluate Probation and Confirm Permanent Employment,source/D02.txt,875,1094,12
+2,D06/US-TRN-001,Conduct Annual Employee Training Needs Assessment,source/D06.txt,1,55,6
+2,D06/US-TRN-002,Identify and Consolidate Employee Training Requirements,source/D06.txt,56,105,5
+2,D06/US-TRN-003,Prepare and Submit Annual Training Plan for Approval,source/D06.txt,106,161,6
+2,D06/US-TRN-004,Manage Local Training Programs and Exposure Visits,source/D06.txt,162,214,5
+2,D06/US-TRN-005,Manage Overseas Training Opportunities,source/D06.txt,215,273,7
+2,D06/US-TRN-006,Apply for Employee Training Opportunities,source/D06.txt,274,329,6
+2,D06/US-TRN-007,Evaluate and Select Overseas Training Candidates,source/D06.txt,330,402,9
+2,D06/US-TRN-008,Approve Overseas Training Candidates,source/D06.txt,403,455,6
+2,D06/US-TRN-009,Manage Education Support and Scholarship Applications,source/D06.txt,456,522,7
+2,D06/US-TRN-010,Manage Study Leave and Scholarship Financial Support,source/D06.txt,523,583,6
+2,D06/US-TRN-011,Manage Scholarship Service Commitment and Agreement,source/D06.txt,584,644,6
+2,D06/US-TRN-012,"Record Training Completion, Evaluate Outcomes and Maintain Training History",source/D06.txt,645,714,8
+2,D11/US-001,Add Employee Training Information,source/D11.txt,2,63,7
+2,D11/US-002,View Employee Training Information,source/D11.txt,64,116,5
+2,D11/US-003,Update Employee Training Information,source/D11.txt,117,165,5
+2,D11/US-004,Delete Employee Training Information,source/D11.txt,166,212,5
+2,D11/US-005,Manage Training Certificates and Supporting Documents,source/D11.txt,213,271,7
+2,D11/US-006,Search and Filter Employee Training Information Records,source/D11.txt,272,320,4
+2,D12/US-001,Add Employee Education Record,source/D12.txt,1,86,7
+2,D14/US-001,Add Employee Relative Record,source/D14.txt,2,97,9
+2,D14/US-002,View Employee Relative Records,source/D14.txt,98,178,7
+2,D14/US-003,Update Employee Relative Record,source/D14.txt,179,266,8
+2,D14/US-004,Delete Employee Relative Record,source/D14.txt,267,342,7
+2,D14/US-005,"Search, Filter, and Export Employee Relative Records",source/D14.txt,343,437,10
+2,D15/US-001,Add Employee License Record,source/D15.txt,2,116,12
+2,D15/US-002,View Employee License Records,source/D15.txt,117,205,8
+2,D15/US-003,Update Employee License Record,source/D15.txt,206,302,9
+2,D15/US-004,Delete Employee License Record,source/D15.txt,303,379,7
+2,D15/US-005,"Search, Filter, and Export Employee License Records",source/D15.txt,380,485,11
+2,D16/US-001,Add Employee Emergency Contact,source/D16.txt,1,41,4
+2,D16/US-002,View Employee Emergency Contact,source/D16.txt,42,78,3
+2,D16/US-003,Update Employee Emergency Contact,source/D16.txt,79,115,3
+2,D16/US-004,Delete Employee Emergency Contact,source/D16.txt,116,146,3
+2,D16/US-005,Set Primary Emergency Contact,source/D16.txt,147,178,3
+2,D19/US-001,Add Employee Language Record,source/D19.txt,1,59,7
+2,D19/US-002,Update Employee Language Record,source/D19.txt,60,114,6
+2,D19/US-003,View Employee Language Information,source/D19.txt,115,168,6
+2,D19/US-004,Delete Employee Language Record,source/D19.txt,169,218,5
+2,D19/US-005,Maintain Language Master Data,source/D19.txt,219,274,7
+2,D21/US-001,Add Employee Company ID Record,source/D21.txt,1,51,5
+2,D21/US-002,Update Employee Company ID Information,source/D21.txt,52,101,4
+2,D21/US-003,Record Company ID Replacement,source/D21.txt,102,155,5
+2,D21/US-004,Update Employee Company ID Status,source/D21.txt,156,204,4
+2,D21/US-005,View Employee Company ID Information and History,source/D21.txt,205,256,5
+2,D21/US-006,Maintain Employee Company ID History,source/D21.txt,257,313,6
+3,D04/US-TR-001,Initiate Employee Transfer Request,source/D04.txt,2,52,7
+3,D04/US-TR-002,Initiate Employee Transfer by Management,source/D04.txt,53,103,7
+3,D04/US-TR-003,Review and Validate Employee Transfer Request,source/D04.txt,104,157,8
+3,D04/US-TR-004,Consider Employee Personal and Family Circumstances,source/D04.txt,158,204,6
+3,D04/US-TR-005,Authorize Employee Transfer,source/D04.txt,205,264,9
+3,D04/US-TR-006,Manage Temporary Employee Transfer,source/D04.txt,265,323,9
+3,D04/US-TR-007,Manage Permanent Employee Transfer,source/D04.txt,324,373,6
+3,D04/US-TR-008,Protect Employee Salary During Transfer,source/D04.txt,374,431,8
+3,D04/US-TR-009,Implement Approved Employee Transfer,source/D04.txt,432,482,6
+3,D04/US-TR-010,Notify Employee and Relevant Work Units,source/D04.txt,483,529,6
+3,D04/US-TR-011,Maintain Employee Transfer History and Audit Trail,source/D04.txt,530,590,8
+3,D04/US-TR-012,Monitor Temporary Transfer Completion,source/D04.txt,591,645,8
+3,D05/US-001,Register Employee Promotion Information,source/D05.txt,1,63,7
+3,D05/US-002,Update Employee Promotion Information,source/D05.txt,64,118,6
+3,D05/US-003,View and Retrieve Employee Promotion History,source/D05.txt,119,175,6
+3,D05/US-004,Maintain Employee Promotion Documents,source/D05.txt,176,232,5
+3,D05/US-005,Manage Access and Maintain Promotion Record History,source/D05.txt,233,293,6
+3,D09/US-LB-001,Manage Employee Leave Entitlement,source/D09.txt,1,60,6
+3,D09/US-LB-002,Calculate and Maintain Employee Leave Balance,source/D09.txt,61,135,8
+3,D09/US-LB-003,Submit Employee Leave Request,source/D09.txt,136,206,8
+3,D09/US-LB-004,Review and Approve or Reject Leave Requests,source/D09.txt,207,278,9
+3,D09/US-LB-005,View Employee Leave Balance and History,source/D09.txt,279,341,6
+3,D09/US-LB-006,Manage Leave Carry-Forward,source/D09.txt,342,409,7
+3,D09/US-LB-007,Manage Leave Expiration,source/D09.txt,410,473,6
+3,D09/US-LB-008,Manage Leave Categories,source/D09.txt,474,537,7
+3,D09/US-LB-009,Adjust Employee Leave Balance,source/D09.txt,538,608,8
+3,D09/US-LB-010,Manage Leave Settlement During Employee Separation,source/D09.txt,609,685,8
+3,D09/US-LB-011,Generate Leave Management Reports,source/D09.txt,686,755,7
+3,D09/US-LB-012,Maintain Leave Records and Audit Trail,source/D09.txt,756,825,7
+3,D09/US-LB-013,Notify Employees and Responsible Personnel About Leave Activities,source/D09.txt,826,900,8
+3,D09/US-LB-014,Manage Employee Leave Records,source/D09.txt,901,1020,14
+3,D18/US-001,Create Employee Delegation Record,source/D18.txt,1,67,7
+3,D18/US-002,Submit and Approve Employee Delegation,source/D18.txt,68,137,7
+3,D18/US-003,Activate Employee Delegation,source/D18.txt,138,196,6
+3,D18/US-004,Automatically Expire Employee Delegation,source/D18.txt,197,251,5
+3,D18/US-005,Extend or Amend Employee Delegation,source/D18.txt,252,312,7
+3,D18/US-006,Cancel Employee Delegation,source/D18.txt,313,373,7
+3,D18/US-007,View and Maintain Employee Delegation History,source/D18.txt,374,440,7
+4,D07/US-001,Employee Performance Planning and Objective Setting,source/D07.txt,1,66,7
+4,D07/US-002,Performance Plan Agreement and Revision,source/D07.txt,67,119,7
+4,D07/US-003,Monthly Performance Monitoring and Feedback,source/D07.txt,120,179,7
+4,D07/US-004,Biannual Performance Evaluation,source/D07.txt,180,256,10
+4,D07/US-005,Performance Rating and Result Calculation,source/D07.txt,257,326,10
+4,D07/US-006,Appraisal Discussion and Employee Acknowledgement,source/D07.txt,327,390,8
+4,D07/US-007,Annual Performance Result Calculation,source/D07.txt,391,449,7
+4,D07/US-008,Identification of Outstanding Performers,source/D07.txt,450,505,7
+4,D07/US-009,Performance-Based Rewards and Recognition,source/D07.txt,506,575,10
+4,D07/US-010,Identification and Management of Underperforming Employees,source/D07.txt,576,645,9
+4,D07/US-011,Performance Development and Improvement Planning,source/D07.txt,646,711,9
+4,D07/US-012,Performance Complaint and Grievance Handling,source/D07.txt,712,778,10
+4,D07/US-013,Performance Records Management and Confidentiality,source/D07.txt,779,850,10
+4,D07/US-014,Annual Performance Management Reporting,source/D07.txt,851,915,8
+4,D08/US-001,Identify Positions Requiring Employee Guarantees,source/D08.txt,1,50,5
+4,D08/US-002,Determine Employee Guarantee Requirements,source/D08.txt,51,111,8
+4,D08/US-003,Submit Employee Guarantee Documents,source/D08.txt,112,178,9
+4,D08/US-004,Verify Employee Guarantee Documents,source/D08.txt,179,247,8
+4,D08/US-005,Approve and Register Employee Guarantees,source/D08.txt,248,312,8
+4,D08/US-006,Maintain Employee Guarantee Records,source/D08.txt,313,376,8
+4,D08/US-007,Monitor Employee Guarantee Status,source/D08.txt,377,441,9
+4,D08/US-008,Update or Replace Employee Guarantees,source/D08.txt,442,505,8
+4,D08/US-009,Process Employee Guarantee During Separation,source/D08.txt,506,583,10
+4,D17/US-001,Add Employee Disciplinary Action Record,source/D17.txt,1,31,6
+4,D17/US-002,Record Oral Warning,source/D17.txt,32,58,6
+4,D17/US-003,Record Written Warning,source/D17.txt,59,88,7
+4,D17/US-004,View Employee Disciplinary Action Records,source/D17.txt,89,115,5
+4,D17/US-005,Update Employee Disciplinary Action Record,source/D17.txt,116,143,5
+4,D17/US-006,Delete or Cancel Disciplinary Action Record,source/D17.txt,144,165,5
+4,D17/US-007,View and Download Disciplinary Supporting Documents,source/D17.txt,166,189,4
+4,D17/US-008,View Employee Disciplinary Action History,source/D17.txt,190,216,5
+4,D23/US-001,Monitor Employee Contract Expiration,source/D23.txt,1,48,6
+4,D23/US-002,Configure Contract Expiration Notification Period,source/D23.txt,49,94,7
+4,D23/US-003,Generate Contract Expiration Notifications,source/D23.txt,95,142,6
+4,D23/US-004,Initiate Employee Contract Renewal Request,source/D23.txt,143,201,8
+4,D23/US-005,Review Employee Contract Renewal Request,source/D23.txt,202,252,6
+4,D23/US-006,Approve or Reject Employee Contract Renewal Request,source/D23.txt,253,308,7
+4,D23/US-007,Prepare and Register Renewed Employee Contract,source/D23.txt,309,375,9
+4,D23/US-008,Notify Employee About Contract Renewal,source/D23.txt,376,432,8
+4,D23/US-009,Maintain Employee Contract Renewal History,source/D23.txt,433,516,11
+5,D10/US-PF-001,Register and Maintain Employee Provident Fund Information,source/D10.txt,1,58,6
+5,D10/US-PF-002,Manage Employee Provident Fund Eligibility,source/D10.txt,59,104,5
+5,D10/US-PF-003,Calculate Employee and Employer Provident Fund Contributions,source/D10.txt,105,159,8
+5,D10/US-PF-004,Deduct Employee Provident Fund Contribution,source/D10.txt,160,208,6
+5,D10/US-PF-005,Record Employer Provident Fund Contribution,source/D10.txt,209,256,5
+5,D10/US-PF-006,View Employee Provident Fund Contribution History,source/D10.txt,257,307,6
+5,D10/US-PF-007,Reconcile Provident Fund Contributions,source/D10.txt,308,358,6
+5,D10/US-PF-008,Manage Provident Fund Contribution Adjustments,source/D10.txt,359,407,5
+5,D10/US-PF-009,Generate Provident Fund Reports,source/D10.txt,408,457,6
+5,D10/US-PF-010,Manage Provident Fund Withdrawals and Employee Separation Settlement,source/D10.txt,458,530,9
+5,D20/US-001,Add Employee Credit Information Record,source/D20.txt,1,74,8
+5,D20/US-002,Update Employee Credit Information,source/D20.txt,75,136,7
+5,D20/US-003,Record Employee Credit Repayment Information,source/D20.txt,137,202,7
+5,D20/US-004,View Employee Credit Information and Repayment History,source/D20.txt,203,265,6
+5,D20/US-005,Update Employee Credit Status,source/D20.txt,266,324,6
+5,D20/US-006,Delete Employee Credit Information Record,source/D20.txt,325,382,6
+5,D24/US-001,Submit Employee Resignation Request,source/D24.txt,1,59,7
+5,D24/US-002,Review Employee Resignation Request by HR,source/D24.txt,60,120,6
+5,D24/US-003,Manage Employee Notice Period,source/D24.txt,121,173,5
+5,D24/US-004,Manage Employee Work Handover,source/D24.txt,174,225,5
+5,D24/US-005,Manage Employee Clearance,source/D24.txt,226,285,6
+5,D24/US-006,Record Employee Final Settlement,source/D24.txt,286,350,6
+5,D24/US-007,Complete Employee Resignation and Update Employment Status,source/D24.txt,351,412,6
+5,D24/US-008,Cancel or Withdraw Employee Resignation,source/D24.txt,413,467,6

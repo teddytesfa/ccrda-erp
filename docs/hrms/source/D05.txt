@@ -1,0 +1,293 @@
+US-001 — Register Employee Promotion Information
+Priority: High
+Actor: HR Officer
+User story:
+As an HR officer, I want to register employee promotion information, so that the organization maintains an accurate and complete history of employee promotions.
+Business value:
+Maintains reliable employee promotion records and supports employee career history management.
+Preconditions:
+The employee has an existing employee record in the HR system.
+The employee's employment status is Active.
+The employee has received an approved promotion.
+The official promotion documentation is available.
+Trigger:
+Approval and formal notification of an employee promotion.
+Business rules:
+BR-001: Promotion information should only be registered for employees with existing employee records.
+BR-002: Only employees with Active employment status should be eligible for a new promotion record.
+BR-003: Promotion information should only be registered after the required promotion approval has been obtained.
+BR-004: Each promotion record should be linked to the corresponding employee record.
+BR-005: Promotion information should reflect the officially approved promotion decision.
+BR-006: The system should maintain the employee's previous and promoted position and grade information.
+BR-007: Promotion records should not replace or overwrite previous promotion history.
+Information required:
+Employee identification and employee name.
+Current employment status.
+Previous position.
+Promoted position.
+Previous grade.
+New grade.
+Previous basic salary.
+New basic salary.
+Promotion effective date.
+Promotion approval details.
+Promotion reason.
+Supporting promotion documents.
+Acceptance criteria:
+AC-001: Given an employee with an existing employee record and Active employment status, when HR registers promotion information, then the system should allow the promotion record to be created.
+AC-002: Given an employee without an existing employee record, when HR attempts to register promotion information, then the system should prevent the registration.
+AC-003: Given an employee whose employment status is not Active, when HR attempts to register a new promotion, then the system should prevent the registration.
+AC-004: Given an employee without an approved promotion decision, when HR attempts to register promotion information, then the system should prevent the registration.
+AC-005: Given an approved promotion, when HR registers the promotion information, then the system should capture the previous and promoted positions and grades.
+AC-006: Given a completed promotion record, when HR saves the information, then the system should link the promotion record to the employee's existing personnel record.
+AC-007: Given an employee with previous promotion records, when HR registers another promotion, then the system should retain the previous promotion history.
+Edge cases:
+Employee record does not exist.
+Employee employment status is inactive.
+Promotion approval documentation is missing.
+Promotion information is incomplete.
+An employee has multiple promotion records.
+Postconditions:
+Employee promotion information is registered.
+The promotion record is linked to the employee record.
+Previous promotion history is retained.
+Dependencies:
+Employee Information Management.
+Employee Promotion Management.
+Document management.
+Related policies / attachments:
+CCRDA HRM Policy Manual.
+Approved promotion procedures.
+Employee personnel record management procedures.
+Open decisions:
+OPEN-001: Promotion registration eligibility — Only employees with existing employee records, Active employment status, and approved promotion decisions should have new promotion records registered.
+US-002 — Update Employee Promotion Information
+Priority: High
+Actor: Authorized HR Officer
+User story:
+As an authorized HR officer, I want to update employee promotion information when corrections are required, so that promotion records remain accurate and consistent with approved documentation.
+Business value:
+Maintains accurate employee promotion history and supports reliable HR reporting.
+Preconditions:
+An employee promotion record exists.
+The employee has an existing employee record.
+The HR officer has the required authorization.
+Supporting documentation for the requested correction is available where applicable.
+Trigger:
+Identification of incorrect, incomplete, or outdated promotion information.
+Business rules:
+BR-008: Only authorized HR personnel should update promotion records.
+BR-009: Changes to approved promotion information should be supported by appropriate authorization or documentation.
+BR-010: Updates should not erase the original promotion information or its history.
+BR-011: Changes to promotion information should be traceable.
+BR-012: Corrections to promotion information should follow approved HR record management procedures.
+Information required:
+Employee information.
+Existing promotion record.
+Information requiring correction.
+Corrected promotion information.
+Reason for correction.
+Supporting documentation.
+Authorization information.
+Acceptance criteria:
+AC-001: Given an existing promotion record, when an authorized HR officer initiates an update, then the system should allow the authorized information to be corrected.
+AC-002: Given an unauthorized user, when the user attempts to update promotion information, then the system should restrict the action.
+AC-003: Given a correction to promotion information, when HR saves the changes, then the system should retain the previous and updated information.
+AC-004: Given a change to approved promotion information, when HR submits the correction, then the system should require the applicable authorization.
+AC-005: Given a completed update, when the promotion record is retrieved, then the system should display the latest approved information.
+AC-006: Given an update to promotion information, when the change is completed, then the system should maintain the user and date associated with the change.
+Edge cases:
+The promotion record does not exist.
+The requested correction lacks supporting documentation.
+The user does not have update authorization.
+The correction conflicts with the approved promotion documentation.
+Postconditions:
+Promotion information is updated where authorized.
+Previous information is retained in the record history.
+Changes are traceable.
+Dependencies:
+US-001 — Register Employee Promotion Information.
+Employee Information Management.
+User access management.
+Document management.
+Related policies / attachments:
+CCRDA HRM Policy Manual.
+Employee personnel record management procedures.
+Information access and confidentiality procedures.
+Open decisions:
+OPEN-002: Authorization for changing approved promotion information — Follow existing CCRDA HR record correction and authorization procedures.
+US-003 — View and Retrieve Employee Promotion History
+Priority: High
+Actor: HR Officer, Authorized Management Personnel
+User story:
+As an authorized HR officer, I want to view and retrieve an employee's promotion history, so that I can access accurate information about the employee's career progression within CCRDA.
+Business value:
+Provides a complete promotion history to support HR administration, management decisions, and employee career record management.
+Preconditions:
+The employee has an existing employee record.
+Promotion information is available.
+The user has the required access authorization.
+Trigger:
+An authorized user requests an employee's promotion information.
+Business rules:
+BR-013: Promotion history should be accessible through the employee's personnel record.
+BR-014: The system should maintain all approved promotion records associated with an employee.
+BR-015: Promotion history should be displayed in chronological order.
+BR-016: Only authorized personnel should access confidential promotion information.
+BR-017: Retrieved promotion information should reflect the latest approved records.
+Information required:
+Employee identification.
+Employee name.
+Previous positions.
+Promoted positions.
+Previous and new grades.
+Previous and new basic salaries.
+Promotion effective dates.
+Promotion approval information.
+Supporting promotion documents.
+Acceptance criteria:
+AC-001: Given an employee with promotion records, when an authorized HR officer accesses the employee's personnel record, then the system should display the employee's promotion history.
+AC-002: Given an employee with multiple promotions, when the promotion history is retrieved, then the system should display all approved promotion records in chronological order.
+AC-003: Given an employee without promotion history, when HR accesses the promotion information section, then the system should indicate that no promotion records are available.
+AC-004: Given an authorized management user, when the user accesses promotion information for an official purpose, then the system should allow access according to the user's authorization.
+AC-005: Given an unauthorized user, when the user attempts to access confidential promotion information, then the system should restrict access.
+AC-006: Given an employee promotion record, when an authorized user retrieves its supporting documents, then the system should make the available approved documentation accessible.
+Edge cases:
+Employee has no promotion history.
+Promotion information is incomplete.
+Multiple promotion records have overlapping effective dates.
+Supporting documents are unavailable.
+An unauthorized user attempts to retrieve promotion information.
+Postconditions:
+Employee promotion history is available to authorized users.
+Promotion information is displayed accurately.
+Access is restricted according to authorization.
+Dependencies:
+US-001 — Register Employee Promotion Information.
+Employee Information Management.
+Document management.
+User access management.
+Related policies / attachments:
+CCRDA HRM Policy Manual.
+Employee personnel record management procedures.
+Information access and confidentiality procedures.
+Open decisions:
+OPEN-003: Access to promotion history — Restrict access to authorized personnel according to their official responsibilities.
+US-004 — Maintain Employee Promotion Documents
+Priority: High
+Actor: HR Officer, Records Officer
+User story:
+As an HR officer, I want to attach and maintain supporting documents for employee promotion records, so that official promotion decisions and related documentation are available for future reference and verification.
+Business value:
+Ensures that promotion records are supported by official documents and can be verified during HR reviews and audits.
+Preconditions:
+An employee has an existing employee record.
+A promotion record exists or an approved promotion is available for registration.
+Supporting promotion documents are available.
+The user has the required authorization.
+Trigger:
+Registration or updating of employee promotion documentation.
+Business rules:
+BR-018: Supporting promotion documents should be linked to the corresponding employee promotion record.
+BR-019: Documents should represent official and approved promotion decisions.
+BR-020: Only authorized personnel should add, update, or access confidential promotion documents.
+BR-021: Changes to supporting documents should be traceable.
+BR-022: Promotion documents should be retained in accordance with the approved CCRDA records retention policy.
+Information required:
+Employee information.
+Promotion record.
+Promotion approval document.
+Promotion notification letter.
+Payroll Action Notice.
+Relevant supporting documents.
+Document submission and approval information.
+Acceptance criteria:
+AC-001: Given an existing promotion record, when an authorized HR officer attaches supporting documents, then the system should link the documents to the relevant promotion record.
+AC-002: Given a promotion record without supporting documents, when HR attempts to complete the documentation process, then the system should identify the missing required documents.
+AC-003: Given an unauthorized user, when the user attempts to access promotion documents, then the system should restrict access.
+AC-004: Given an existing supporting document, when an authorized HR officer replaces or updates it, then the system should maintain the applicable document history.
+AC-005: Given an approved records retention policy, when promotion documents are retained, then the system should apply the approved retention requirements.
+Edge cases:
+Supporting documents are missing.
+An uploaded document is incorrect or incomplete.
+A document is associated with the wrong employee.
+An unauthorized user attempts to access confidential documents.
+Supporting documents reach their approved retention period.
+Postconditions:
+Supporting documents are linked to the relevant promotion record.
+Promotion documentation is available for authorized retrieval.
+Document history and retention requirements are maintained.
+Dependencies:
+US-001 — Register Employee Promotion Information.
+US-002 — Update Employee Promotion Information.
+Document management.
+Records management.
+User access management.
+Related policies / attachments:
+CCRDA HRM Policy Manual.
+Approved promotion documentation procedures.
+Approved records retention policy.
+Information access and confidentiality procedures.
+Open decisions:
+OPEN-004: Promotion document retention — Follow the approved CCRDA records retention policy.
+US-005 — Manage Access and Maintain Promotion Record History
+Priority: High
+Actor: HR Officer, Records Officer, Authorized Management Personnel
+User story:
+As an HR officer, I want employee promotion information to be protected through role-based access and maintained with a complete change history, so that confidential promotion records remain secure, accountable, and traceable.
+Business value:
+Protects sensitive employee information and supports accountability, audit readiness, and proper records management.
+Preconditions:
+Employee promotion records exist.
+User roles and access permissions are established.
+The approved records retention policy is available.
+Trigger:
+Creation, modification, retrieval, or review of employee promotion information.
+Business rules:
+BR-023: Access to promotion information should be restricted to authorized personnel with an official need.
+BR-024: Users should only perform actions permitted by their assigned authorization.
+BR-025: The system should maintain a history of promotion record creation, updates, and other relevant changes.
+BR-026: Promotion record changes should identify the responsible user and the date of the change.
+BR-027: Promotion records should be retained in accordance with the approved CCRDA records retention policy.
+BR-028: The promotion record retention period should be configurable by authorized personnel in accordance with the approved policy.
+BR-029: Promotion records should be retrievable for authorized organizational reviews and audits.
+Information required:
+Employee promotion records.
+User authorization information.
+Record creation and modification history.
+Access and change history.
+Records retention requirements.
+Relevant audit and review information.
+Acceptance criteria:
+AC-001: Given an authorized HR officer, when the officer accesses promotion records, then the system should allow access according to assigned permissions.
+AC-002: Given an unauthorized user, when the user attempts to access or modify promotion information, then the system should restrict the action.
+AC-003: Given a promotion record is created or updated, when the transaction is completed, then the system should maintain the relevant change history.
+AC-004: Given an authorized user modifies a promotion record, when the change is saved, then the system should retain the responsible user's information and change date.
+AC-005: Given an approved records retention policy, when the retention period is configured, then the system should apply the approved retention requirements.
+AC-006: Given an official audit or review requirement, when authorized personnel request promotion records, then the system should make the relevant records available.
+Edge cases:
+An unauthorized user attempts to access promotion records.
+An authorized user attempts an action outside assigned permissions.
+Promotion record history is incomplete.
+Records reach their configured retention period.
+Promotion records are required for an official audit.
+Postconditions:
+Promotion records are protected according to assigned permissions.
+Record history is maintained.
+Records are available for authorized review and audit.
+Retention requirements are applied.
+Dependencies:
+US-001 — Register Employee Promotion Information.
+US-002 — Update Employee Promotion Information.
+US-003 — View and Retrieve Employee Promotion History.
+US-004 — Maintain Employee Promotion Documents.
+User access management.
+Records management.
+Related policies / attachments:
+CCRDA HRM Policy Manual.
+Approved records retention policy.
+Employee personnel record management procedures.
+Information access and confidentiality procedures.
+Open decisions:
+OPEN-005: Promotion record access — Restrict access to authorized personnel with an official need.
+OPEN-006: Promotion record retention — Follow the approved CCRDA records retention policy; the retention period should be configurable.

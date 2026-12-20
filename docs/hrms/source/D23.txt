@@ -1,0 +1,516 @@
+US-001 — Monitor Employee Contract Expiration
+User story:
+As an HR user, I want the system to identify employees whose contracts are approaching their expiration dates, so that I can initiate renewal activities on time.
+Business value:
+Helps HR proactively manage contract renewals and avoid unintended contract expiration.
+Preconditions:
+The employee should have an active employment contract.
+The contract should have a defined expiration date.
+Trigger:
+The system periodically checks active employee contract expiration dates.
+Business rules:
+BR-001: The system should monitor active employee contracts with defined expiration dates.
+BR-002: The system should identify contracts approaching expiration based on the configured notification period.
+BR-003: The system should include employees on probation when they have a defined contract expiration date.
+BR-004: The system should exclude employees whose employment has already ended from active contract expiration monitoring.
+BR-005: The system should distinguish between contracts approaching expiration and contracts that have already expired.
+BR-006: Authorized HR users should be able to view employees whose contracts are approaching expiration and those whose contracts have expired.
+BR-007: The system should update monitoring results when an employee's contract is renewed or employment status changes.
+Information required:
+Employee identification and name
+Department
+Position
+Employment status
+Contract start date
+Contract expiration date
+Contract status
+Remaining days until expiration
+Acceptance criteria:
+AC-001: Given an employee has an active contract, when the system performs contract monitoring, then it should identify the contract according to the configured notification period.
+AC-002: Given an employee's contract is approaching expiration, when HR views the contract monitoring list, then the employee should appear in the list.
+AC-003: Given an employee's contract has already expired, when the system performs monitoring, then it should identify the contract as expired.
+AC-004: Given an employee's contract has been renewed, when the system performs the next monitoring cycle, then it should use the renewed contract information.
+AC-005: Given an employee is on probation and has a defined contract expiration date, when the system performs monitoring, then the contract should be included.
+AC-006: Given an unauthorized user attempts to access contract monitoring information, then the system should deny access and record the unauthorized access attempt where audit logging is applicable.
+Edge cases:
+Employees with missing contract expiration dates.
+Employees with multiple historical contracts.
+Contracts that expire on weekends or public holidays.
+Contracts renewed shortly before their expiration dates.
+Postconditions:
+Employee contracts approaching expiration and already expired should be identifiable by authorized HR users.
+Dependencies:
+Employee Information Management.
+Employment Contract Management.
+Employee Employment Status Management.
+Related policies / attachments:
+Employment Contract Policy.
+HR Records Management Policy.
+US-002 — Configure Contract Expiration Notification Period
+User story:
+As an authorized HR user, I want to configure the number of days before contract expiration when notifications should be generated, so that the organization can manage contract renewal reminders according to its HR policy.
+Business value:
+Provides flexibility in managing contract expiration reminders and ensures sufficient time for renewal activities.
+Preconditions:
+The user should have permission to manage HR notification settings.
+Trigger:
+An authorized HR user accesses the contract expiration notification configuration.
+Business rules:
+BR-001: The system should allow authorized HR users to configure the number of days before contract expiration.
+BR-002: The system should support multiple notification milestones, including configurable periods such as 90, 60, and 30 days before expiration.
+BR-003: The default notification milestones should be 90, 60, and 30 days before contract expiration.
+BR-004: The system should support Dashboard, Email, and Windows System Notification channels.
+BR-005: The system should allow authorized HR users to enable or disable available notification channels.
+BR-006: The system should apply the configured notification periods to active employee contracts.
+BR-007: The system should maintain the history of notification configuration changes.
+BR-008: The system should apply updated configurations to subsequent notification processing.
+Information required:
+Contract expiration notification period
+Enabled notification channels
+Configuration status
+Effective date
+Configuration change history
+Acceptance criteria:
+AC-001: Given an authorized HR user accesses notification settings, when the user configures the notification period, then the system should save the configuration.
+AC-002: Given an authorized HR user enables a notification channel, when notifications are generated, then the system should use the enabled channel.
+AC-003: Given an authorized HR user disables a notification channel, when notifications are generated, then the system should not use that channel.
+AC-004: Given an unauthorized user attempts to modify notification settings, then the system should deny the action.
+AC-005: Given an authorized HR user changes the notification period, when the configuration is saved, then the system should record the change and its effective date.
+AC-006: Given an invalid notification period is entered, when the user attempts to save the configuration, then the system should reject the value and display an appropriate validation message.
+AC-007: Given multiple notification milestones are configured, when an employee's contract reaches each milestone, then the system should process notifications according to the configured milestones.
+Edge cases:
+No notification channel is enabled.
+The notification period is changed while existing contracts are already approaching expiration.
+Multiple authorized users attempt to update the configuration.
+Notification milestones are configured with duplicate or invalid day values.
+Postconditions:
+The contract expiration notification configuration should be saved and applied.
+Dependencies:
+Employee Information Management.
+Employment Contract Management.
+Notification Management.
+Related policies / attachments:
+HR Notification Policy.
+Employment Contract Policy.
+US-003 — Generate Contract Expiration Notifications
+User story:
+As an HR user, I want to receive notifications when employee contracts are approaching expiration, so that I can take timely action to initiate contract renewal activities.
+Business value:
+Reduces the risk of missed contract renewals and unexpected employment contract expiration.
+Preconditions:
+Contract expiration notification settings should be configured.
+Employees should have active contracts with defined expiration dates.
+Trigger:
+An employee's contract reaches a configured notification milestone.
+Business rules:
+BR-001: The system should generate notifications according to the configured notification milestones.
+BR-002: Notifications should contain relevant employee and contract information.
+BR-003: Notifications should initially be delivered to authorized HR users through enabled notification channels.
+BR-004: The system should prevent duplicate notifications for the same employee, contract, and notification milestone.
+BR-005: Authorized HR users should be able to view contract expiration notifications.
+BR-006: The system should maintain notification history and delivery status.
+BR-007: The system should stop generating expiration notifications for contracts that have been renewed or are no longer active.
+Information required:
+Employee identification and name
+Department
+Position
+Contract expiration date
+Remaining days until expiration
+Notification date
+Notification channel
+Notification delivery status
+Acceptance criteria:
+AC-001: Given an employee's contract reaches a configured notification milestone, when the system processes notifications, then it should generate a notification.
+AC-002: Given notification channels are enabled, when a notification is generated, then the system should deliver it through the enabled channels.
+AC-003: Given a notification has already been generated for the same milestone, when the system processes the same event again, then it should not generate a duplicate notification.
+AC-004: Given an employee's contract has been renewed, when the system processes subsequent notifications, then it should stop notifications relating to the previous contract.
+AC-005: Given notification delivery fails, when the system records the notification result, then it should maintain the failure status for HR follow-up.
+AC-006: Given an authorized HR user views notification history, then the system should display previous notifications and their delivery statuses.
+Edge cases:
+Employee contact information is missing or invalid.
+Email notification delivery fails.
+Contract renewal is completed on the same day a notification is scheduled.
+Multiple notification milestones fall within a short period.
+Postconditions:
+Contract expiration notifications should be generated and their delivery results recorded.
+Dependencies:
+US-001 — Monitor Employee Contract Expiration.
+US-002 — Configure Contract Expiration Notification Period.
+Notification Management.
+Related policies / attachments:
+HR Notification Policy.
+Employment Contract Policy.
+US-004 — Initiate Employee Contract Renewal Request
+User story:
+As an HR user, I want to initiate a contract renewal request for an employee, so that the employee's continued employment can be formally reviewed and approved.
+Business value:
+Establishes a formal and traceable process for employee contract renewal.
+Preconditions:
+The employee should have an existing employment contract.
+The employee should be eligible for contract renewal.
+The HR user should have permission to initiate renewal requests.
+Trigger:
+HR decides to initiate the employee contract renewal process based on the department's recommendation or identified organizational need.
+Business rules:
+BR-001: HR should be able to initiate a renewal request for an eligible employee.
+BR-002: The renewal request should be linked to the employee's existing employment contract.
+BR-003: The request should include the proposed renewal period.
+BR-004: HR should provide the justification for the proposed renewal.
+BR-005: The request should include the department's recommendation or supporting justification where applicable.
+BR-006: The system should prevent multiple active renewal requests for the same contract.
+BR-007: The system should allow HR to save a renewal request as a draft before submission.
+BR-008: Submitted requests should be forwarded to the appropriate Department Head for review.
+BR-009: The system should maintain the request submission history.
+BR-010: A renewal request for an expired contract should not proceed through the normal renewal workflow unless an authorized management decision permits further processing.
+Information required:
+Employee identification and name
+Department
+Position
+Existing contract details
+Proposed renewal start date
+Proposed renewal end date
+Renewal justification
+Departmental recommendation
+Supporting documents
+Request date
+Request status
+Acceptance criteria:
+AC-001: Given an eligible employee has an existing contract, when HR initiates a renewal request, then the system should allow HR to provide the proposed renewal details.
+AC-002: Given all mandatory information is provided, when HR submits the request, then the system should save it and forward it for departmental review.
+AC-003: Given mandatory information is missing, when HR attempts to submit the request, then the system should identify the missing information and prevent submission.
+AC-004: Given an active renewal request already exists for the same contract, when HR attempts to submit another request, then the system should prevent duplicate submission.
+AC-005: Given HR saves a request as a draft, then the system should allow the authorized user to retrieve and complete it later.
+AC-006: Given an unauthorized user attempts to initiate a renewal request, then the system should deny the action.
+AC-007: Given a renewal request is submitted, then the system should record the submission date and submitting user.
+AC-008: Given an employee's contract has expired, when HR attempts to initiate a normal renewal request, then the system should prevent submission unless the required management authorization has been recorded.
+Edge cases:
+Employee contract expires before the renewal request is submitted.
+Employee has multiple employment contracts.
+Proposed renewal dates overlap with an existing contract.
+Employee is already undergoing another employment status process.
+Postconditions:
+A contract renewal request should be created and submitted for departmental review.
+Dependencies:
+Employee Information Management.
+Employment Contract Management.
+Organizational Structure and Department Management.
+Document Management.
+Related policies / attachments:
+Employment Contract Policy.
+HR Recruitment and Employment Policy.
+Contract Renewal Request Form.
+US-005 — Review Employee Contract Renewal Request
+User story:
+As a Department Head, I want to review an employee's contract renewal request, so that I can assess the employee's continued employment need and recommend whether the contract should be renewed.
+Business value:
+Ensures that contract renewals are justified by departmental requirements and operational needs.
+Preconditions:
+A contract renewal request should have been submitted by HR.
+The Department Head should have permission to review the request.
+Trigger:
+A contract renewal request is assigned to the Department Head.
+Business rules:
+BR-001: The Department Head should be able to review the employee's renewal request and existing contract information.
+BR-002: The Department Head should assess the continued need for the employee's position.
+BR-003: The Department Head should be able to recommend approval or rejection of the renewal request.
+BR-004: The Department Head should provide comments when recommending rejection.
+BR-005: The Department Head should be able to return a request to HR for additional information.
+BR-006: Approved recommendations should be forwarded to the next approval level.
+BR-007: Rejected recommendations should be returned to HR with the review comments.
+BR-008: The system should maintain the departmental review history.
+BR-009: The system should identify requests that are approaching the employee's contract expiration date to support timely review.
+Information required:
+Employee information
+Existing contract details
+Proposed renewal period
+Renewal justification
+Departmental review comments
+Review recommendation
+Reviewer information
+Review date
+Acceptance criteria:
+AC-001: Given a renewal request is pending departmental review, when the Department Head opens the request, then the system should display its details.
+AC-002: Given the Department Head recommends approval, when the decision is submitted, then the system should forward the request to the next approval level.
+AC-003: Given the Department Head recommends rejection, when the decision is submitted, then the system should require comments and return the request to HR.
+AC-004: Given additional information is required, when the Department Head returns the request, then the system should notify HR and retain the review comments.
+AC-005: Given an unauthorized user attempts to review the request, then the system should deny the action.
+AC-006: Given a review decision is submitted, then the system should record the reviewer, decision, date, and comments.
+Edge cases:
+The assigned Department Head is unavailable.
+The employee changes department while the renewal request is under review.
+The request is returned multiple times for additional information.
+The existing contract expires while the request is pending review.
+Postconditions:
+The departmental review recommendation should be recorded and the request forwarded or returned according to the decision.
+Dependencies:
+US-004 — Initiate Employee Contract Renewal Request.
+Organizational Structure and Department Management.
+Employee Information Management.
+Related policies / attachments:
+Employment Contract Policy.
+HR Recruitment and Employment Policy.
+Contract Renewal Request Form.
+US-006 — Approve or Reject Employee Contract Renewal Request
+User story:
+As an authorized management user, I want to review and approve or reject employee contract renewal requests, so that contract renewals are authorized in accordance with organizational policies.
+Business value:
+Ensures management oversight and accountability before an employee's contract is renewed.
+Preconditions:
+The renewal request should have received a departmental recommendation.
+The request should be assigned to an authorized management approver.
+Trigger:
+A reviewed renewal request is submitted for management approval.
+Business rules:
+BR-001: Authorized management users should be able to view renewal requests submitted for their approval.
+BR-002: Management should be able to review employee information, existing contract details, proposed renewal terms, and departmental recommendations.
+BR-003: Management should be able to approve or reject a renewal request.
+BR-004: Management should provide comments when rejecting a renewal request.
+BR-005: Management should be able to return a request to HR or the Department Head for additional information or clarification.
+BR-006: An approved request should be forwarded to HR for renewed contract preparation.
+BR-007: A rejected request should be returned to HR with the management decision and comments.
+BR-008: The system should prevent unauthorized users from approving or rejecting renewal requests.
+BR-009: The system should maintain a complete history of management approval decisions.
+BR-010: The approval workflow should follow the organization's approved Delegation of Authority.
+BR-011: The system should ensure that only the designated management authority can provide the final approval.
+Information required:
+Employee information
+Existing employment contract
+Proposed renewal period
+Renewal justification
+Departmental recommendation
+Management decision
+Management comments
+Approver information
+Decision date
+Request status
+Acceptance criteria:
+AC-001: Given a renewal request is pending management approval, when an authorized approver opens the request, then the system should display the complete renewal request and departmental recommendation.
+AC-002: Given management approves a renewal request, when the approval is submitted, then the system should update the request status and forward it to HR for contract preparation.
+AC-003: Given management rejects a renewal request, when the rejection is submitted, then the system should require comments and return the request to HR.
+AC-004: Given management requires additional information, when the request is returned, then the system should notify the responsible user and retain the comments.
+AC-005: Given an unauthorized user attempts to approve or reject a request, then the system should deny the action.
+AC-006: Given a management decision is submitted, then the system should record the approver, decision, date, and comments.
+AC-007: Given a request is assigned to an approver without the required approval authority, when that user attempts to approve the request, then the system should prevent the approval.
+Edge cases:
+The assigned approver is unavailable.
+The request is returned for clarification multiple times.
+The employee's existing contract expires while management approval is pending.
+The proposed renewal period changes after departmental review.
+Postconditions:
+The management decision should be recorded and the request forwarded to HR or returned according to the decision.
+Dependencies:
+US-004 — Initiate Employee Contract Renewal Request.
+US-005 — Review Employee Contract Renewal Request.
+Organizational Structure and Approval Management.
+Related policies / attachments:
+Employment Contract Policy.
+Delegation of Authority Policy.
+Contract Renewal Request Form.
+US-007 — Prepare and Register Renewed Employee Contract
+User story:
+As an HR user, I want to prepare and register a renewed employment contract after management approval, so that the employee's renewed employment terms are formally documented.
+Business value:
+Ensures that approved contract renewals are accurately documented and maintained in the employee's employment record.
+Preconditions:
+The contract renewal request should have received management approval.
+HR should have permission to prepare and register renewed contracts.
+Trigger:
+An approved renewal request is forwarded to HR for contract preparation.
+Business rules:
+BR-001: HR should be able to prepare a renewed contract only after the renewal request has been approved.
+BR-002: The renewed contract should be linked to the employee's existing employment record and previous contract.
+BR-003: The renewed contract should reflect the approved renewal period and employment terms.
+BR-004: HR should be able to update contract details in accordance with the approved renewal decision.
+BR-005: The system should validate that the renewed contract start and end dates are consistent with the approved renewal period.
+BR-006: The system should prevent overlapping or duplicate active contracts for the same employment relationship.
+BR-007: HR should be able to attach the signed renewed contract.
+BR-008: The system should maintain previous contracts as historical records.
+BR-009: The system should update the employee's current contract information after the renewed contract is registered.
+BR-010: The system should maintain the contract preparation and registration history.
+BR-011: The renewed contract should not be marked as active until the required employee and organizational signatures have been obtained.
+BR-012: Any material change to the approved renewal terms should be returned for the required management approval before registration.
+Information required:
+Employee identification and name
+Previous contract reference
+Approved renewal request
+Renewed contract start date
+Renewed contract end date
+Employment terms and conditions
+Contract document
+Employee signature
+Authorized organizational signature
+Contract registration date
+Contract status
+HR user information
+Acceptance criteria:
+AC-001: Given a renewal request has been approved, when HR opens the request, then the system should allow HR to prepare the renewed contract.
+AC-002: Given HR enters the approved renewal details, when the contract is saved, then the system should validate the contract information against the approved request.
+AC-003: Given the renewed contract dates are inconsistent with the approved renewal period, when HR attempts to register the contract, then the system should prevent registration and display an appropriate validation message.
+AC-004: Given all mandatory information is valid, when HR registers the renewed contract, then the system should link it to the employee's employment history.
+AC-005: Given a renewed contract is registered, then the previous contract should remain available as a historical record.
+AC-006: Given an unauthorized user attempts to register a renewed contract, then the system should deny the action.
+AC-007: Given a renewed contract is registered, then the system should update the employee's current contract information.
+AC-008: Given the required signatures have not been obtained, when HR attempts to activate the renewed contract, then the system should prevent activation.
+AC-009: Given the proposed renewal terms differ materially from the approved terms, when HR attempts to register the renewed contract, then the system should require the necessary management reapproval.
+Edge cases:
+The employee's approved renewal terms change before contract registration.
+The renewed contract is prepared but not signed.
+The signed contract document is missing.
+The previous contract has already expired.
+The renewed contract dates overlap with another active contract.
+Postconditions:
+The renewed employment contract should be registered and linked to the employee's employment history.
+The previous contract should remain available for historical reference.
+The employee's current contract information should reflect the registered renewal.
+Dependencies:
+US-004 — Initiate Employee Contract Renewal Request.
+US-005 — Review Employee Contract Renewal Request.
+US-006 — Approve or Reject Employee Contract Renewal Request.
+Employee Information Management.
+Employment Contract Management.
+Document Management.
+Related policies / attachments:
+Employment Contract Policy.
+HR Records Management Policy.
+Standard Employment Contract Template.
+US-008 — Notify Employee About Contract Renewal
+User story:
+As an HR user, I want the system to notify employees about their approved contract renewal and make the renewed contract available to them, so that employees are formally informed of their renewed employment terms.
+Business value:
+Improves communication and transparency between HR and employees regarding contract renewal decisions.
+Preconditions:
+The renewal request should have been approved.
+The renewed contract should have been prepared, signed as required, and registered.
+The employee should have valid contact information or access to the employee communication channel.
+Trigger:
+A renewed contract is registered and ready for employee notification.
+Business rules:
+BR-001: The system should notify the employee after the renewed contract has been registered.
+BR-002: The notification should contain relevant information about the renewed contract.
+BR-003: The system should support the configured employee notification channels.
+BR-004: The employee should be able to access the renewed contract through an authorized channel.
+BR-005: The system should maintain the notification history and delivery status.
+BR-006: The system should prevent duplicate notifications for the same renewed contract event.
+BR-007: Authorized HR users should be able to view whether the employee notification was successfully delivered.
+BR-008: The system should support employee acknowledgment of contract receipt where required by organizational HR policy.
+Information required:
+Employee identification and name
+Employee contact information
+Renewed contract reference
+Renewed contract start date
+Renewed contract end date
+Notification date
+Notification channel
+Notification delivery status
+Employee acknowledgment status, where applicable
+Acceptance criteria:
+AC-001: Given a renewed contract has been registered, when the notification process is initiated, then the system should generate an employee notification.
+AC-002: Given the employee has valid contact information, when the notification is sent, then the system should deliver it through the configured notification channel.
+AC-003: Given the renewed contract is available to the employee, when the employee accesses the authorized channel, then the system should allow the employee to view or download the contract.
+AC-004: Given notification delivery fails, when the system records the delivery result, then it should maintain the failure status for HR follow-up.
+AC-005: Given a notification has already been sent for the same renewed contract, when the notification process is repeated, then the system should prevent duplicate notifications.
+AC-006: Given an unauthorized person attempts to access the renewed contract, then the system should deny access.
+AC-007: Given employee acknowledgment is required by HR policy, when the employee acknowledges receipt, then the system should record the acknowledgment date and status.
+AC-008: Given employee acknowledgment is not required by HR policy, when the notification is delivered, then the system should record the delivery status without requiring acknowledgment.
+Edge cases:
+Employee contact information is missing or invalid.
+Notification delivery fails.
+The employee cannot access the employee communication channel.
+The renewed contract is updated after the initial notification.
+The employee does not acknowledge receipt when acknowledgment is required.
+Postconditions:
+The employee should be notified about the renewed contract and the notification result should be recorded.
+Employee acknowledgment should be recorded where required.
+Dependencies:
+US-007 — Prepare and Register Renewed Employee Contract.
+Employee Information Management.
+Notification Management.
+Document Management.
+Related policies / attachments:
+Employment Contract Policy.
+HR Communication Policy.
+Employee Records Management Policy.
+US-009 — Maintain Employee Contract Renewal History
+User story:
+As an HR user, I want the system to maintain a complete history of employee contract renewal activities, so that I can track previous contracts, renewal requests, review decisions, approvals, and registered renewed contracts.
+Business value:
+Supports accurate employee records, transparency, accountability, and future reference for HR and management.
+Preconditions:
+Employee contract and renewal information should exist in the system.
+The user should have permission to access employee contract history.
+Trigger:
+A contract renewal activity or contract status change is recorded.
+Business rules:
+BR-001: The system should maintain the history of employee employment contracts and renewal activities.
+BR-002: Each renewed contract should be linked to the corresponding employee and previous contract.
+BR-003: The system should retain previous contracts as historical records.
+BR-004: The system should maintain the history of renewal requests and their statuses.
+BR-005: The system should maintain departmental review decisions and comments.
+BR-006: The system should maintain management approval and rejection decisions.
+BR-007: The system should maintain renewed contract preparation and registration details.
+BR-008: The system should maintain employee notification history and delivery status.
+BR-009: Authorized HR users should be able to view the employee's contract renewal history.
+BR-010: The system should maintain the user and date associated with each recorded renewal activity.
+BR-011: The system should retain employee contract renewal records in accordance with the organization's approved records retention policy.
+BR-012: The system should preserve the history of previous contracts when a renewed contract becomes active.
+BR-013: The system should maintain the chronological sequence of contract renewal activities.
+BR-014: The system should restrict access to contract history according to assigned user permissions.
+BR-015: The system should prevent unauthorized modification or deletion of historical contract and renewal records.
+Information required:
+Employee identification and name
+Previous contract reference
+Renewed contract reference
+Contract start and expiration dates
+Renewal request reference
+Renewal request date
+Departmental review decisions and comments
+Management approval or rejection decisions
+Contract preparation and registration details
+Employee notification history
+Employee acknowledgment status, where applicable
+Activity date
+User responsible for each activity
+Contract and renewal status
+Acceptance criteria:
+AC-001: Given an employee has previous employment contracts, when an authorized HR user accesses the employee's contract history, then the system should display the available historical contracts.
+AC-002: Given an employee's contract has been renewed, when HR views the contract history, then the system should display both the previous and renewed contracts.
+AC-003: Given a renewal request has been processed, when HR views its history, then the system should display the request status and relevant processing activities.
+AC-004: Given a Department Head has reviewed a renewal request, when HR views the renewal history, then the system should display the review decision, comments, reviewer, and review date.
+AC-005: Given management has approved or rejected a renewal request, when HR views the renewal history, then the system should display the management decision, approver, comments, and decision date.
+AC-006: Given a renewed contract has been registered, when HR views the employee's contract history, then the system should display the registered contract details and registration information.
+AC-007: Given an employee notification has been generated, when HR views the renewal history, then the system should display the notification channel, date, and delivery status.
+AC-008: Given an employee contract renewal activity is recorded, when the history is updated, then the system should record the responsible user and activity date.
+AC-009: Given an unauthorized user attempts to access employee contract history, then the system should deny access.
+AC-010: Given an unauthorized user attempts to modify or delete historical contract records, then the system should deny the action.
+AC-011: Given historical contract records are subject to the organization's approved records retention policy, when the retention period is reached, then the system should handle the records in accordance with the approved policy.
+Edge cases:
+An employee has multiple historical employment contracts.
+A renewal request is rejected or cancelled.
+A renewal request is returned multiple times for additional information.
+A renewed contract is registered and subsequently corrected.
+Historical records contain missing or incomplete information.
+An employee changes department or position during the contract renewal process.
+An employee's contract history includes contracts created before the implementation of the system.
+Postconditions:
+The employee's contract and renewal history should be maintained and accessible to authorized users.
+Previous contracts and renewal decisions should remain available for historical reference in accordance with the approved records retention policy.
+Contract renewal activities should be traceable to the responsible users and their respective activity dates.
+Dependencies:
+US-001 — Monitor Employee Contract Expiration.
+US-002 — Configure Contract Expiration Notification Period.
+US-003 — Generate Contract Expiration Notifications.
+US-004 — Initiate Employee Contract Renewal Request.
+US-005 — Review Employee Contract Renewal Request.
+US-006 — Approve or Reject Employee Contract Renewal Request.
+US-007 — Prepare and Register Renewed Employee Contract.
+US-008 — Notify Employee About Contract Renewal.
+Employee Information Management.
+Employment Contract Management.
+Document Management.
+Records Management.
+Related policies / attachments:
+Employment Contract Policy.
+HR Records Management Policy.
+Employee Records Management Policy.
+Records Retention Policy.
+End of Document

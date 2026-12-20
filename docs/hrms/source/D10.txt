@@ -1,0 +1,530 @@
+US-PF-001 — Register and Maintain Employee Provident Fund Information
+Priority: High
+Actor: HR Officer
+User story
+As an HR Officer, I want to register and maintain employee Provident Fund information, so that each employee's Provident Fund membership and related information are properly recorded and maintained.
+Business value
+Ensures accurate employee Provident Fund records and provides a reliable basis for eligibility assessment, contribution processing, reconciliation, and settlement.
+Preconditions
+Employee information is registered in Employee Information Management.
+The HR Officer has permission to manage Provident Fund information.
+Trigger
+An employee becomes eligible for Provident Fund enrollment or an existing employee's Provident Fund information needs to be updated.
+Business rules
+BR-PF-001: Each employee's Provident Fund record should be linked to their employee record.
+BR-PF-002: An employee should have only one active Provident Fund membership record.
+BR-PF-003: Employee Provident Fund information should include employment details, eligibility status, enrollment information, and applicable scheme information.
+BR-PF-004: Provident Fund membership information should be maintained throughout the employee's employment and retained after separation.
+BR-PF-005: Only authorized HR personnel should create or update employee Provident Fund information.
+BR-PF-006: Changes to employee Provident Fund information should be traceable for audit purposes.
+Information required
+Employee ID and full name.
+Department and job position.
+Employment category and employment status.
+Date of employment.
+Probation commencement and completion dates.
+Probation outcome.
+Provident Fund membership status.
+Enrollment date.
+Eligibility effective date.
+Applicable pension scheme status.
+Provident Fund account or membership reference, where applicable.
+Beneficiary information, where applicable.
+Acceptance criteria
+AC-PF-001: Given an employee is registered in Employee Information Management, when an authorized HR Officer creates a Provident Fund record, then the employee's relevant information should be retrieved and linked to the employee record.
+AC-PF-002: Given an employee already has an active Provident Fund record, when HR attempts to create another active record, then the system should prevent duplicate enrollment.
+AC-PF-003: Given employee information changes, when the changes are confirmed in Employee Information Management, then the relevant Provident Fund record should reflect the updated information.
+AC-PF-004: Given an employee's Provident Fund information is incomplete, when HR attempts to save the record, then the system should identify the missing mandatory information.
+AC-PF-005: Given an authorized HR Officer updates employee Provident Fund information, when the update is saved, then the system should retain the change history for audit purposes.
+AC-PF-006: Given an employee separates from the organization, when the employment status is updated, then the employee's Provident Fund record should be retained for future settlement and historical reference.
+Edge cases
+Employee information is unavailable or incomplete.
+Employee already has an active Provident Fund record.
+Employee employment information changes.
+Employee is transferred to another department.
+Employee separates from the organization.
+Duplicate employee enrollment is attempted.
+Unauthorized user attempts to modify employee Provident Fund information.
+Postconditions
+Employee Provident Fund information is registered and linked to the employee record.
+Employee membership information is available for eligibility assessment and contribution management.
+Employee Provident Fund information is retained for historical reference and settlement.
+Dependencies
+Employee Information Management.
+Recruitment and Probation Management.
+Employee Separation Management.
+User Access and Permission Management.
+Related policies / attachments
+CCRDA HRM Policy Manual, Sections 14.2.1–14.2.11.
+US-PF-002 — Manage Employee Provident Fund Eligibility
+Priority: High
+Actor: HR Officer
+User story
+As an HR Officer, I want to identify employees eligible for the Provident Fund scheme, so that only eligible employees are enrolled in the scheme.
+Business value
+Ensures compliance with the HR policy and prevents incorrect contribution deductions.
+Preconditions
+Employee employment information is available.
+Employee Provident Fund information is recorded.
+Employee probation status is recorded.
+Trigger
+An employee successfully completes the probation period.
+Business rules
+BR-PF-007: All CCRDA staff members who successfully complete their probation period are entitled to the Provident Fund scheme.
+BR-PF-008: Provident Fund contributions should begin upon completion of the probation period.
+BR-PF-009: Employees who have not successfully completed probation should not be activated for Provident Fund contributions.
+BR-PF-010: Employees subject to the Government Pension Scheme should be identified and managed according to the applicable social security proclamation and CCRDA HR policy.
+Information required
+Employee identification and employment information.
+Employment category and employment status.
+Probation commencement and completion dates.
+Probation outcome.
+Provident Fund eligibility status.
+Contribution commencement date.
+Applicable pension scheme status, where relevant.
+Acceptance criteria
+AC-PF-007: Given an employee successfully completes probation, when HR confirms the probation outcome, then the employee becomes eligible for the Provident Fund scheme.
+AC-PF-008: Given an employee has not completed probation, when eligibility is assessed, then the employee should not be activated for contributions.
+AC-PF-009: Given an employee's probation information is incomplete or invalid, when HR attempts to confirm eligibility, then confirmation should be prevented until the information is corrected.
+AC-PF-010: Given an authorized HR Officer updates eligibility, when the update is completed, then the action should be recorded for audit purposes.
+AC-PF-011: Given probation is successfully completed, when the contribution commencement date is established, then the probation completion date should be used as the effective eligibility date.
+Edge cases
+Missing probation completion date.
+Unsuccessful probation outcome.
+Employee employment status changes before contribution activation.
+Duplicate Provident Fund enrollment.
+Employee becomes subject to a Government Pension Scheme.
+Postconditions
+Employee Provident Fund eligibility is established and available for contribution management.
+Dependencies
+Employee Information Management.
+Recruitment and Probation Management.
+Pension Scheme Management, where applicable.
+Related policies / attachments
+CCRDA HRM Policy Manual, Sections 14.2.1–14.2.3 and 14.2.9.
+US-PF-003 — Calculate Employee and Employer Provident Fund Contributions
+Priority: Critical
+Actor: Finance Officer, Payroll Officer
+User story
+As a Finance Officer, I want employee and employer Provident Fund contributions to be calculated according to approved contribution rates, so that both parties contribute the correct amounts.
+Business value
+Ensures accurate contribution calculations and financial accountability.
+Preconditions
+Employee is eligible for the Provident Fund scheme.
+Employee gross monthly salary is available.
+Applicable pension deduction information is available, where relevant.
+Trigger
+Monthly payroll preparation or an approved salary adjustment.
+Business rules
+BR-PF-011: CCRDA should contribute 15% of each eligible employee's applicable salary.
+BR-PF-012: The employee should contribute 15% of their applicable salary.
+BR-PF-013: Total monthly Provident Fund contributions should equal 30% of the applicable salary.
+BR-PF-014: Contribution calculations should use the approved salary applicable to the payroll period.
+BR-PF-015: Where employees are covered by both Provident Fund and pension arrangements, Provident Fund contributions should be calculated based on the amount remaining after pension deductions, in accordance with Section 14.2.10.
+BR-PF-016: When salary changes become effective, the new approved salary should be considered from its effective date.
+Information required
+Employee identification.
+Gross monthly salary.
+Applicable pension deduction, where relevant.
+Employee contribution rate.
+Employer contribution rate.
+Employee contribution amount.
+Employer contribution amount.
+Total contribution amount.
+Applicable payroll period.
+Salary effective date.
+Acceptance criteria
+AC-PF-012: Given an eligible employee has an applicable monthly salary of ETB 20,000 without a pension deduction, when contributions are calculated, then the employee contribution should be ETB 3,000 and the employer contribution should be ETB 3,000.
+AC-PF-013: Given both contributions are calculated, when the total contribution is determined, then the system should show ETB 6,000 for the example above.
+AC-PF-014: Given an employee's salary changes, when the new salary becomes effective, then the next applicable contribution calculation should consider the new salary.
+AC-PF-015: Given a salary change becomes effective during a payroll period, when contributions are calculated, then the approved new salary should be applied from its effective date according to the approved payroll calculation rules.
+AC-PF-016: Given an employee is not eligible, when payroll contributions are calculated, then no Provident Fund contribution should be generated.
+AC-PF-017: Given an unauthorized user attempts to change contribution rates, when the action is submitted, then the system should reject the action.
+AC-PF-018: Given contributions are calculated, when the calculation is completed, then the applicable rates, salary basis, and amounts should be retained for audit purposes.
+AC-PF-019: Given an employee is covered by both pension and Provident Fund arrangements, when the contribution is calculated, then the applicable salary remaining after pension deductions should be used as the calculation basis.
+Edge cases
+Missing or invalid salary information.
+Salary changes during a payroll period.
+Incorrect contribution rate.
+Duplicate contribution calculation for the same employee and period.
+Employee covered by both pension and Provident Fund arrangements.
+Postconditions
+Employee and employer Provident Fund contribution amounts are calculated and available for payroll processing.
+Dependencies
+Employee Information Management.
+Payroll Management.
+Salary Administration.
+Pension Scheme Management, where applicable.
+Related policies / attachments
+CCRDA HRM Policy Manual, Sections 14.2.4, 14.2.9 and 14.2.10.
+US-PF-004 — Deduct Employee Provident Fund Contribution
+Priority: Critical
+Actor: Payroll Officer, Finance Officer
+User story
+As a Payroll Officer, I want the employee's Provident Fund contribution to be deducted from monthly salary, so that the employee's contribution is properly collected and recorded.
+Business value
+Ensures consistent collection and accurate recording of employee contributions.
+Preconditions
+Employee is eligible for the Provident Fund scheme.
+Employee contribution amount has been calculated.
+Payroll information is available.
+Trigger
+Monthly payroll processing.
+Business rules
+BR-PF-017: Employee Provident Fund contribution should be 15% of the applicable salary.
+BR-PF-018: Employee contribution deductions should begin after successful completion of probation.
+BR-PF-019: Employee contributions should be reflected in salary payment information.
+BR-PF-020: Payroll deduction corrections should follow the authorized payroll approval process.
+BR-PF-021: The payroll approver should automatically approve authorized correction transactions as part of the payroll approval workflow.
+Information required
+Employee salary information.
+Provident Fund eligibility.
+Employee contribution rate and amount.
+Payroll period.
+Salary deduction information.
+Net salary information.
+Correction reason, where applicable.
+Payroll approval information.
+Acceptance criteria
+AC-PF-020: Given an eligible employee earns an applicable monthly salary of ETB 20,000, when payroll is processed, then ETB 3,000 should be deducted as the employee's Provident Fund contribution.
+AC-PF-021: Given an employee has not successfully completed probation, when payroll is processed, then no Provident Fund contribution should be deducted.
+AC-PF-022: Given an employee contribution is deducted, when salary payment information is generated, then the deduction should be clearly reflected.
+AC-PF-023: Given payroll is already finalized, when a duplicate deduction is attempted, then the system should prevent duplicate processing.
+AC-PF-024: Given an authorized payroll correction is submitted, when the payroll approver approves the payroll, then the correction should be processed through the payroll approval workflow.
+AC-PF-025: Given a contribution deduction is corrected, when the correction is completed, then the original and corrected transactions should remain traceable.
+Edge cases
+Insufficient or incorrect salary information.
+Employee becomes eligible during a payroll cycle.
+Payroll is reversed or recalculated.
+Duplicate deduction is attempted.
+Correction is rejected by the payroll approver.
+Postconditions
+Employee contribution is deducted and recorded against the relevant payroll period.
+Dependencies
+Payroll Management.
+Employee Eligibility Management.
+Salary Administration.
+Related policies / attachments
+CCRDA HRM Policy Manual, Sections 14.2.4, 14.2.5 and 12.4.
+US-PF-005 — Record Employer Provident Fund Contribution
+Priority: Critical
+Actor: Finance Officer, Accountant
+User story
+As a Finance Officer, I want to record CCRDA's Provident Fund contribution for each eligible employee, so that the organization's contribution obligation is properly accounted for.
+Business value
+Ensures employer contributions are accurately recorded and included in employee Provident Fund balances.
+Preconditions
+Employee is eligible for the Provident Fund scheme.
+Applicable salary and contribution rate are available.
+Payroll has been approved.
+Trigger
+Monthly payroll approval and Provident Fund accounting.
+Business rules
+BR-PF-022: CCRDA should contribute 15% of each eligible employee's applicable salary.
+BR-PF-023: Employer contributions should be recorded separately from employee contributions.
+BR-PF-024: Employer and employee contributions should be included in the accumulated Provident Fund balance.
+BR-PF-025: Employer contributions should be posted automatically after payroll approval.
+BR-PF-026: Employer contribution records should be available for financial reconciliation.
+Information required
+Employee identification.
+Applicable salary.
+Employer contribution rate.
+Employer contribution amount.
+Contribution period.
+Financial transaction reference.
+Posting status.
+Payroll approval reference.
+Acceptance criteria
+AC-PF-026: Given an eligible employee has an applicable monthly salary of ETB 20,000, when the employer contribution is calculated, then ETB 3,000 should be recorded as CCRDA's contribution.
+AC-PF-027: Given employer and employee contributions are recorded, when the total Provident Fund contribution is calculated, then both portions should be combined.
+AC-PF-028: Given payroll is approved, when employer contributions are processed, then the system should automatically post the employer contribution.
+AC-PF-029: Given an employer contribution has already been recorded for a payroll period, when the same transaction is submitted again, then duplicate recording should be prevented.
+AC-PF-030: Given an authorized Finance Officer reviews an employer contribution, when the transaction is completed, then it should be available for reconciliation and audit.
+Edge cases
+Employer contribution is not recorded.
+Employer contribution differs from the approved rate.
+Financial transaction fails or is reversed.
+Payroll approval is reversed.
+Duplicate employer contribution posting.
+Postconditions
+Employer contribution is recorded and included in the employee's Provident Fund balance.
+Dependencies
+Payroll Management.
+Finance and Accounting Management.
+Provident Fund Management.
+Related policies / attachments
+CCRDA HRM Policy Manual, Sections 14.2.1–14.2.4.
+US-PF-006 — View Employee Provident Fund Contribution History
+Priority: High
+Actor: Employee, HR Officer, Finance Officer
+User story
+As an employee, I want to view my Provident Fund contribution history, so that I can understand the amounts contributed by myself and CCRDA.
+Business value
+Promotes transparency and enables employees to monitor their accumulated Provident Fund contributions.
+Preconditions
+Employee has an active or historical Provident Fund record.
+Contribution transactions are available.
+Trigger
+Employee or authorized officer requests contribution information.
+Business rules
+BR-PF-027: Employee and employer contributions should be distinguishable.
+BR-PF-028: Contribution history should reflect recorded transactions.
+BR-PF-029: Employees should only access their own contribution information.
+BR-PF-030: Authorized HR and Finance personnel may access records according to their responsibilities.
+BR-PF-031: Employees and authorized HR/Finance personnel should have access to downloadable Provident Fund contribution statements.
+Information required
+Employee identification.
+Contribution period.
+Salary basis.
+Employee contribution amount.
+Employer contribution amount.
+Total contribution.
+Accumulated balance.
+Accrued interest, where available.
+Transaction and reconciliation status.
+Contribution statement information.
+Acceptance criteria
+AC-PF-031: Given an employee has recorded contributions, when the employee accesses their contribution history, then the system should display employee and employer contributions separately.
+AC-PF-032: Given an employee requests another employee's contribution information, when access is attempted, then the system should deny access.
+AC-PF-033: Given an authorized Finance Officer accesses contribution history, when the record is retrieved, then the system should display the relevant contribution details.
+AC-PF-034: Given contribution information is unavailable, when an employee requests the history, then the system should provide an appropriate message.
+AC-PF-035: Given an employee requests a contribution statement, when the statement is generated, then the employee should be able to download it.
+AC-PF-036: Given a user accesses confidential contribution information, when access occurs, then the action should be recorded for audit purposes.
+Edge cases
+Employee has no contribution history.
+Contribution transactions are pending reconciliation.
+Historical records are incomplete.
+Accrued interest information is unavailable.
+Contribution statement cannot be generated.
+Postconditions
+Authorized users can view and download the relevant Provident Fund contribution history and statements.
+Dependencies
+Employee Information Management.
+Payroll Management.
+Provident Fund Management.
+Reporting Management.
+Related policies / attachments
+CCRDA HRM Policy Manual, Sections 14.2.1–14.2.7.
+US-PF-007 — Reconcile Provident Fund Contributions
+Priority: High
+Actor: Finance Officer, Accountant, Finance Manager
+User story
+As a Finance Officer, I want to reconcile employee and employer Provident Fund contributions against payroll and financial records, so that Provident Fund balances remain accurate.
+Business value
+Improves financial control, detects discrepancies, and ensures reliable Provident Fund records.
+Preconditions
+Payroll contributions have been calculated.
+Employee and employer contribution records are available.
+Relevant financial records are accessible.
+Trigger
+Monthly financial reconciliation or an authorized reconciliation request.
+Business rules
+BR-PF-032: Employee and employer contributions should be reconciled separately.
+BR-PF-033: Differences between payroll and financial records should be identified and investigated.
+BR-PF-034: Corrections should require appropriate authorization.
+BR-PF-035: Reconciliation results should be retained for audit purposes.
+BR-PF-036: Monthly Provident Fund reconciliation should follow the default reconciliation approval workflow.
+BR-PF-037: Authorized Finance management should provide final approval for monthly reconciliation.
+Information required
+Payroll contribution records.
+Employer contribution records.
+Employee contribution records.
+Financial transaction references.
+Contribution periods.
+Reconciliation results.
+Discrepancies and correction information.
+Reconciliation approval information.
+Acceptance criteria
+AC-PF-037: Given payroll and financial contribution records are available, when reconciliation is performed, then the system should compare the recorded amounts.
+AC-PF-038: Given the records match, when reconciliation is completed and approved, then the contribution period should be marked as reconciled.
+AC-PF-039: Given a discrepancy exists, when reconciliation is performed, then the system should identify the difference for investigation.
+AC-PF-040: Given an unauthorized user attempts to approve reconciliation, when approval is submitted, then the system should deny the action.
+AC-PF-041: Given a discrepancy is corrected, when the correction is approved, then the system should preserve the original and corrected information.
+AC-PF-042: Given monthly reconciliation is completed, when final approval is requested, then authorized Finance management should approve the reconciliation.
+Edge cases
+Missing financial transaction.
+Duplicate transaction.
+Payroll reversal.
+Incorrect contribution period.
+Difference between bank balance and recorded Provident Fund balance.
+Reconciliation approval is pending or rejected.
+Postconditions
+Contribution records are reconciled or discrepancies are documented for resolution and approval.
+Dependencies
+Payroll Management.
+Finance and Accounting Management.
+Audit and Reporting Management.
+Related policies / attachments
+CCRDA HRM Policy Manual, Sections 14.2.1–14.2.5.
+US-PF-008 — Manage Provident Fund Contribution Adjustments
+Priority: Medium
+Actor: HR Officer, Finance Officer, Finance Manager
+User story
+As a Finance Officer, I want to manage approved corrections to Provident Fund contributions, so that inaccurate contribution records can be corrected without losing transaction history.
+Business value
+Maintains accurate employee balances and ensures accountability when correcting financial information.
+Preconditions
+An existing contribution transaction is available.
+A valid reason for adjustment has been documented.
+Required authorization is available.
+Trigger
+An identified contribution error or approved correction request.
+Business rules
+BR-PF-038: Contribution adjustments should be supported by a documented reason.
+BR-PF-039: Adjustments should follow authorized approval procedures.
+BR-PF-040: Original transactions should remain traceable.
+BR-PF-041: Adjustments should not override approved policy contribution rates without appropriate policy authorization.
+BR-PF-042: Financial adjustment approval authority and approval levels should be configurable according to CCRDA's approved financial delegation framework.
+Information required
+Employee identification.
+Original contribution details.
+Corrected contribution details.
+Adjustment reason.
+Supporting documentation, where applicable.
+Approval information.
+Adjustment date and status.
+Applicable approval authority.
+Acceptance criteria
+AC-PF-043: Given an incorrect contribution is identified, when an authorized officer submits a correction request, then the request should include the reason and relevant supporting information.
+AC-PF-044: Given an adjustment is awaiting approval, when an unauthorized user attempts to finalize it, then the system should reject the action.
+AC-PF-045: Given an adjustment is approved, when it is applied, then the employee's Provident Fund balance should be updated accordingly.
+AC-PF-046: Given an adjustment is completed, when an audit review is performed, then the original and adjusted transactions should be available.
+AC-PF-047: Given financial adjustment approval levels are configured, when an adjustment is submitted, then the system should route the request according to the configured approval authority and delegation limits.
+Edge cases
+Adjustment request is rejected.
+Multiple adjustments are submitted for the same transaction.
+Supporting evidence is missing.
+Adjustment creates an incorrect accumulated balance.
+Approval authority is not configured.
+Postconditions
+Approved adjustments are reflected in Provident Fund records with a complete transaction history.
+Dependencies
+Payroll Management.
+Finance and Accounting Management.
+Audit Management.
+User Access and Permission Management.
+Related policies / attachments
+CCRDA HRM Policy Manual, Sections 12.4 and 14.2.
+US-PF-009 — Generate Provident Fund Reports
+Priority: Medium
+Actor: HR Manager, Finance Manager, Accountant
+User story
+As an HR or Finance Manager, I want to generate Provident Fund reports, so that I can monitor employee and employer contributions and support management decisions.
+Business value
+Provides reliable information for financial reporting, management monitoring, and auditing.
+Preconditions
+Contribution records are available.
+User has reporting permissions.
+Trigger
+Management requests a report or a scheduled reporting period is reached.
+Business rules
+BR-PF-043: Reports should distinguish employee contributions from employer contributions.
+BR-PF-044: Reports should reflect recorded and reconciled transactions.
+BR-PF-045: Access to reports should be controlled according to user permissions.
+BR-PF-046: Reports should support historical contribution review.
+BR-PF-047: The system should provide monthly, quarterly, annual, and employee-specific Provident Fund reports as standard reporting options.
+Information required
+Reporting period.
+Employee identification.
+Employee contribution amounts.
+Employer contribution amounts.
+Total contributions.
+Accumulated Provident Fund balances.
+Accrued interest information, where available.
+Reconciliation status.
+Contribution exceptions and discrepancies.
+Acceptance criteria
+AC-PF-048: Given contribution records exist, when an authorized user generates a report, then the report should display employee and employer contributions separately.
+AC-PF-049: Given a reporting period is selected, when the report is generated, then only transactions relevant to that period should be included.
+AC-PF-050: Given a user lacks reporting permission, when the user attempts to access restricted reports, then access should be denied.
+AC-PF-051: Given a report is generated, when it is reviewed, then totals should agree with the underlying contribution records.
+AC-PF-052: Given an authorized user generates a report, when the action is completed, then the reporting activity should be recorded for audit purposes.
+AC-PF-053: Given an authorized user requests a monthly, quarterly, annual, or employee-specific report, when the report is generated, then the system should provide the selected reporting format.
+Edge cases
+No contribution records exist for the selected period.
+Records are awaiting reconciliation.
+Historical records contain discrepancies.
+Accrued interest information is incomplete.
+User selects an invalid reporting period.
+Postconditions
+Provident Fund reports are available to authorized management and Finance personnel.
+Dependencies
+Employee Information Management.
+Payroll Management.
+Finance and Accounting Management.
+Reporting and Audit Management.
+Related policies / attachments
+CCRDA HRM Policy Manual, Sections 14.2.1–14.2.7.
+US-PF-010 — Manage Provident Fund Withdrawals and Employee Separation Settlement
+Priority: High
+Actor: Employee, HR Officer, Finance Officer, Executive Director
+User story
+As an employee, I want to request access to or settlement of my accumulated Provident Fund balance under the conditions established by the HR policy, so that I can receive eligible Provident Fund benefits.
+Business value
+Ensures proper management of employee Provident Fund access, withdrawals, borrowing, and separation entitlements in accordance with policy.
+Preconditions
+Employee has a Provident Fund record.
+Contribution history is available.
+Required request information is available.
+Employment separation information is available, where applicable.
+Trigger
+Employee submits a withdrawal or borrowing request, or employment is terminated.
+Business rules
+BR-PF-048: The entire accumulated Provident Fund balance should not be refunded except under the conditions permitted by the HR policy.
+BR-PF-049: Upon termination of employment, the employee should be entitled to withdraw the accumulated Provident Fund amount, including accrued interest.
+BR-PF-050: In the event of an employee's death, the spouse and/or legal inheritor should be entitled to the applicable payment.
+BR-PF-051: Employees may borrow their total accumulated Provident Fund with a repayment period of 24 months, subject to applicable policy approval.
+BR-PF-052: Employees may request a refund of their own Provident Fund contributions, subject to applicable policy conditions and approval.
+BR-PF-053: Employees may be allowed to withdraw their total accumulated Provident Fund by leaving three months of Provident Fund contributions as the remaining balance, upon presenting a justifiable reason.
+BR-PF-054: All requests to withdraw accumulated Provident Fund balances under Section 14.2.11 should be submitted in writing for Executive Director approval.
+BR-PF-055: Provident Fund settlement should be supported by the employee's accumulated contribution records.
+BR-PF-056: Outstanding employee loans and other applicable dues should be handled in accordance with the relevant HR policy provisions.
+BR-PF-057: Employees who are subject to the Government Pension Scheme should have their Provident Fund settlement handled according to the applicable pension and Provident Fund policy provisions.
+BR-PF-058: The system should not enforce additional mandatory legal inheritance documents beyond the requirements established by the approved HR policy. Applicable claims should be reviewed by authorized HR and Finance personnel.
+Information required
+Employee identification.
+Employee employment and separation information.
+Employee contribution history.
+Employer contribution history.
+Accumulated Provident Fund balance.
+Accrued interest information.
+Withdrawal or borrowing request.
+Justification, where required.
+Beneficiary or legal inheritor information, where applicable.
+Executive Director approval.
+Outstanding loan and other applicable dues.
+Settlement and repayment information.
+Acceptance criteria
+AC-PF-054: Given an employee's employment contract is terminated, when Provident Fund settlement is prepared, then the accumulated contributions and accrued interest should be considered.
+AC-PF-055: Given an employee requests to borrow the accumulated Provident Fund, when the request is processed, then the repayment period should be 24 months in accordance with policy.
+AC-PF-056: Given an employee requests a refund of their own contributions, when the request is submitted, then the request should be handled according to Section 14.2.11 and the required approval process.
+AC-PF-057: Given an employee requests to withdraw the total accumulated Provident Fund while retaining three months of contributions, when the request is submitted, then a justifiable reason and written Executive Director approval should be required.
+AC-PF-058: Given an employee has passed away, when an eligible spouse or legal inheritor submits a claim, then the request should be reviewed and processed according to the applicable policy provisions without introducing additional mandatory documentation requirements not established by policy.
+AC-PF-059: Given an employee's separation is recorded, when settlement is processed, then the final contribution record should remain available for audit.
+AC-PF-060: Given an unauthorized person attempts to access or process another employee's settlement, when the action is submitted, then the system should deny access.
+AC-PF-061: Given an employee has an outstanding loan, when the final Provident Fund settlement is prepared, then applicable outstanding amounts should be handled according to the HR policy.
+AC-PF-062: Given an employee is subject to both Provident Fund and pension arrangements, when settlement is prepared, then the applicable policy provisions governing both arrangements should be considered.
+Edge cases
+Missing contribution history.
+Disputed accumulated balance.
+Employee withdrawal request without justification.
+Missing Executive Director approval.
+Death of an employee without completed beneficiary information.
+Pending financial reconciliation.
+Outstanding employee loan.
+Settlement request submitted before separation is finalized.
+Employee covered by both Provident Fund and pension arrangements.
+Postconditions
+Provident Fund withdrawal, borrowing, or settlement information is recorded and available for authorized processing.
+Dependencies
+Employee Information Management.
+Employee Separation Management.
+Payroll Management.
+Finance and Accounting Management.
+Loan Management.
+Pension Scheme Management, where applicable.
+User Access and Permission Management.
+Related policies / attachments
+CCRDA HRM Policy Manual, Sections 14.2.6–14.2.11 and 14.5.
+Employee Separation Clearance Form.
+End of Employee Provident Fund Management User Stories
